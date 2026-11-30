@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v251 · Nov 30e">
+  <meta name="pp-build" content="v252 · Nov 30f">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v251 · Nov 30e';
+    var PP_BUILD = 'v252 · Nov 30f';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -16406,7 +16406,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
   function isSuper() { return typeof ppIsSuperAdmin === 'function' && ppIsSuperAdmin(); }
   async function load(force) { if (state.loading) return; state.loading = true; try { var r = await ppApi('todayInbox', { rep: state.who === 'all' ? 'all' : me(), force: force ? '1' : '0' }, 120000); if (!r.success) throw new Error(r.error); state.data = r; state.err = ''; } catch (e) { state.err = e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v190)' : ''); state.errAt = Date.now(); } state.loading = false; draw(); }
   async function loadScore() { try { var r = await ppApi('repScorecards', { days: 30 }, 120000); if (r.success) { state.score = r; draw(); } } catch (e) {} }
-  window.tdAct = function(kind, id, url) { var k = KIND[kind] || ['Open', 'dashboard']; if (kind === 'statusopen') { if (typeof openPlaybookFor === 'function') openPlaybookFor(id); else switchView('onboarding'); setTimeout(function() { if (typeof pbStatusShare === 'function') pbStatusShare(id); }, 500); return; } if (k[1] === 'fix') { switchView('leads'); setTimeout(function() { if (typeof lsFixOpen === 'function') lsFixOpen(null); }, 250); return; } if (kind === 'reply' && url) { window.open(url, '_blank', 'noopener'); } switchView(k[1]); if (kind === 'show' && typeof openTsModal === 'function') setTimeout(function() { openTsModal(id); }, 300); if (kind === 'preshow' && typeof psOpen === 'function') setTimeout(function() { psOpen(id); }, 300); if ((kind === 'untouched' || kind === 'unassigned') && typeof openLeadModal === 'function') setTimeout(function() { openLeadModal(id); }, 400); };
+  window.tdAct = function(kind, id, url) { if (kind === 'call' && window.fqCallPrep) { fqCallPrep(id); return; } var k = KIND[kind] || ['Open', 'dashboard']; if (kind === 'statusopen') { if (typeof openPlaybookFor === 'function') openPlaybookFor(id); else switchView('onboarding'); setTimeout(function() { if (typeof pbStatusShare === 'function') pbStatusShare(id); }, 500); return; } if (k[1] === 'fix') { switchView('leads'); setTimeout(function() { if (typeof lsFixOpen === 'function') lsFixOpen(null); }, 250); return; } if (kind === 'reply' && url) { window.open(url, '_blank', 'noopener'); } switchView(k[1]); if (kind === 'show' && typeof openTsModal === 'function') setTimeout(function() { openTsModal(id); }, 300); if (kind === 'preshow' && typeof psOpen === 'function') setTimeout(function() { psOpen(id); }, 300); if ((kind === 'untouched' || kind === 'unassigned') && typeof openLeadModal === 'function') setTimeout(function() { openLeadModal(id); }, 400); };
   window.tdWho = function(w) { state.who = w; state.data = null; draw(); load(false); };
   window.tdMore = function() { state.open += 10; draw(); };
   window.tdRefresh = function() { state.data = null; draw(); load(true); loadScore(); };
@@ -17442,6 +17442,10 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-11-30f', when: 'Nov 30, 2026 · sixth update', items: [
+      { t: 'A button that shows every call owed', view: 'followup', d: 'The bar at the top of the Follow-up queue counted the calls owed, but the leads themselves could be hidden by the date range, a show or rep filter, or a closed group. The bar now says how many are on screen and has a "Show the calls" button that lists every one, across all shows, reps and dates, with the number and the Called button.' },
+      { t: 'Call prep: what to know before you dial', view: 'followup', d: 'Every call owed has a Prep button, and the Call button on Today opens the same window. It shows the number, where the lead came from, what we sent and whether they opened it, what they wrote on the form, the nearest customer, and any recent news about the district. Mark the call as made from there, with a note that is saved on the lead in Close.' }
+    ] },
     { id: '2026-11-30e', when: 'Nov 30, 2026 · fifth update', items: [
       { t: 'Hold the last email until the call is made', view: 'settings', d: 'A new choice in Settings, Calls and signals. With "Before the last email" chosen, tick "Hold it" and the tool pauses the sequence in Close when it recommends the call. The closing email goes out when the call is marked done or logged in Close, or on its own after a set number of days. If the lead replies first, it is never sent. Held leads say so in the Follow-up queue and on Today.' }
     ] },
@@ -18538,7 +18542,7 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     try {
       var d = recs && recs.due && recs.due[r.leadId || r.id]; if (!d) return '';
       var id = ppEsc(r.leadId || r.id), num = d.phone ? '<a href="tel:' + ppEsc(tel(d.phone)) + '" onclick="event.stopPropagation()">' + ppEsc(d.phone) + '</a>' : '<span>no phone on file: find a number</span>';
-      return '<div class="fq-call"><span class="pp-chip" title="The email sequence finished and they never replied. The next move is a phone call' + (d.task ? '; there is a task for the lead owner in Close' : '') + '.">Call owed</span>' + num + '<button type="button" class="pp-mini-btn" title="Mark the call as made. Closes the task in Close and leaves a line on the lead." onclick="event.stopPropagation();fqCalled(\'' + id + '\', this)">Called</button>' + (d.held ? '<span class="fq-hold" title="The last email of the sequence is paused in Close. It goes out when you press Called or log the call, and on its own after a few days.">last email held until you call</span>' : '') + '</div>';
+      return '<div class="fq-call"><span class="pp-chip" title="The email sequence finished and they never replied. The next move is a phone call' + (d.task ? '; there is a task for the lead owner in Close' : '') + '.">Call owed</span>' + num + '<button type="button" class="pp-mini-btn" title="What to know before you dial: who they are, what we sent, whether they opened it, and anything in the news." onclick="event.stopPropagation();fqCallPrep(\'' + id + '\')">Prep</button><button type="button" class="pp-mini-btn" title="Mark the call as made. Closes the task in Close and leaves a line on the lead." onclick="event.stopPropagation();fqCalled(\'' + id + '\', this)">Called</button>' + (d.held ? '<span class="fq-hold" title="The last email of the sequence is paused in Close. It goes out when you press Called or log the call, and on its own after a few days.">last email held until you call</span>' : '') + '</div>';
     } catch (e) { return ''; }
   };
   async function load(force) {
@@ -18546,19 +18550,45 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     try { var r = await ppApi('callRecs', { rep: 'all' }, 60000); if (r && r.success) { var had = recs ? recs.count : -1; recs = r; lastAt = Date.now(); if (had !== r.count || force) { try { if (document.getElementById('fqHost') && typeof renderFollowUp === 'function') renderFollowUp(); } catch (e) {} } bar(); } } catch (e) {}
     loading = false;
   }
+  // The queue only draws leads inside its filters (a show, a rep, a date range) and its open groups, so a call can be owed
+  // without its lead being on screen. The bar says how many are on screen and has a button that shows every one.
+  function onScreen() { return document.querySelectorAll('#fqHost .f2-group:not(.closed) .fq-call, #fqHost table .fq-call, #fqHost .fq-row .fq-call').length; }
   function bar() {
     var host = document.getElementById('fqHost'); if (!host || !recs) return; var old = document.getElementById('fqCallBar');
     var mine = String(currentUser && currentUser.email || '').toLowerCase(), n = recs.count || 0, my = (recs.byOwner || {})[mine] || 0;
     if (!n) { if (old) old.remove(); return; }
-    var html = '<b>' + n + ' call' + (n === 1 ? '' : 's') + ' owed</b><span>' + (my ? my + ' of them ' + (my === 1 ? 'is' : 'are') + ' yours. ' : '') + 'These leads finished their email sequence without replying. Each has a task in Close for the lead owner; look for the gold "Call owed" mark below.</span>';
+    var shown = onScreen(), focused = typeof fqFocus !== 'undefined' && fqFocus === 'calls';
+    var html = '<b>' + n + ' call' + (n === 1 ? '' : 's') + ' owed</b><span style="flex:1 1 260px">' + (my ? my + ' of them ' + (my === 1 ? 'is' : 'are') + ' yours. ' : '') + 'These leads finished their email sequence without replying. '
+      + (focused ? 'Showing all of them below, each with a gold "Call owed" mark.' : shown >= n ? 'Each one below has a gold "Call owed" mark.' : shown ? shown + ' of them ' + (shown === 1 ? 'is' : 'are') + ' on screen now; the rest are outside the filters or in a closed group.' : 'None of them are on screen right now: they are outside the filters above, on another tab, or in a closed group.') + '</span>'
+      + (focused ? '<button class="pp-btn" onclick="fqShowCalls(false)">Back to the queue</button>' : '<button class="pp-btn primary" onclick="fqShowCalls(true)">Show the ' + n + ' call' + (n === 1 ? '' : 's') + '</button>');
     if (!old || !host.contains(old)) { if (old) old.remove(); old = document.createElement('div'); old.id = 'fqCallBar'; host.insertAdjacentElement('afterbegin', old); old._h = ''; }
     if (old._h !== html) { old._h = html; old.innerHTML = html; }
   }
+  // Show every call owed: all shows, all reps, all dates, every group open, only the leads that are owed a call.
+  var before = null;
+  window.fqShowCalls = function(on) {
+    try {
+      if (on) {
+        if (typeof FQ_FOCUS !== 'undefined' && !FQ_FOCUS.calls) FQ_FOCUS.calls = ['are owed a call', function(r) { return window.fqCallDue(r); }];
+        before = { show: fqrF.show, rep: fqrF.rep, period: fqrF.period, view: fqView, focus: fqFocus };
+        fqrF.show = ''; fqrF.rep = ''; fqrF.period = 'all'; fqSel = {}; var tk = document.querySelector('#fqHost .seg.tk-tab.on'); if (tk) { var first = document.querySelector('#fqHost .f2-seg .seg:not(.tk-tab)'); if (first) first.click(); }
+        if (typeof fqStats !== 'undefined' && fqStats) { fqFocus = 'calls'; fqView = 'all'; } else { fqFocus = ''; fqView = 'needs'; }
+        renderFollowUp();
+        for (var i = 0; i < 40; i++) { var shut = document.querySelector('#fqHost .f2-group.closed .f2-ghead'); if (!shut) break; shut.click(); }
+      } else {
+        if (before) { fqrF.show = before.show; fqrF.rep = before.rep; fqrF.period = before.period; fqView = before.view === 'all' ? 'needs' : before.view; }
+        fqFocus = ''; before = null; renderFollowUp();
+      }
+    } catch (e) { showToast('Could not change the view: ' + e.message, 'error'); }
+    bar();
+  };
   window.fqCalled = async function(id, btn) {
     if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
     try { var r = await ppApi('callDone', { id: id, outcome: 'called' }, 90000); if (!r.success) throw new Error(r.error || 'Could not save it'); if (recs && recs.due[id]) { delete recs.due[id]; recs.count = Math.max(0, (recs.count || 1) - 1); } showToast('Marked as called. The task in Close is closed.' + (r.released ? ' The last email is released and will go out.' : ''), 'success'); try { renderFollowUp(); } catch (e) {} bar(); load(true); }
     catch (e) { if (btn) { btn.disabled = false; btn.textContent = 'Called'; } showToast(e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v208)' : ''), 'error'); }
   };
+  window.fqCallsReload = function(id) { if (recs && id && recs.due[id]) { delete recs.due[id]; recs.count = Math.max(0, (recs.count || 1) - 1); } try { if (document.getElementById('fqHost')) renderFollowUp(); } catch (e) {} load(true); };
+  var _rfCalls = renderFollowUp; renderFollowUp = function() { var out = _rfCalls.apply(this, arguments); try { bar(); } catch (e) {} return out; };
   // load when the Follow-up queue is on screen, and keep the bar in place across its redraws
   setInterval(function() { var host = document.getElementById('fqHost'); if (!host || !host.offsetParent) return; if (!recs) load(); else { bar(); load(); } }, 1500);
 })();
@@ -18611,6 +18641,51 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     btn.disabled = true;
     try { var r = await ppApi('callsRun', { limit: 15 }, 170000); if (!r.success) throw new Error(r.error || 'The check failed'); showToast(r.off ? 'Call recommendations are switched off' : r.made + ' call' + (r.made === 1 ? '' : 's') + ' recommended, ' + r.tasks + ' task' + (r.tasks === 1 ? '' : 's') + ' made' + (r.cleared ? ', ' + r.cleared + ' cleared' : '') + (r.held ? ', ' + r.held + ' last email' + (r.held === 1 ? '' : 's') + ' held' : '') + (r.released ? ', ' + r.released + ' released' : '') + (r.waiting > 0 ? '; ' + r.waiting + ' more wait for the next run' : '') + (r.error ? '; stopped: ' + r.error : ''), r.error ? 'error' : 'success'); callsRender(); }
     catch (e) { showToast(needs(e), 'error'); btn.disabled = false; }
+  };
+})();
+</script>
+<style>
+/* v252: call prep window */
+.cp-phone{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:rgba(201,162,39,.12);margin-bottom:14px}
+.cp-phone a{font-family:var(--font-display,inherit);font-size:26px;font-weight:700;letter-spacing:.02em;color:var(--text);text-decoration:none}
+.cp-phone span{font-size:12.5px;color:var(--text2)}
+.cp-h{margin:16px 0 6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.cp-pts{margin:0;padding:0;list-style:none}
+.cp-pts li{position:relative;padding:5px 0 5px 16px;font-size:13.5px;line-height:1.5;color:var(--text)}
+.cp-pts li::before{content:'';position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--pp-blue,#0777bb)}
+.cp-mail{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 10px;font-size:12.5px;color:var(--text)}
+.cp-mail .d{color:var(--text3)}.cp-mail .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-mail .o{font-size:11px;font-weight:700;color:var(--text3);white-space:nowrap}.cp-mail .o.y{color:var(--pp-green,#14a84e)}.cp-mail .o.in{color:var(--pp-blue,#0777bb)}
+.cp-sig{font-size:13px;line-height:1.5;color:var(--text);padding:6px 0;border-top:1px solid var(--border)}.cp-sig:first-of-type{border-top:0}
+.cp-sig small{display:block;font-size:12px;color:var(--text2)}
+.cp-note{font-size:13px;line-height:1.5;color:var(--text);white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.cp-done{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+.cp-done input{flex:1 1 220px;min-width:0;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:13px}
+</style>
+<script>
+// ---- v252: call prep. fqCallPrep(id) opens a window with what to know before dialing, and a place to mark the call made. Needs Extras v211.
+(function() {
+  function tel(p) { return String(p || '').replace(/[^0-9+]/g, ''); }
+  window.fqCallPrep = async function(id) {
+    ppOpenModal('<div class="modal-header"><button class="modal-close" onclick="closeModal()">&#x2715;</button><h2>Call prep</h2><div class="modal-subtitle">Gathering what we know</div></div><div class="modal-body"><div class="pp-empty">Reading the lead</div></div>');
+    var r; try { r = await ppApi('callBrief', { id: id }, 60000); if (!r.success) throw new Error(r.error || 'Could not read the lead'); }
+    catch (e) { var mb = document.querySelector('#modalContent .modal-body'); if (mb) mb.innerHTML = '<div class="pp-empty">' + ppEsc(e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v211)' : '')) + '</div>'; return; }
+    var who = r.name || r.org || 'this lead', sub = [r.title, r.org].filter(Boolean).map(ppEsc).join(' &middot; ');
+    var h = '<div class="cp-phone">' + (r.phone ? '<a href="tel:' + ppEsc(tel(r.phone)) + '">' + ppEsc(r.phone) + '</a>' : '<a>No phone on file</a><span>Find a number first: the district site or staff directory.</span>') + (r.email ? '<span>' + ppEsc(r.email) + '</span>' : '') + '</div>';
+    h += '<div class="cp-h">What to know</div><ul class="cp-pts">' + (r.points || []).map(function(p) { return '<li>' + ppEsc(p) + '</li>'; }).join('') + '</ul>';
+    if (r.notes) h += '<div class="cp-h">What they told us</div><div class="cp-note">' + ppEsc(r.notes) + '</div>';
+    if (r.district && (r.district.why || r.district.nextPlay)) h += '<div class="cp-h">The district</div><ul class="cp-pts">' + [r.district.why, r.district.nextPlay ? 'Suggested play: ' + r.district.nextPlay : ''].filter(Boolean).map(function(p) { return '<li>' + ppEsc(p) + '</li>'; }).join('') + '</ul>';
+    if (r.emails && r.emails.length) h += '<div class="cp-h">Emails so far</div><div class="cp-mail">' + r.emails.map(function(e) { return '<div class="d">' + ppEsc(e.when) + '</div><div class="s" title="' + ppEsc(e.subject) + '">' + ppEsc(e.subject) + '</div><div class="o' + (e.dir === 'in' ? ' in' : e.opened ? ' y' : '') + '">' + (e.dir === 'in' ? 'from them' : e.opened ? 'opened' : 'not opened') + '</div>'; }).join('') + '</div>';
+    if (r.signals && r.signals.length) h += '<div class="cp-h">In the news</div>' + r.signals.map(function(s) { return '<div class="cp-sig">' + (s.url ? '<a href="' + ppEsc(s.url) + '" target="_blank" rel="noopener">' + ppEsc(s.title) + '</a>' : ppEsc(s.title)) + ' <span style="color:var(--text3)">' + ppEsc(s.when) + '</span>' + (s.line ? '<small>Opening line: ' + ppEsc(s.line) + '</small>' : s.why ? '<small>' + ppEsc(s.why) + '</small>' : '') + '</div>'; }).join('');
+    ppOpenModal('<div class="modal-header"><button class="modal-close" onclick="closeModal()">&#x2715;</button><h2>Call ' + ppEsc(who) + '</h2><div class="modal-subtitle">' + sub + (r.show ? (sub ? ' &middot; ' : '') + ppEsc(r.show) + ' lead' : '') + '</div></div><div class="modal-body">' + h + '</div>'
+      + '<div class="pp-modal-actions"><div class="cp-done"><input type="text" id="cpNote" placeholder="How did it go? (optional, saved on the lead in Close)" aria-label="Call note">' + (r.closeUrl ? '<a class="pp-btn" href="' + ppEsc(r.closeUrl) + '" target="_blank" rel="noopener">Open in Close</a>' : '') + '<button class="pp-btn primary" id="cpDone">Mark as called</button></div></div>');
+    var btn = document.getElementById('cpDone'); if (btn) btn.onclick = async function() {
+      btn.disabled = true; btn.textContent = 'Saving...';
+      try { var d = await ppApi('callDone', { id: id, outcome: 'called', note: (document.getElementById('cpNote') || {}).value || '' }, 90000); if (!d.success) throw new Error(d.error || 'Could not save it');
+        closeModal(); showToast('Marked as called. The task in Close is closed.' + (d.released ? ' The last email is released and will go out.' : ''), 'success');
+        try { if (window.fqCallsReload) fqCallsReload(id); } catch (e) {} try { if (typeof tdRefresh === 'function' && document.getElementById('todayView') && document.getElementById('todayView').classList.contains('active')) tdRefresh(); } catch (e) {} }
+      catch (e) { btn.disabled = false; btn.textContent = 'Mark as called'; showToast(e.message, 'error'); }
+    };
   };
 })();
 </script>
