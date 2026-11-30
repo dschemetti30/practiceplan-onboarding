@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v247 · Nov 30">
+  <meta name="pp-build" content="v248 · Nov 30b">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v247 · Nov 30';
+    var PP_BUILD = 'v248 · Nov 30b';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17427,7 +17427,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Sales', q: 'Who do the follow-up emails come from, and what do they say?', view: 'followup', s: ['Sequences run in Close, from the sender set for that show or source.', '<b>Preview the emails</b> in the row\'s three-dot menu shows what will go and from whom.'], k: 'sender from sequence preview' },
 
     { a: 'Prospecting', q: 'What is Signals for?', view: 'signals', s: ['Signals gathers news about districts and schools, such as bonds, new facilities and leadership changes. It is a list of reasons to reach out.', 'Star what matters, add a note, or dismiss what does not. What teammates did with an article shows on it.'], k: 'news signals bond' },
-    { a: 'Prospecting', q: 'How does a signal get onto the lead in Close?', view: 'signals', s: ['It happens on its own. When a signal names a district that is in Close, a note is added to that lead with the headline, why it matters and the link.', 'A green "On the lead in Close" mark on the card means it is there. A dashed "Add to the lead in Close" button means it is not yet; press it to add it now.', 'To add the past year of signals in one go, press "Add past signals to Close" in the bar at the top of Signals. Each lead gets one note listing its signals.', 'Strong signals from the last 90 days also make a task for the lead owner in Close.'], k: 'signal close note task history lead' },
+    { a: 'Prospecting', q: 'How does a signal get onto the lead in Close?', view: 'signals', s: ['It happens on its own. When a signal names a district that is in Close, a note is added to that lead with the headline, why it matters and the link.', 'A green "On the lead in Close" mark on the card means it is there. A dashed "Add to the lead in Close" button means it is not yet; press it to add it now.', 'If the card names a district but shows "Find the lead in Close", the signal is not linked to a lead yet. Press it: the tool looks the district up, asks if it is unsure, or lets you paste the lead\'s address from Close.', 'To add the past year of signals in one go, press "Add past signals to Close" in the bar at the top of Signals. Each lead gets one note listing its signals.', 'Strong signals from the last 90 days also make a task for the lead owner in Close.'], k: 'signal close note task history lead' },
     { a: 'Prospecting', q: 'What does Close CRM Insights show?', view: 'intel', s: ['Leads and opportunities from Close in one place, so you can see where your time is best spent.'], k: 'close crm insights opportunities' },
 
     { a: 'Marketing', q: 'How do I ask marketing for something?', view: 'requests', s: ['Open <b>Marketing, Marketing Requests</b> and add what you need and when you need it.', 'Requests for an upcoming show are created for you ahead of the show.'], k: 'request creative design' },
@@ -17441,6 +17441,9 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-11-30b', when: 'Nov 30, 2026 · second update', items: [
+      { t: 'More signals find their district in Close', view: 'signals', d: 'A signal is now matched to its Close lead by the organization named on the card, not only by the exact wording of the headline. Cards that name an organization but are not linked yet have a "Find the lead in Close" button: a sure match links and is written to the lead, a likely one asks you first, and otherwise you can paste the lead\'s address from Close. The labels across the top of a card no longer break onto two lines.' }
+    ] },
     { id: '2026-11-30a', when: 'Nov 30, 2026', items: [
       { t: 'Signals now land on the lead in Close', view: 'signals', d: 'When a signal is matched to a district in Close, it is added to that lead\'s history as a note: the headline, why it matters, the opening line and the link. Strong signals from the last 90 days also make a task for the lead owner. Starring, taking or noting a signal is added too. A bar at the top of Signals has the switch and a one-time button that adds the past year of signals, one note per lead.' }
     ] },
@@ -18391,6 +18394,7 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     try { var r = await ppApi('signalsCloseState', {}, 60000); if (r && r.success) { st = r; paint(); } } catch (e) {}
     loading = false;
   }
+  window.sgCloseReload = load;
   function barHtml() {
     var w = st.waiting || { leads: 0, signals: 0, tasks: 0 }, h = '<div class="sgc-grow"><b>Close CRM history</b> ';
     if (!st.on) h += 'is off. Matched signals are not being added to their leads.';
@@ -18455,6 +18459,53 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     if (h.querySelector('.sg-card') && !st) load();
   }
   setInterval(watch, 1500);
+})();
+</script>
+<style>
+/* v248: signal cards. The chips across the top never break inside themselves; the row wraps instead. */
+.sg-top{flex-wrap:wrap;row-gap:6px}
+.sg-top .sg-seen,.sg-top .sg-new,.sg-top .sg-pick,.sg-top .sg-kind,.sg-top .sp-chip{white-space:nowrap;flex:none}
+.sgc-find{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--text2)}
+.sgc-find input{flex:1 1 150px;min-width:0;height:28px;padding:0 8px;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:11.5px}
+.sgc-find .pp-btn{padding:4px 10px;font-size:11px}
+</style>
+<script>
+// ---- v248: a signal that names an organization but is not linked to a Close lead gets a "Find the lead in Close" button.
+// A sure match links and is written to Close; a likely one asks; otherwise the lead's address can be pasted in.
+(function() {
+  function redraw() { try { sgLoad(true).then(function() { sgRender(); }); } catch (e) {} try { if (window.sgCloseReload) sgCloseReload(); } catch (e2) {} }
+  function done(r) { showToast(r.posted ? 'Linked, and added to the lead in Close' + (r.task ? ' with a task' : '') : 'Linked to the lead in Close', 'success'); redraw(); }
+  function fail(e) { showToast(e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v207)' : ''), 'error'); }
+  function box(card) { var b = card.querySelector('.sgc-find'); if (!b) { b = document.createElement('div'); b.className = 'sgc-find'; var org = card.querySelector('.sg-org'); (org || card).insertAdjacentElement(org ? 'afterend' : 'beforeend', b); } return b; }
+  window.sgFindLead = async function(id, btn) {
+    var card = btn.closest('.sg-card'); btn.disabled = true; btn.textContent = 'Looking...';
+    try {
+      var r = await ppApi('signalFindLead', { id: id }, 90000); if (!r.success) throw new Error(r.error || 'Could not look it up');
+      if (r.matched) return done(r);
+      btn.remove(); var b = box(card);
+      if (r.possible) { b.innerHTML = '<span>Is it <b>' + ppEsc(r.possible.name) + '</b>?' + (r.note ? ' (' + ppEsc(r.note) + ')' : '') + '</span><button class="pp-btn primary">Yes, link it</button><button class="pp-btn">No</button>'; var bs = b.querySelectorAll('button'); bs[0].onclick = function() { sgSetLead(id, r.possible.id, bs[0]); }; bs[1].onclick = function() { paste(id, b, ''); }; }
+      else paste(id, b, r.why || '');
+    } catch (e) { btn.disabled = false; btn.textContent = 'Find the lead in Close'; fail(e); }
+  };
+  function paste(id, b, why) { b.innerHTML = '<span>' + ppEsc(why || 'Not that one.') + ' Paste the lead\'s address from Close:</span><input type="text" placeholder="https://app.close.com/lead/lead_..." aria-label="Close lead address"><button class="pp-btn primary">Link</button>'; var inp = b.querySelector('input'), go = b.querySelector('button'); go.onclick = function() { sgSetLead(id, inp.value, go); }; inp.onclick = function(ev) { ev.stopPropagation(); }; }
+  window.sgSetLead = async function(id, lead, btn) {
+    if (!String(lead || '').trim()) { showToast('Paste the lead\'s address from Close first', 'error'); return; }
+    if (btn) btn.disabled = true;
+    try { var r = await ppApi('signalSetLead', { id: id, leadId: lead }, 90000); if (!r.success) throw new Error(r.error || 'Could not link it'); done(r); }
+    catch (e) { if (btn) btn.disabled = false; fail(e); }
+  };
+  // add the button to cards that show an organization chip without a Close match
+  setInterval(function() {
+    var h = document.getElementById('sgHost'); if (!h) return;
+    h.querySelectorAll('.sg-card[data-id]').forEach(function(card) {
+      if (card.querySelector('.sgc-findbtn, .sgc-find, .sgc-mark')) return;
+      var org = card.querySelector('.sg-org'); if (!org || org.querySelector('.sp-chip.mail')) return;
+      var chip = org.querySelector('.sp-chip'); if (!chip) return;
+      var el = document.createElement('button'); el.type = 'button'; el.className = 'sgc-mark sgc-findbtn'; el.title = 'Look for this organization on the Close lead list and link the signal to it'; el.textContent = 'Find the lead in Close';
+      el.onclick = function(ev) { ev.stopPropagation(); sgFindLead(card.getAttribute('data-id'), el); };
+      chip.insertAdjacentElement('afterend', el);
+    });
+  }, 1200);
 })();
 </script>
 </body>
