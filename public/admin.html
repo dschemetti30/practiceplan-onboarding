@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v244 · Nov 23c">
+  <meta name="pp-build" content="v247 · Nov 30">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -1683,7 +1683,7 @@
     .mk-col-bars i.sent{background:var(--pp-blue)}.mk-col-bars i.opened{background:var(--pp-green)}.mk-col-bars i.rep{background:#7c3aed}
     .mk-col-l{font-size:9px;color:var(--text3)}.mk-col-v{font-size:10px;font-weight:700;color:var(--text2)}
     .cp-metrics{font-size:11px;color:var(--text2)}
-    .pp-chip.cp-linkedin{background:var(--kb-dbeafe,#dbeafe);color:var(--kf-1d4ed8,#1d4ed8)}.pp-chip.cp-facebook{background:var(--kb-e0e7ff,#e0e7ff);color:var(--kf-3730a3,#3730a3)}.pp-chip.cp-instagram{background:var(--kb-fce7f3,#fce7f3);color:var(--kf-be185d,#be185d)}.pp-chip.cp-x{background:var(--kb-e5e7eb,#e5e7eb);color:var(--kf-111827,#111827)}.pp-chip.cp-email{background:var(--kb-fef3c7,#fef3c7);color:var(--kf-b45309,#b45309)}.pp-chip.cp-blog{background:var(--kb-d1fae5,#d1fae5);color:var(--kf-065f46,#065f46)}.pp-chip.cp-video{background:var(--kb-ede9fe,#ede9fe);color:var(--kf-6d28d9,#6d28d9)}.pp-chip.cp-other{background:var(--bg);color:var(--text2)}
+    .pp-chip.cp-linkedin{background:var(--kb-dbeafe,#dbeafe);color:var(--kf-1d4ed8,#1d4ed8)}.pp-chip.cp-facebook{background:var(--kb-e0e7ff,#e0e7ff);color:var(--kf-3730a3,#3730a3)}.pp-chip.cp-instagram{background:var(--kb-fce7f3,#fce7f3);color:var(--kf-be185d,#be185d)}.pp-chip.cp-x{background:var(--kb-e5e7eb,#e5e7eb);color:var(--kf-111827,#111827)}.pp-chip.cp-youtube{background:var(--kb-fee2e2,#fee2e2);color:var(--kf-b91c1c,#b91c1c)}.pp-chip.cp-email{background:var(--kb-fef3c7,#fef3c7);color:var(--kf-b45309,#b45309)}.pp-chip.cp-blog{background:var(--kb-d1fae5,#d1fae5);color:var(--kf-065f46,#065f46)}.pp-chip.cp-video{background:var(--kb-ede9fe,#ede9fe);color:var(--kf-6d28d9,#6d28d9)}.pp-chip.cp-other{background:var(--bg);color:var(--text2)}
     #cpTable{table-layout:fixed;min-width:1040px}
     #cpTable th:nth-child(1){width:11%}#cpTable th:nth-child(2){width:27%}#cpTable th:nth-child(3){width:10%}#cpTable th:nth-child(4){width:10%}#cpTable th:nth-child(5){width:10%}#cpTable th:nth-child(6){width:10%}#cpTable th:nth-child(7){width:7%}#cpTable th:nth-child(8){width:11%}#cpTable th:nth-child(9){width:4%}
     #cpTable td{overflow:hidden;text-overflow:ellipsis}
@@ -2547,7 +2547,7 @@
       <div class="view-content" id="contentView">
         <div class="pp-stat-strip" id="cpStats"></div>
         <div class="table-section">
-          <div class="controls-row"><div class="cp-toolbar-left"><div class="section-title">Content Calendar</div><div class="pp-view-toggle" id="cpViewToggle"></div></div><div class="controls-right"><div class="controls-group filters-group"><div class="styled-select"><select onchange="cpFilter=this.value;renderContent()"><option value="all">Everything</option><option value="published">Published</option><option value="scheduled">Scheduled and drafted</option><option value="ideas">Ideas</option><option value="upcoming">Upcoming and in progress</option><option value="ch:LinkedIn">LinkedIn</option><option value="ch:Facebook">Facebook</option><option value="ch:Instagram">Instagram</option><option value="ch:X">X</option><option value="ch:Email">Email</option><optgroup label="By type"><option value="ty:Partner Announcement">Partner Announcement</option><option value="ty:Trade Show">Trade Show</option><option value="ty:Testimonial">Testimonial</option><option value="ty:Go-Live">Go-Live</option><option value="ty:Product Update">Product Update</option><option value="ty:Tip / How-to">Tip / How-to</option><option value="ty:Event Recap">Event Recap</option><option value="ty:Company News">Company News</option><option value="ty:Hiring">Hiring</option><option value="ty:Other">Other</option></optgroup></select></div><div class="styled-select"><select onchange="cpSort=this.value;renderContent()"><option value="recent">Most recent first</option><option value="oldest">Oldest first</option><option value="engagement">Most engagement</option><option value="reach">Most reach</option><option value="channel">By channel</option></select></div></div><div class="controls-group actions-group"><button class="text-action-btn" onclick="startImageImport()" title="Upload many images at once and attach each to its post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Add images</button><button class="text-action-btn" onclick="startContentImport()" title="Bring already-published posts onto the calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Import posts</button><button class="text-action-btn" onclick="openContentModal(null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New Post</button></div></div></div>
+          <div class="controls-row"><div class="cp-toolbar-left"><div class="section-title">Content Calendar</div><div class="pp-view-toggle" id="cpViewToggle"></div></div><div class="controls-right"><div class="controls-group filters-group"><div class="styled-select"><select onchange="cpFilter=this.value;renderContent()"><option value="all">Everything</option><option value="published">Published</option><option value="scheduled">Scheduled and drafted</option><option value="ideas">Ideas</option><option value="upcoming">Upcoming and in progress</option><option value="ch:LinkedIn">LinkedIn</option><option value="ch:Facebook">Facebook</option><option value="ch:Instagram">Instagram</option><option value="ch:X">X</option><option value="ch:YouTube">YouTube</option><option value="ch:Email">Email</option><optgroup label="By type"><option value="ty:Partner Announcement">Partner Announcement</option><option value="ty:Trade Show">Trade Show</option><option value="ty:Testimonial">Testimonial</option><option value="ty:Go-Live">Go-Live</option><option value="ty:Product Update">Product Update</option><option value="ty:Tip / How-to">Tip / How-to</option><option value="ty:Event Recap">Event Recap</option><option value="ty:Company News">Company News</option><option value="ty:Hiring">Hiring</option><option value="ty:Other">Other</option></optgroup></select></div><div class="styled-select"><select onchange="cpSort=this.value;renderContent()"><option value="recent">Most recent first</option><option value="oldest">Oldest first</option><option value="engagement">Most engagement</option><option value="reach">Most reach</option><option value="channel">By channel</option></select></div></div><div class="controls-group actions-group"><button class="text-action-btn" onclick="startImageImport()" title="Upload many images at once and attach each to its post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Add images</button><button class="text-action-btn" onclick="startContentImport()" title="Bring already-published posts onto the calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Import posts</button><button class="text-action-btn" onclick="openContentModal(null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New Post</button></div></div></div>
           <div id="cpGallery"></div>
           <div class="table-wrapper"><table class="pp-table" id="cpTable"><thead><tr><th>When</th><th>Post</th><th>Channel</th><th>Status</th><th>Owner</th><th>Campaign</th><th>Links</th><th>Results</th><th></th></tr></thead><tbody id="cpTableBody"><tr><td colspan="9" class="pp-empty">Loading...</td></tr></tbody></table></div>
         </div>
@@ -2555,7 +2555,7 @@
 
       <!-- ===== Marketing: Social ===== -->
       <div class="view-content" id="socialView">
-        <div class="controls-row"><div><div class="section-title">Social Performance</div><div class="pp-toolbar-note" id="socialHead"></div></div><div class="controls-right"><div class="controls-group filters-group"><div class="styled-select"><select onchange="socChannel=this.value;renderSocial()"><option value="all">All channels</option><option>LinkedIn</option><option>Facebook</option><option>Instagram</option><option>X</option><option>Email</option><option>Blog</option><option>Video</option></select></div></div><div class="controls-group actions-group"><button class="text-action-btn" onclick="switchView('content')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Content Calendar</button><button class="text-action-btn" onclick="startContentImport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Import posts</button></div></div></div>
+        <div class="controls-row"><div><div class="section-title">Social Performance</div><div class="pp-toolbar-note" id="socialHead"></div></div><div class="controls-right"><div class="controls-group filters-group"><div class="styled-select"><select onchange="socChannel=this.value;renderSocial()"><option value="all">All channels</option><option>LinkedIn</option><option>Facebook</option><option>Instagram</option><option>X</option><option>YouTube</option><option>Email</option><option>Blog</option><option>Video</option></select></div></div><div class="controls-group actions-group"><button class="text-action-btn" onclick="switchView('content')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Content Calendar</button><button class="text-action-btn" onclick="startContentImport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Import posts</button></div></div></div>
         <div id="socialBody"><div class="pp-empty">Loading...</div></div>
       </div>
 
@@ -6804,7 +6804,7 @@
     async function syncOutreachNow(btn) { var o = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<svg class="pp-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.2-8.56"/></svg> Syncing with Close (a minute or two)...'; try { var r = await ppApi('syncOutreach', {}, 170000); if (!r.success) throw new Error(r.error); await loadOutreach(true); renderOutreach(); showToast('Outreach synced: ' + r.sequences + ' sequences, ' + r.weeks + ' rep-weeks', 'success'); } catch(e) { showToast(e.message, 'error'); } btn.disabled = false; btn.innerHTML = o; }
 
     // ---- content calendar ----
-    var CP_CHANNELS = ['LinkedIn', 'Facebook', 'Instagram', 'X', 'Email', 'Blog', 'Video', 'Other'], CP_STATUSES = [{ val: 'idea', label: 'Idea', cls: 'unset' }, { val: 'drafted', label: 'Drafted', cls: 'need-to-book' }, { val: 'scheduled', label: 'Scheduled', cls: 'aud-supers' }, { val: 'published', label: 'Published', cls: 'booked' }];
+    var CP_CHANNELS = ['LinkedIn', 'Facebook', 'Instagram', 'X', 'YouTube', 'Email', 'Blog', 'Video', 'Other'], CP_STATUSES = [{ val: 'idea', label: 'Idea', cls: 'unset' }, { val: 'drafted', label: 'Drafted', cls: 'need-to-book' }, { val: 'scheduled', label: 'Scheduled', cls: 'aud-supers' }, { val: 'published', label: 'Published', cls: 'booked' }];
     var CP_COLS = ['id', 'date', 'channel', 'status', 'title', 'copy', 'assetUrl', 'postUrl', 'owner', 'campaign', 'impressions', 'engagements', 'clicks', 'notes', 'format', 'reach', 'likes', 'comments', 'shares', 'results', 'type', 'updatedAt', 'updatedBy'];
     var cpList = [], cpLoaded = false, cpError = '', cpFilter = 'upcoming';
     async function loadContentPosts(force) { if (cpLoaded && !force) return; try { var r = await ppApi('getContentPosts'); if (r.success) { cpList = (r.rows || []).map(function(x) { var o = {}; CP_COLS.forEach(function(c) { o[c] = x[c] === undefined ? '' : String(x[c]); }); return o; }); cpLoaded = true; cpError = ''; } else cpError = r.error || 'Unknown error'; } catch(e) { cpError = e.message; } }
@@ -7008,7 +7008,7 @@
       document.querySelectorAll('.cpi-tabs button').forEach(function(b) { b.classList.toggle('on', b === btn || (!btn && b.textContent.indexOf('Paste') === 0)); });
       var el = document.getElementById('cpiBody');
       if (mode === 'paste') {
-        el.innerHTML = '<p style="font-size:13px;color:var(--text2);margin:10px 0">Select the whole post on Facebook, Instagram, X or LinkedIn (page name, date, caption, the like and comment counts, all of it), copy, and paste here. The tool recognizes each platform\'s layout, keeps the caption, reads the date, and pulls likes, comments, shares and views into the results. Several posts in one paste are fine; leave a blank line between them or just paste them back to back.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><div class="styled-select"><select id="cpiChannel"><option value="">Detect platform from the paste</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>X</option><option>Other</option></select></div><div class="styled-select"><select id="cpiYear">' + [0, 1, 2].map(function(n) { var y = new Date().getFullYear() - n; return '<option value="' + y + '">Year for dates without one: ' + y + '</option>'; }).join('') + '</select></div></div><textarea id="cpiText" class="cpi-text" placeholder="September 12&#10;Huge week at THSADA. Thanks to everyone who stopped by the booth...&#10;&#10;---&#10;&#10;Sep 3&#10;Eustace ISD is live on PracticePlan!"></textarea><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button class="import-btn secondary" onclick="closeImport()">Cancel</button><button class="import-btn" onclick="cpPreviewPaste()">Preview posts</button></div>';
+        el.innerHTML = '<p style="font-size:13px;color:var(--text2);margin:10px 0">Select the whole post on Facebook, Instagram, X, LinkedIn or YouTube (page name, date, caption, the like and comment counts, all of it), copy, and paste here. The tool recognizes each platform\'s layout, keeps the caption, reads the date, and pulls likes, comments, shares and views into the results. Several posts in one paste are fine; leave a blank line between them or just paste them back to back.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><div class="styled-select"><select id="cpiChannel"><option value="">Detect platform from the paste</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>X</option><option>Other</option></select></div><div class="styled-select"><select id="cpiYear">' + [0, 1, 2].map(function(n) { var y = new Date().getFullYear() - n; return '<option value="' + y + '">Year for dates without one: ' + y + '</option>'; }).join('') + '</select></div></div><textarea id="cpiText" class="cpi-text" placeholder="September 12&#10;Huge week at THSADA. Thanks to everyone who stopped by the booth...&#10;&#10;---&#10;&#10;Sep 3&#10;Eustace ISD is live on PracticePlan!"></textarea><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button class="import-btn secondary" onclick="closeImport()">Cancel</button><button class="import-btn" onclick="cpPreviewPaste()">Preview posts</button></div>';
       } else {
         if (!(socialLoaded && social && social.connected)) { el.innerHTML = '<div class="pp-empty"><strong>Facebook and Instagram are not connected yet</strong>Set them up on the Social tab, sync once, and every synced post can be pulled into the calendar from here with its date, caption, image and reach.</div>'; return; }
         var have = {}; cpList.forEach(function(p) { if (p.postUrl) have[p.postUrl] = true; });
@@ -7148,7 +7148,7 @@
     // =====================================================================
     var socPeriod = 90, socChannel = 'all';
     function socSetPeriod(n) { socPeriod = n; renderSocial(); }
-    var SOC_COLORS = { LinkedIn: '#1d4ed8', Facebook: '#3730a3', Instagram: '#be185d', X: '#111827', Email: '#b45309', Blog: '#065f46', Video: '#6d28d9', Other: '#64748b' };
+    var SOC_COLORS = { LinkedIn: '#1d4ed8', Facebook: '#3730a3', Instagram: '#be185d', X: '#111827', YouTube: '#b91c1c', Email: '#b45309', Blog: '#065f46', Video: '#6d28d9', Other: '#64748b' };
     function socNum(p, k) { return +String(p[k] || '').replace(/[^0-9.]/g, '') || 0; }
     function socReach(p) { return socNum(p, 'reach') || socNum(p, 'impressions'); }
     function socEng(p) { return socNum(p, 'engagements') || (socNum(p, 'likes') + socNum(p, 'comments') + socNum(p, 'shares') + socNum(p, 'clicks')); }
@@ -7236,6 +7236,7 @@
     var CP_PAGE_NAMES = ['practiceplan', 'practice plan', 'practiceplan.io', '@practiceplan'];
     function cpDetectPlatform(t) {
       var s = String(t || '');
+      if (/youtube\.com|youtu\.be|\bsubscribers?\b|\bsubscribe\b|\bviews?\s+(streamed\s+)?\d+\s+(minutes?|hours?|days?|weeks?|months?|years?)\s+ago|\bpremiered\b/i.test(s)) return 'YouTube';
       if (/\b(reposts?|quotes?|bookmarks?)\b[\s\S]*\bviews\b|\d[\d.,]*[KM]?\s+views\b|·\s*\w{3}\s+\d{1,2},\s*20\d{2}|@\w+\s*·/i.test(s)) return 'X';
       if (/\bfollowers\b[\s\S]{0,40}\b\d+(d|w|mo|h)\s*•|•\s*(edited|visible to anyone)|\bcelebrate\b|\bsupport\b.*\binsightful\b|\brepost\b/i.test(s)) return 'LinkedIn';
       if (/view all \d+ comments|\d[\d,]* likes\b|add a comment|liked by .+ and others|original audio/i.test(s)) return 'Instagram';
@@ -7256,7 +7257,7 @@
         if (skip[i]) return;
         CP_PAGE_NAMES.forEach(function(n) { if (l.toLowerCase().indexOf(n + ' ') === 0 && l.length > n.length + 8) l = l.slice(n.length + 1); });
         var low = l.toLowerCase();
-        var u = l.match(/https?:\/\/(?:www\.)?(?:facebook|instagram|fb|x|twitter|linkedin|lnkd)\.[a-z]+\/\S+/i); if (u && !out.postUrl) out.postUrl = u[0];
+        var u = l.match(/https?:\/\/(?:www\.)?(?:facebook|instagram|fb|x|twitter|linkedin|lnkd|youtube|youtu)\.[a-z]+\/\S+/i); if (u && !out.postUrl) out.postUrl = u[0];
         // metrics
         var m;
         if ((m = l.match(/^([\d.,]+[KkMm]?)\s+likes?$/i)) || (m = l.match(/^likes?\s*[:·]?\s*([\d.,]+[KkMm]?)$/i))) { out.likes = String(cpNum(m[1])); return; }
@@ -7302,8 +7303,8 @@
     // =====================================================================
     // CONTENT v3: one post, many platforms; per-platform results; upload that explains itself
     // =====================================================================
-    var CP_PLATFORMS = ['LinkedIn', 'X', 'Facebook', 'Instagram', 'Email', 'Blog', 'Video', 'Other'];
-    var CP_ICON = { LinkedIn: 'in', X: 'X', Facebook: 'f', Instagram: 'ig', Email: '@', Blog: 'B', Video: '▶', Other: '•' };
+    var CP_PLATFORMS = ['LinkedIn', 'X', 'Facebook', 'Instagram', 'YouTube', 'Email', 'Blog', 'Video', 'Other'];
+    var CP_ICON = { LinkedIn: 'in', X: 'X', Facebook: 'f', Instagram: 'ig', YouTube: 'yt', Email: '@', Blog: 'B', Video: '▶', Other: '•' };
     function cpChannels(p) { return String(p.channel || '').split(/\s*,\s*/).filter(Boolean); }
     function cpResults(p) { try { var r = JSON.parse(p.results || '{}'); return (r && typeof r === 'object') ? r : {}; } catch(e) { return {}; } }
     function cpPlatformIcons(p, size) {
@@ -7407,7 +7408,7 @@
     // =====================================================================
     // FOLLOWER TRACKER (manual counts, trended)
     // =====================================================================
-    var FOL_PLATFORMS = ['LinkedIn', 'X', 'Facebook', 'Instagram'], folRows = [], folLoaded = false;
+    var FOL_PLATFORMS = ['LinkedIn', 'X', 'Facebook', 'Instagram', 'YouTube'], folRows = [], folLoaded = false;
     async function loadFollowers(force) { if (folLoaded && !force) return; try { var r = await ppApi('getFollowers'); if (r.success) { folRows = (r.rows || []).map(function(x) { return { id: x.id, date: String(x.date || '').slice(0, 10), platform: x.platform, followers: +String(x.followers || '').replace(/[^0-9]/g, '') || 0, notes: x.notes || '' }; }).filter(function(x) { return x.date && x.platform; }); folLoaded = true; } } catch(e) {} }
     function folSeries(pl) { return folRows.filter(function(r) { return r.platform === pl; }).sort(function(a, b) { return a.date < b.date ? -1 : 1; }); }
     function folLine(series, color) {
@@ -11021,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v244 · Nov 23c';
+    var PP_BUILD = 'v247 · Nov 30';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17426,6 +17427,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Sales', q: 'Who do the follow-up emails come from, and what do they say?', view: 'followup', s: ['Sequences run in Close, from the sender set for that show or source.', '<b>Preview the emails</b> in the row\'s three-dot menu shows what will go and from whom.'], k: 'sender from sequence preview' },
 
     { a: 'Prospecting', q: 'What is Signals for?', view: 'signals', s: ['Signals gathers news about districts and schools, such as bonds, new facilities and leadership changes. It is a list of reasons to reach out.', 'Star what matters, add a note, or dismiss what does not. What teammates did with an article shows on it.'], k: 'news signals bond' },
+    { a: 'Prospecting', q: 'How does a signal get onto the lead in Close?', view: 'signals', s: ['It happens on its own. When a signal names a district that is in Close, a note is added to that lead with the headline, why it matters and the link.', 'A green "On the lead in Close" mark on the card means it is there. A dashed "Add to the lead in Close" button means it is not yet; press it to add it now.', 'To add the past year of signals in one go, press "Add past signals to Close" in the bar at the top of Signals. Each lead gets one note listing its signals.', 'Strong signals from the last 90 days also make a task for the lead owner in Close.'], k: 'signal close note task history lead' },
     { a: 'Prospecting', q: 'What does Close CRM Insights show?', view: 'intel', s: ['Leads and opportunities from Close in one place, so you can see where your time is best spent.'], k: 'close crm insights opportunities' },
 
     { a: 'Marketing', q: 'How do I ask marketing for something?', view: 'requests', s: ['Open <b>Marketing, Marketing Requests</b> and add what you need and when you need it.', 'Requests for an upcoming show are created for you ahead of the show.'], k: 'request creative design' },
@@ -17439,6 +17441,12 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-11-30a', when: 'Nov 30, 2026', items: [
+      { t: 'Signals now land on the lead in Close', view: 'signals', d: 'When a signal is matched to a district in Close, it is added to that lead\'s history as a note: the headline, why it matters, the opening line and the link. Strong signals from the last 90 days also make a task for the lead owner. Starring, taking or noting a signal is added too. A bar at the top of Signals has the switch and a one-time button that adds the past year of signals, one note per lead.' }
+    ] },
+    { id: '2026-11-25a', when: 'Nov 25, 2026', items: [
+      { t: 'YouTube is the fifth social platform', view: 'social', d: 'YouTube can be chosen on a post, filtered on the Content Calendar and Social Performance, and has its own box and card under Followers for the channel\'s subscriber count. Pasting a video\'s page is recognized as YouTube.' }
+    ] },
     { id: '2026-11-23c', when: 'Nov 23, 2026 · third update', items: [
       { t: 'APPA conferences are in the Show Pipeline', view: 'showpipeline', d: 'Twelve conferences from APPA, the facilities association for colleges and universities, are in the pipeline inbox to review: the 2027 national conference in Salt Lake City, the six regional conferences and four chapter conferences. Most have no city yet because APPA has not posted one.' }
     ] },
@@ -18036,6 +18044,8 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
   .tp-table.tp-fit td:nth-child(1){min-width:0}
   .tp-table.tp-fit th:nth-child(n),.tp-table.tp-fit td:nth-child(n){display:table-cell}
   .tp-table.tp-fit td{white-space:nowrap}
+  .tp-table.tp-fit td.tf-act{overflow:visible;padding-right:14px}
+  .tp-table.tp-fit td.tf-act .pp-close-link{white-space:nowrap}
   .tp-table.tp-fit .tp-play{max-width:100%;min-width:0;margin-top:5px;font-size:11.5px;font-weight:500;line-height:1.5;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tp-table.tp-fit .tp-play > div:first-child:not(.ca-sub):not(.tp-why){display:inline;margin-right:6px}
   .tp-table.tp-fit .tp-play .tp-flag{vertical-align:1px}
@@ -18183,7 +18193,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     });
     ths[n - 1].className = 'tf-act'; ths[n - 1].innerHTML = btn('intel'); if (wantNear) ths[iNear].textContent = 'Nearest customer';
     ths[iPlay].remove(); if (!wantNear) ths[iNear].remove();
-    var widths = [].slice.call(t.querySelectorAll('thead th')).map(function(th, i) { var x = th.textContent.trim().toLowerCase(); return i === 0 ? 0 : /^score/.test(x) ? 148 : /^nearest/.test(x) ? 210 : /^opportunity/.test(x) ? 190 : /^rep/.test(x) ? 62 : 52; });
+    var widths = [].slice.call(t.querySelectorAll('thead th')).map(function(th, i) { var x = th.textContent.trim().toLowerCase(); return i === 0 ? 0 : /^score/.test(x) ? 156 : /^nearest/.test(x) ? 210 : /^opportunity/.test(x) ? 216 : /^rep/.test(x) ? 64 : 124; });
     t.removeAttribute('style'); colgroup(t, widths, 300); t.classList.add('tp-fit'); spans(t, widths.length);
     return tpl.innerHTML;
   }
@@ -18355,6 +18365,96 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
   var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(addTab, 380); };
   var _sv = switchView; switchView = function(view) { var r = _sv.apply(this, arguments); if (view === 'confhistory') { draw(); load(!!ch.data); } return r; };
   try { window.PP_SEARCH_EXTRA = window.PP_SEARCH_EXTRA || []; window.PP_SEARCH_EXTRA.push(function(add) { add({ g: 'Pages', kind: 'page', title: 'Conference History', crumb: 'Events · Conference History', open: function() { switchView('confhistory'); } }, ['conference history', 'year over year', 'coverage', 'gaps', 'associations', 'asbo', 'athletic directors association']); }); } catch (e) {}
+})();
+</script>
+<style>
+/* v247: Signals on the Close lead */
+#sgCloseBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:12.5px;color:var(--text2)}
+#sgCloseBar b{color:var(--text);font-size:13px}
+#sgCloseBar .sgc-grow{flex:1 1 260px;min-width:0}
+#sgCloseBar .pp-btn{padding:6px 12px;font-size:12px}
+.sgc-mark.sp-chip.sgc-on{background:rgba(20,168,78,.12);color:var(--pp-green,#14a84e);border-color:transparent;margin-left:6px}
+.sgc-mark.sp-chip.sgc-gone{margin-left:6px}
+button.sgc-mark{margin-left:6px;padding:2px 9px;border-radius:50px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;background:transparent;color:var(--pp-blue,#0777bb);border:1px dashed var(--pp-blue,#0777bb);white-space:nowrap}
+button.sgc-mark:hover{background:rgba(7,119,187,.08)}
+button.sgc-mark:disabled{opacity:.5;cursor:default}
+</style>
+<script>
+// ---- v247: Signals on the Close lead. Marks each matched signal as on (or not yet on) its lead in Close, lets one be added
+// by hand, and holds the switch and the one-time history run. Works on the finished cards, so the Signals renderer is untouched.
+(function() {
+  var st = null, loading = false, running = false, armed = false, prog = '', seenHost = null, timer = null;
+  function host() { return document.getElementById('sgHost'); }
+  function day(iso) { try { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+  async function load() {
+    if (loading) return; loading = true;
+    try { var r = await ppApi('signalsCloseState', {}, 60000); if (r && r.success) { st = r; paint(); } } catch (e) {}
+    loading = false;
+  }
+  function barHtml() {
+    var w = st.waiting || { leads: 0, signals: 0, tasks: 0 }, h = '<div class="sgc-grow"><b>Close CRM history</b> ';
+    if (!st.on) h += 'is off. Matched signals are not being added to their leads.';
+    else if (running) h += ppEsc(prog || 'Adding past signals to their leads...');
+    else if (w.signals) h += 'Matched signals are added to their lead in Close as a note. ' + w.signals + ' past signal' + (w.signals === 1 ? '' : 's') + ' on ' + w.leads + ' lead' + (w.leads === 1 ? ' is' : 's are') + ' not there yet.';
+    else h += 'Every matched signal is on its lead in Close. New ones are added as they arrive; strong recent ones also make a task for the lead owner.';
+    h += '</div>';
+    if (st.on && w.signals && !running) h += armed
+      ? '<button class="pp-btn primary" onclick="sgCloseBackfill(true)">Yes, write ' + w.leads + ' note' + (w.leads === 1 ? '' : 's') + (w.tasks ? ' and up to ' + w.tasks + ' task' + (w.tasks === 1 ? '' : 's') : '') + '</button><button class="pp-btn" onclick="sgCloseBackfill(false)">Cancel</button>'
+      : '<button class="pp-btn primary" onclick="sgCloseBackfill()" title="One note per lead listing its past signals from the last year. A task only where a strong signal is from the last 90 days.">Add past signals to Close</button>';
+    if (!running) h += '<button class="pp-btn" onclick="sgCloseSwitch()" title="' + (st.on ? 'Stop adding signals to leads in Close' : 'Add matched signals to their leads in Close') + '">' + (st.on ? 'Turn off' : 'Turn on') + '</button>';
+    return h;
+  }
+  function paint() {
+    var h = host(); if (!h || !st) return;
+    var bar = document.getElementById('sgCloseBar'), html = barHtml();
+    if (!bar || !h.contains(bar)) { if (bar) bar.remove(); bar = document.createElement('div'); bar.id = 'sgCloseBar'; h.insertAdjacentElement('afterbegin', bar); bar._h = ''; }
+    if (bar._h !== html) { bar._h = html; bar.innerHTML = html; }
+    h.querySelectorAll('.sg-card[data-id]').forEach(function(card) {
+      if (card.querySelector('.sgc-mark')) return;
+      var chip = card.querySelector('.sg-org .sp-chip.mail'); if (!chip) return;
+      var id = card.getAttribute('data-id'), d = st.done[id], el;
+      if (d && d.g) { el = document.createElement('span'); el.className = 'sp-chip sgc-mark sgc-gone'; el.title = 'Close no longer has this lead. It may have been merged or removed.'; el.textContent = 'Lead not in Close'; }
+      else if (d) { el = document.createElement('span'); el.className = 'sp-chip sgc-mark sgc-on'; el.title = 'This signal is in the lead\'s history in Close' + (d.at ? ' (added ' + day(d.at) + ')' : '') + (d.t ? ', with a task for the lead owner' : ''); el.textContent = 'On the lead in Close' + (d.t ? ' · task' : ''); }
+      else { el = document.createElement('button'); el.type = 'button'; el.className = 'sgc-mark'; el.title = 'Write this signal to the lead\'s history in Close now'; el.textContent = 'Add to the lead in Close'; el.onclick = function(ev) { ev.stopPropagation(); sgToClose(id, el); }; }
+      chip.insertAdjacentElement('afterend', el);
+    });
+  }
+  window.sgToClose = async function(id, btn) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Adding...'; }
+    try {
+      var r = await ppApi('signalToClose', { id: id }, 90000); if (!r.success) throw new Error(r.error || 'Could not add it');
+      st.done[id] = { t: r.task || (r.row && r.row.closeTaskId) ? 1 : 0, g: 0, at: (r.row && r.row.closeNoteAt) || new Date().toISOString() };
+      if (btn) btn.remove(); paint(); showToast(r.already ? 'Already on the lead in Close' : 'Added to the lead in Close' + (r.task ? ', with a task' : ''), 'success'); load();
+    } catch (e) { if (btn) { btn.disabled = false; btn.textContent = 'Add to the lead in Close'; } showToast(e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v206)' : ''), 'error'); }
+  };
+  window.sgCloseSwitch = async function() {
+    try { var r = await ppApi('signalsCloseSet', { on: st.on ? 'off' : 'on' }, 60000); if (!r.success) throw new Error(r.error); st = r; armed = false; paint(); showToast(st.on ? 'Matched signals will be added to their leads in Close' : 'Signals are no longer added to Close', 'success'); }
+    catch (e) { showToast(e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v206)' : ''), 'error'); }
+  };
+  window.sgCloseBackfill = async function(go) {
+    if (running) return;
+    if (go === false) { armed = false; paint(); return; }
+    if (go !== true) { armed = true; paint(); return; }
+    armed = false; running = true; var total = st.waiting.leads, doneLeads = 0, tasks = 0, gone = 0, err = '';
+    prog = 'Adding past signals to their leads: 0 of ' + total + ' leads...'; paint();
+    try {
+      for (var i = 0; i < 200; i++) {
+        var r = await ppApi('signalsToCloseBackfill', { limit: 12, days: 365 }, 240000); if (!r.success) throw new Error(r.error || 'The run stopped');
+        doneLeads += r.leads; tasks += r.tasks; gone += r.gone; prog = 'Adding past signals to their leads: ' + Math.min(doneLeads + gone, total) + ' of ' + total + ' leads...'; paint();
+        if (r.error) { err = r.error; break; }
+        if (!r.remainingLeads || !(r.leads + r.gone)) break;
+      }
+    } catch (e) { err = e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v206)' : ''); }
+    running = false; prog = ''; await load(); paint();
+    showToast(err ? 'Stopped after ' + doneLeads + ' leads: ' + err + '. Press the button again to carry on.' : doneLeads + ' lead' + (doneLeads === 1 ? '' : 's') + ' now carry their signal history in Close' + (tasks ? ', ' + tasks + ' task' + (tasks === 1 ? '' : 's') + ' made' : '') + (gone ? '; ' + gone + ' no longer in Close' : ''), err ? 'error' : 'success');
+  };
+  // watch the Signals page: when its cards are drawn (or redrawn), fetch the Close marks once and paint them
+  function watch() {
+    var h = host(); if (!h) return;
+    if (h !== seenHost) { seenHost = h; new MutationObserver(function() { clearTimeout(timer); timer = setTimeout(function() { if (!h.querySelector('.sg-card')) return; if (st) paint(); else load(); }, 80); }).observe(h, { childList: true, subtree: true }); }
+    if (h.querySelector('.sg-card') && !st) load();
+  }
+  setInterval(watch, 1500);
 })();
 </script>
 </body>
