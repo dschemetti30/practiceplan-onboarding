@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v252 · Nov 30f">
+  <meta name="pp-build" content="v253 · Dec 2">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v252 · Nov 30f';
+    var PP_BUILD = 'v253 · Dec 2';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17389,6 +17389,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
 (function() {
   if (typeof switchView !== 'function' || document.getElementById('helpView')) return;
   var HOW = [
+    { a: 'Getting around', q: 'What is the bell at the top of the page?', s: ['It is your notifications: calls to make, leads to follow up, replies, new leads assigned to you, news about your districts and shows coming up.', 'The red number counts what is new since you last opened it. Opening the bell clears the number.', 'Press a row to go straight to that lead, call or show. A row leaves the list by itself once the thing is done.', '<b>Today</b> under HQ is still the full work list.'], k: 'notifications bell alerts feed new unseen' },
     { a: 'Getting around', q: 'How do I find a client, a person, a lead or a show?', s: ['Use the search box at the top of any page. It looks through clients, people, prospects, leads, shows and signals, and through this help.', 'Pick a result to go straight to it.'], k: 'search find look up' },
     { a: 'Getting around', q: 'How do I know I am on the latest version?', s: ['You do not have to do anything. Front Office checks every few minutes whether a newer version is live.', 'If one is, a pill at the bottom says <b>A newer Front Office is ready</b>. Press <b>Refresh</b>, or leave it: the page refreshes by itself once the tab has been in the background for a minute, or untouched for ten, and comes back on the page you were on.', 'It never refreshes while a window or form is open, while something is saving, or right after you have been typing.', 'The version you are on is at the bottom of the menu.'], k: 'version update refresh reload old stale latest build cache' },
     { a: 'Events', view: 'confhistory', q: 'How do I see a conference year over year?', s: ['Open Events, then Conference History. Each row is one conference, each column a year.', 'Shows are lined up as the same conference when one was renewed or rolled forward from the other, or when their codes match (TASBO-TX-2026 and TASBO-TX-2027).', 'If two look the same but were not joined, they appear at the top under "Same conference?". Press Same conference or Different; the answer is remembered.', 'If an edition is in the wrong row, click it and press Not part of this conference.'], k: 'conference history year over year series same conference renew compare leads cost per lead' },
@@ -17442,6 +17443,9 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-12-02', when: 'Dec 2, 2026', items: [
+      { t: 'Notifications: a bell with your own feed', view: 'today', d: 'The bell at the top of every page shows what needs you and what happened since you last looked: calls to make, leads to follow up, replies, new leads assigned to you, news about your districts, and shows you are working that start within two weeks. A red number counts what is new. Press a row to go straight to it. Today is still the full work list.' }
+    ] },
     { id: '2026-11-30f', when: 'Nov 30, 2026 · sixth update', items: [
       { t: 'A button that shows every call owed', view: 'followup', d: 'The bar at the top of the Follow-up queue counted the calls owed, but the leads themselves could be hidden by the date range, a show or rep filter, or a closed group. The bar now says how many are on screen and has a "Show the calls" button that lists every one, across all shows, reps and dates, with the number and the Called button.' },
       { t: 'Call prep: what to know before you dial', view: 'followup', d: 'Every call owed has a Prep button, and the Call button on Today opens the same window. It shows the number, where the lead came from, what we sent and whether they opened it, what they wrote on the form, the nearest customer, and any recent news about the district. Mark the call as made from there, with a note that is saved on the lead in Close.' }
@@ -18687,6 +18691,103 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
       catch (e) { btn.disabled = false; btn.textContent = 'Mark as called'; showToast(e.message, 'error'); }
     };
   };
+})();
+</script>
+<style>
+/* v253: notifications bell and panel */
+.nt-bell{position:relative}
+.nt-bell svg{width:19px;height:19px}
+.nt-n{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d92d20;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--card);display:none}
+.nt-bell.has .nt-n{display:block}
+.nt-panel{position:fixed;z-index:400;width:392px;max-width:calc(100vw - 16px);max-height:min(640px,calc(100vh - 90px));display:none;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);overflow:hidden}
+.nt-panel.open{display:flex}
+.nt-hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.nt-hd b{flex:1;font-family:var(--font-display,inherit);font-size:18px;font-weight:700;color:var(--text)}
+.nt-hd a,.nt-ft a{font-size:12.5px;font-weight:600;color:var(--pp-blue,#0777bb);cursor:pointer;white-space:nowrap}
+.nt-tabs{display:flex;gap:6px;padding:0 16px 10px;border-bottom:1px solid var(--border)}
+.nt-tabs button{height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--text2);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.nt-tabs button.on{background:var(--pp-blue,#0777bb);border-color:var(--pp-blue,#0777bb);color:#fff}
+.nt-list{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.nt-day{padding:10px 16px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.nt-row{display:grid;grid-template-columns:36px minmax(0,1fr) 10px;gap:12px;align-items:start;width:100%;padding:10px 16px;border:0;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.nt-row:hover,.nt-row:focus-visible{background:var(--bg)}
+.nt-row.new{background:rgba(7,119,187,.07)}
+.nt-row.new:hover{background:rgba(7,119,187,.12)}
+.nt-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(7,119,187,.12);color:var(--pp-blue,#0777bb)}
+.nt-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nt-ic.g{background:rgba(20,168,78,.14);color:var(--pp-green,#14a84e)}
+.nt-ic.p{background:rgba(124,58,237,.13);color:#7c3aed}
+.nt-ic.a{background:rgba(217,119,6,.15);color:#b45309}
+.nt-ic.r{background:rgba(217,45,32,.12);color:#d92d20}
+.nt-t{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--text)}
+.nt-s{margin-top:1px;font-size:12.5px;line-height:1.4;color:var(--text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nt-w{margin-top:3px;font-size:11.5px;color:var(--text3)}
+.nt-row.new .nt-w{color:var(--pp-blue,#0777bb);font-weight:600}
+.nt-dot{width:9px;height:9px;margin-top:6px;border-radius:50%;background:var(--pp-blue,#0777bb);visibility:hidden}
+.nt-row.new .nt-dot{visibility:visible}
+.nt-empty{padding:38px 24px;text-align:center;font-size:13px;line-height:1.5;color:var(--text3)}
+.nt-empty b{display:block;margin-bottom:2px;font-size:14px;color:var(--text)}
+.nt-ft{padding:10px 16px;border-top:1px solid var(--border);text-align:center}
+@media(max-width:600px){.nt-panel{left:8px!important;right:8px!important;width:auto;max-height:calc(100vh - 76px)}}
+</style>
+<script>
+// ---- v253: notifications. A bell in the header with each person's own feed: Today's list plus new leads, signals and shows coming up. Needs Extras v212.
+(function() {
+  var S = { data: null, at: 0, loading: false, open: false, tab: 'all', shown: [], err: '' };
+  var P = function(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+  var ICON = { phone: P('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'), mail: P('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>'), reply: P('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/>'), flag: P('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'), news: P('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'), user: P('<circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><path d="M19 7v6M16 10h6"/>'), alert: P('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.5"/>'), check: P('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), heart: P('<path d="M3 12h4l2-5 4 10 2-5h6"/>'), eye: P('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>') };
+  // kind -> [icon, colour]
+  var LOOK = { call: ['phone', ''], reply: ['reply', 'g'], newlead: ['user', 'g'], awaiting: ['mail', ''], review: ['check', ''], untouched: ['alert', 'a'], unassigned: ['alert', 'r'], held: ['alert', 'a'], blocked: ['alert', 'r'], preshow: ['mail', 'p'], outreach: ['mail', ''], checkin: ['phone', ''], health: ['heart', 'r'], show: ['flag', 'p'], showsoon: ['flag', 'p'], decide: ['flag', 'p'], rfp: ['news', 'a'], signal: ['news', 'a'], statusopen: ['eye', 'g'] };
+  function unseen() { return S.data ? (S.data.items || []).filter(function(x) { return !x.seen; }).length : 0; }
+  function badge() { var b = document.getElementById('ntBell'); if (!b) return; var n = unseen(); b.classList.toggle('has', n > 0); b.querySelector('.nt-n').textContent = n > 9 ? '9+' : String(n); b.setAttribute('aria-label', 'Notifications' + (n ? ', ' + n + ' new' : '')); b.title = S.err || 'Notifications'; }
+  async function load(force) {
+    if (S.loading || !currentUser || !currentUser.email) return; S.loading = true;
+    try { var r = await ppApi('notifs', force ? { force: '1' } : {}, 120000); if (!r.success) throw new Error(r.error || 'Could not load'); S.data = r; S.err = ''; }
+    catch (e) { S.err = /Unhandled|Unknown/.test(e.message) ? 'Notifications need Extras v212' : e.message; }
+    S.at = Date.now(); S.loading = false; badge(); if (S.open) draw();
+  }
+  function day(iso) { var d = new Date(iso), n = new Date(), a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), b = new Date(n.getFullYear(), n.getMonth(), n.getDate()), k = Math.round((b - a) / 86400000); return isNaN(k) ? 'Earlier' : k <= 0 ? 'Today' : k === 1 ? 'Yesterday' : k < 7 ? 'This week' : 'Earlier'; }
+  function draw() {
+    var el = document.getElementById('ntPanel'); if (!el) return;
+    var all = S.data ? (S.data.items || []) : [], rows = S.tab === 'new' ? all.filter(function(x) { return !x.seen || S.shown.indexOf(x.key) >= 0; }) : all, last = '';
+    var body = !S.data ? '<div class="nt-empty">' + (S.err ? ppEsc(S.err) : 'Loading') + '</div>' : !rows.length ? '<div class="nt-empty"><b>You are all caught up</b>' + (S.tab === 'new' && all.length ? 'Nothing new since you last looked.' : 'Calls to make, leads to follow up and shows coming up will appear here.') + '</div>'
+      : rows.map(function(x) { var lk = LOOK[x.kind] || ['check', ''], d = day(x.at), hd = d !== last ? '<div class="nt-day">' + d + '</div>' : ''; last = d; var isNew = !x.seen || S.shown.indexOf(x.key) >= 0;
+          return hd + '<button type="button" class="nt-row' + (isNew ? ' new' : '') + '" data-k="' + ppEsc(x.key) + '"><span class="nt-ic ' + lk[1] + '">' + ICON[lk[0]] + '</span><span><div class="nt-t">' + ppEsc(x.title) + '</div>' + (x.sub ? '<div class="nt-s">' + ppEsc(x.sub) + '</div>' : '') + '<div class="nt-w">' + ppEsc(ppAgo(x.at)) + '</div></span><span class="nt-dot"></span></button>'; }).join('');
+    var nNew = all.filter(function(x) { return !x.seen || S.shown.indexOf(x.key) >= 0; }).length;
+    el.innerHTML = '<div class="nt-hd"><b>Notifications</b>' + (nNew ? '<a id="ntAll">Mark all as seen</a>' : '') + '</div><div class="nt-tabs"><button type="button" data-t="all" class="' + (S.tab === 'all' ? 'on' : '') + '">All</button><button type="button" data-t="new" class="' + (S.tab === 'new' ? 'on' : '') + '">New' + (nNew ? ' (' + nNew + ')' : '') + '</button></div><div class="nt-list">' + body + '</div><div class="nt-ft"><a id="ntToday">Open Today for the full list</a></div>';
+  }
+  function place() { var b = document.getElementById('ntBell'), el = document.getElementById('ntPanel'); if (!b || !el) return; var r = b.getBoundingClientRect(); el.style.top = Math.round(r.bottom + 10) + 'px'; el.style.right = Math.max(8, Math.round(window.innerWidth - r.right - 8)) + 'px'; el.style.left = 'auto'; }
+  // mark what was on screen as seen: on the server, and in what we hold
+  function settle(keys, all) { if (!S.data) return; var ks = all ? S.data.items.filter(function(x) { return !x.seen; }).map(function(x) { return x.key; }) : keys.filter(function(k) { return S.data.items.some(function(x) { return x.key === k && !x.seen; }); }); if (!ks.length) return; S.data.items.forEach(function(x) { if (ks.indexOf(x.key) >= 0) x.seen = true; }); badge(); ppApi('notifsSeen', all ? { all: '1' } : { keys: JSON.stringify(ks) }, 60000).catch(function() {}); }
+  function openP() { var el = document.getElementById('ntPanel'); if (!el) return; S.open = true; S.tab = 'all'; S.shown = S.data ? S.data.items.filter(function(x) { return !x.seen; }).map(function(x) { return x.key; }) : []; place(); draw(); el.classList.add('open'); document.getElementById('ntBell').setAttribute('aria-expanded', 'true'); settle([], true); if (Date.now() - S.at > 60000) load(); }
+  function closeP() { var el = document.getElementById('ntPanel'); if (!el || !S.open) return; S.open = false; S.shown = []; el.classList.remove('open'); document.getElementById('ntBell').setAttribute('aria-expanded', 'false'); }
+  window.ntToggle = function(ev) { if (ev) ev.stopPropagation(); if (S.open) closeP(); else openP(); };
+  window.ntReload = function() { return load(true); };
+  function go(x) {
+    closeP();
+    if (x.kind === 'newlead') { switchView('leads'); if (typeof openLeadModal === 'function') setTimeout(function() { openLeadModal(x.id); }, 400); return; }
+    if (x.kind === 'signal') { switchView('signals'); return; }
+    if (x.kind === 'showsoon') { switchView('tradeshows'); if (typeof openTsModal === 'function') setTimeout(function() { openTsModal(x.id); }, 300); return; }
+    if (typeof tdAct === 'function') tdAct(x.kind, x.id, x.url); else if (x.open) switchView(x.open);
+  }
+  function mount() {
+    var hr = document.querySelector('.header-right'); if (!hr || document.getElementById('ntBell')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'header-btn nt-bell'; b.id = 'ntBell'; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Notifications'); b.title = 'Notifications';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="nt-n">0</span>';
+    b.onclick = window.ntToggle; hr.insertBefore(b, hr.firstChild);
+    var el = document.createElement('div'); el.className = 'nt-panel'; el.id = 'ntPanel'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Notifications'); document.body.appendChild(el);
+    el.addEventListener('click', function(ev) { ev.stopPropagation(); var t = ev.target;
+      if (t.id === 'ntAll') { S.shown = []; settle([], true); draw(); return; }
+      if (t.id === 'ntToday') { closeP(); switchView('today'); return; }
+      var tb = t.closest('[data-t]'); if (tb) { S.tab = tb.getAttribute('data-t'); draw(); return; }
+      var row = t.closest('.nt-row'); if (row && S.data) { var x = S.data.items.find(function(i) { return i.key === row.getAttribute('data-k'); }); if (x) go(x); } });
+    document.addEventListener('click', function() { closeP(); });
+    document.addEventListener('keydown', function(ev) { if (ev.key === 'Escape') closeP(); });
+    window.addEventListener('resize', function() { if (S.open) place(); });
+  }
+  // start once someone is signed in; refresh every 10 minutes and when the tab comes back after 5
+  setInterval(function() { try { if (!currentUser || !currentUser.email) return; mount(); if (!S.at && !S.loading) load(); else if (Date.now() - S.at > 600000 && !document.hidden) load(); } catch (e) {} }, 2000);
+  document.addEventListener('visibilitychange', function() { try { if (!document.hidden && S.at && Date.now() - S.at > 300000) load(); } catch (e) {} });
 })();
 </script>
 </body>
