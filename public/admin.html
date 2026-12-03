@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v254 · Dec 2b">
+  <meta name="pp-build" content="v257 · Dec 3">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v254 · Dec 2b';
+    var PP_BUILD = 'v257 · Dec 3';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17449,6 +17449,11 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-12-03', when: 'Dec 3, 2026', items: [
+      { t: 'The opening screen waits for today\'s numbers', view: 'dashboard', d: 'The opening screen now stays up for a few seconds until the dashboard has fresh data, with a percentage while it waits. You no longer see last visit\'s numbers and then watch them change.' },
+      { t: 'Landing Pages lists every page again', view: 'landing', d: 'The flyer, the booth and the audience pages are back on Landing Pages, in a first section called Evergreen pages. Their routing is still set on Sources, and each row links there.' },
+      { t: 'A quieter bar at the top', view: 'dashboard', d: 'The bar at the top of every page lost its blue to green tint, so it no longer looks like something is loading.' }
+    ] },
     { id: '2026-12-02b', when: 'Dec 2, 2026 · second update', items: [
       { t: 'Say Go on a show before you know who is going', view: 'showpipeline', d: 'On Show Pipeline, Go used to stop with "Pick who would cover it first". It now moves the show to Trade Shows with no rep, and the show says "no rep yet" until you add one there.' },
       { t: 'Not this year', view: 'showpipeline', d: 'A new button beside Pass for a good show where the timing or the team\'s time does not work this year. One press, no reason needed. The show leaves the inbox and comes back ahead of next year\'s dates. Pass is for shows that are not a fit.' },
@@ -18806,5 +18811,265 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
 .sp-dec .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sp-dec .btns button{white-space:nowrap;padding:0 8px}
 </style>
+<style>
+/* v255: Build Log (private page) */
+.bl-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:1100px){.bl-top{grid-template-columns:1fr}}
+.bl-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;min-width:0}
+.bl-card h3{margin:0 0 2px;font-family:var(--font-display,inherit);font-size:17px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.bl-card h3 em{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(7,119,187,.12);color:var(--pp-blue,#0777bb)}
+.bl-sub{font-size:12.5px;color:var(--text3);margin-bottom:10px}
+.bl-last-t{font-size:16px;font-weight:600;line-height:1.35;color:var(--text);margin:6px 0 8px}
+.bl-pts{margin:0;padding:0;list-style:none}
+.bl-pts li{position:relative;padding:3px 0 3px 14px;font-size:13px;line-height:1.5;color:var(--text2)}
+.bl-pts li::before{content:'';position:absolute;left:1px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--text3)}
+.bl-chk{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--border);font-size:13px;line-height:1.45;color:var(--text)}
+.bl-chk:first-of-type{border-top:0}
+.bl-chk input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--pp-green,#14a84e);cursor:pointer}
+.bl-chk small{display:block;margin-top:2px;font-size:11.5px;color:var(--text3)}
+.bl-chk.done span{color:var(--text3);text-decoration:line-through}
+.bl-chk button{border:0;background:none;color:var(--text3);font-size:15px;line-height:1;cursor:pointer;padding:2px 4px;border-radius:6px}
+.bl-chk button:hover{color:#d92d20;background:rgba(217,45,32,.08)}
+.bl-none{font-size:13px;color:var(--text3);padding:6px 0}
+.bl-add{display:flex;gap:8px;margin-bottom:6px}
+.bl-add input,.bl-bar input{flex:1;min-width:0;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:13px}
+.bl-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.bl-bar h2{margin:0 12px 0 0;font-family:var(--font-display,inherit);font-size:20px;font-weight:700;color:var(--text)}
+.bl-bar input{flex:0 1 240px;margin-left:auto}
+.bl-f{height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--text2);font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.bl-f.on{background:var(--pp-blue,#0777bb);border-color:var(--pp-blue,#0777bb);color:#fff}
+.bl-stats{font-size:12.5px;color:var(--text3);margin-bottom:8px}
+.bl-month{display:flex;align-items:baseline;gap:10px;margin:20px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.bl-month::after{content:'';flex:1;height:1px;background:var(--border)}
+.bl-list{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.bl-row{display:grid;grid-template-columns:54px 132px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:11px 16px;border:0;border-top:1px solid var(--border);background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.bl-row:first-child{border-top:0}
+.bl-row:hover{background:var(--bg)}
+.bl-d{font-size:12.5px;font-weight:600;color:var(--text2);white-space:nowrap}
+.bl-v{font-size:11.5px;font-weight:600;color:var(--text3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bl-t{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--text);min-width:0}
+.bl-tags{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.bl-tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:10px;background:var(--bg);color:var(--text2);border:1px solid var(--border)}
+.bl-tag.fix{background:rgba(217,119,6,.13);border-color:transparent;color:#b45309}
+.bl-tag.live{background:rgba(20,168,78,.13);border-color:transparent;color:var(--pp-green,#14a84e)}
+.bl-tag.wait{background:rgba(217,45,32,.11);border-color:transparent;color:#d92d20}
+.bl-more{grid-column:3 / -1;margin:-4px 0 4px}
+.bl-detail{padding:0 16px 12px 216px;border-top:0}
+@media(max-width:760px){.bl-row{grid-template-columns:48px minmax(0,1fr);gap:4px 10px}.bl-v{grid-column:2}.bl-t{grid-column:1 / -1}.bl-tags{grid-column:1 / -1;flex-wrap:wrap}.bl-detail{padding-left:16px}}
+</style>
+<script>
+// ---- v255: Build Log. A private page for the tool's owner; the history itself is served by Extras v214 and never sits in this file.
+(function() {
+  var S = { data: null, area: '', kind: '', q: '', open: {}, asked: false };
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function pageBuild() { var m = /v(\d+)/.exec(typeof PP_BUILD === 'string' ? PP_BUILD : ''); return m ? Number(m[1]) : 0; }
+  function day(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? MON[Number(p[1]) - 1] + ' ' + Number(p[2]) : ''; }
+  function dayY(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? MON[Number(p[1]) - 1] + ' ' + Number(p[2]) + ', ' + p[0] : ''; }
+  function vers(e) { return [e.v ? 'page v' + e.v : '', e.x ? 'Extras v' + e.x : ''].filter(Boolean).join(' · '); }
+  function isLive(e) { return !e.v || e.v <= pageBuild(); }
+  function chk(x, sub, del) { return '<label class="bl-chk' + (x.done ? ' done' : '') + '"><input type="checkbox" data-tick="' + ppEsc(x.id) + '"' + (x.done ? ' checked' : '') + '><span>' + ppEsc(x.text) + (sub ? '<small>' + ppEsc(sub) + '</small>' : '') + '</span>' + (del ? '<button type="button" data-del="' + ppEsc(x.id) + '" aria-label="Remove this note" title="Remove">&#x2715;</button>' : '<i></i>') + '</label>'; }
+  function order(list) { return list.slice().sort(function(a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0); }); }
+  function draw(keep) {
+    var host = document.getElementById('blHost'); if (!host) return;
+    if (!S.data) { host.innerHTML = '<div class="pp-empty">Loading the build log</div>'; return; }
+    var D = S.data, B = D.builds || [], last = B[0] || null, pb = pageBuild();
+    var openN = (D.open || []).filter(function(x) { return !x.done; }).length, liveN = (D.live || []).filter(function(x) { return !x.done; }).length;
+    var h = '<div class="bl-top">';
+    h += '<div class="bl-card"><h3>Where we left off</h3>' + (last ? '<div class="bl-sub">' + ppEsc(dayY(last.d)) + ' · ' + ppEsc(vers(last)) + ' <span class="bl-tag ' + (isLive(last) ? 'live">Installed' : 'wait">Page not installed yet') + '</span></div><div class="bl-last-t">' + ppEsc(last.t) + '</div><ul class="bl-pts">' + (last.s || []).map(function(s) { return '<li>' + ppEsc(s) + '</li>'; }).join('') + '</ul>' : '<div class="bl-none">No builds recorded.</div>')
+      + (last && !isLive(last) ? '<div class="bl-sub" style="margin:10px 0 0">This page is v' + pb + '. Commit admin.html to bring it to v' + last.v + '.</div>' : '') + '</div>';
+    h += '<div class="bl-card"><h3>Waiting on you' + (openN ? ' <em>' + openN + '</em>' : '') + '</h3><div class="bl-sub">Decisions that are yours. Tick one when it is settled.</div>' + (order(D.open || []).map(function(x) { return chk(x, x.done ? 'Settled ' + day(x.doneAt) : 'Open since ' + day(x.since)); }).join('') || '<div class="bl-none">Nothing is waiting on you.</div>') + '</div>';
+    h += '<div class="bl-card"><h3>To confirm on the live tool' + (liveN ? ' <em>' + liveN + '</em>' : '') + '</h3><div class="bl-sub">Things that could only be tested on invented data.</div>' + (order(D.live || []).map(function(x) { return chk(x, (x.done ? 'Confirmed ' + day(x.doneAt) + ' · ' : '') + 'from ' + (x.v ? 'v' + x.v : 'Extras v' + x.x) + ', ' + day(x.d)); }).join('') || '<div class="bl-none">Nothing to confirm.</div>') + '</div>';
+    h += '</div>';
+    h += '<div class="bl-card"><h3>Your notes</h3><div class="bl-sub">Ideas and reminders between chats. Only you see these.</div><div class="bl-add"><input type="text" id="blNote" maxlength="600" placeholder="Add a note or something to come back to" aria-label="New note"><button type="button" class="pp-btn primary" id="blAdd">Add</button></div>' + (order(D.notes || []).map(function(x) { return chk(x, (x.done ? 'Done ' + day(x.doneAt) + ' · ' : '') + 'added ' + day(x.createdAt), true); }).join('') || '<div class="bl-none">No notes yet.</div>') + '</div>';
+    // the timeline
+    var areas = []; B.forEach(function(e) { if (areas.indexOf(e.a) < 0) areas.push(e.a); }); areas.sort();
+    var q = S.q.trim().toLowerCase(), rows = B.filter(function(e) { return (!S.area || e.a === S.area) && (!S.kind || (S.kind === 'fix' ? e.k === 'fix' : e.k !== 'fix')) && (!q || (e.t + ' ' + (e.s || []).join(' ') + ' v' + (e.v || '') + ' v' + (e.x || '')).toLowerCase().indexOf(q) >= 0); });
+    var first = B.length ? B[B.length - 1].d : '';
+    h += '<div class="bl-bar"><h2>Every build</h2><button type="button" class="bl-f' + (!S.kind ? ' on' : '') + '" data-kind="">All</button><button type="button" class="bl-f' + (S.kind === 'new' ? ' on' : '') + '" data-kind="new">Features</button><button type="button" class="bl-f' + (S.kind === 'fix' ? ' on' : '') + '" data-kind="fix">Fixes</button><input type="search" id="blQ" placeholder="Search builds" aria-label="Search builds" value="' + ppEsc(S.q) + '"></div>';
+    h += '<div class="bl-bar" style="margin-top:0"><button type="button" class="bl-f' + (!S.area ? ' on' : '') + '" data-area="">All areas</button>' + areas.map(function(a) { return '<button type="button" class="bl-f' + (S.area === a ? ' on' : '') + '" data-area="' + ppEsc(a) + '">' + ppEsc(a) + '</button>'; }).join('') + '</div>';
+    h += '<div class="bl-stats">' + rows.length + (rows.length === B.length ? '' : ' of ' + B.length) + ' builds' + (first ? ' since ' + ppEsc(dayY(first)) : '') + ' · ' + B.filter(function(e) { return e.k === 'fix'; }).length + ' fixes in all</div>';
+    var month = '', open = false;
+    rows.forEach(function(e, i) {
+      var m = e.d.slice(0, 7); if (m !== month) { if (open) h += '</div>'; month = m; var n = rows.filter(function(r) { return r.d.slice(0, 7) === m; }).length; h += '<div class="bl-month">' + MONTHS[Number(m.slice(5)) - 1] + ' ' + m.slice(0, 4) + ' · ' + n + '</div><div class="bl-list">'; open = true; }
+      var key = e.d + ':' + (e.v || '') + ':' + (e.x || '') + ':' + e.t.slice(0, 20);
+      h += '<button type="button" class="bl-row" data-open="' + ppEsc(key) + '" aria-expanded="' + (S.open[key] ? 'true' : 'false') + '"><span class="bl-d">' + ppEsc(day(e.d)) + '</span><span class="bl-v">' + ppEsc(vers(e)) + '</span><span class="bl-t">' + ppEsc(e.t) + '</span><span class="bl-tags">' + (e.k === 'fix' ? '<span class="bl-tag fix">' + (e.m ? 'Fix · Claude\'s mistake' : 'Fix') + '</span>' : '') + (!isLive(e) ? '<span class="bl-tag wait">Not installed</span>' : '') + '<span class="bl-tag">' + ppEsc(e.a) + '</span></span></button>'
+        + (S.open[key] ? '<div class="bl-detail"><ul class="bl-pts">' + (e.s || []).map(function(s) { return '<li>' + ppEsc(s) + '</li>'; }).join('') + '</ul></div>' : '');
+    });
+    if (open) h += '</div>'; if (!rows.length) h += '<div class="pp-empty">No builds match.</div>';
+    host.innerHTML = h;
+    if (keep) { var qi = document.getElementById('blQ'); if (qi) { qi.focus(); try { qi.setSelectionRange(qi.value.length, qi.value.length); } catch (e) {} } }
+  }
+  function find(id) { var D = S.data, all = (D.open || []).concat(D.live || [], D.notes || []); return all.filter(function(x) { return x.id === id; })[0]; }
+  async function save(p, undo) { try { var r = await ppApi('buildLogSave', p, 60000); if (!r.success) throw new Error(r.error || 'Could not save'); return r; } catch (e) { if (undo) undo(); draw(); showToast(e.message, 'error'); return null; } }
+  function wire(host) {
+    host.addEventListener('change', function(ev) { var t = ev.target; if (!t.getAttribute || !t.getAttribute('data-tick')) return; var x = find(t.getAttribute('data-tick')); if (!x) return; var was = x.done, wasAt = x.doneAt; x.done = t.checked; x.doneAt = t.checked ? new Date().toISOString() : ''; draw(); save({ op: 'tick', id: x.id, done: x.done ? '1' : '0' }, function() { x.done = was; x.doneAt = wasAt; }); });
+    host.addEventListener('input', function(ev) { if (ev.target.id === 'blQ') { S.q = ev.target.value; draw(true); } });
+    host.addEventListener('keydown', function(ev) { if (ev.target.id === 'blNote' && ev.key === 'Enter') { ev.preventDefault(); add(); } });
+    host.addEventListener('click', function(ev) { var t = ev.target;
+      if (t.id === 'blAdd') { add(); return; }
+      var d = t.closest('[data-del]'); if (d) { ev.preventDefault(); var id = d.getAttribute('data-del'), keep = S.data.notes.slice(); S.data.notes = S.data.notes.filter(function(n) { return n.id !== id; }); draw(); save({ op: 'del', id: id }, function() { S.data.notes = keep; }); return; }
+      var k = t.closest('[data-kind]'); if (k) { S.kind = k.getAttribute('data-kind'); draw(); return; }
+      var a = t.closest('[data-area]'); if (a) { S.area = a.getAttribute('data-area'); draw(); return; }
+      var o = t.closest('[data-open]'); if (o) { var key = o.getAttribute('data-open'); S.open[key] = !S.open[key]; draw(); } });
+  }
+  async function add() { var i = document.getElementById('blNote'), text = i ? i.value.trim() : ''; if (!text) return; var r = await save({ op: 'add', text: text }); if (!r) return; S.data.notes.unshift({ id: r.id, text: text, done: false, createdAt: r.createdAt, doneAt: '' }); draw(); var n = document.getElementById('blNote'); if (n) n.focus(); }
+  function tabOf(view) { return document.querySelector('.view-tab[onclick="switchView(\'' + view + '\')"]'); }
+  function mount() {
+    if (document.getElementById('buildlogView')) return;
+    var anchor = document.getElementById('helpView') || document.getElementById('resourcesView') || document.getElementById('dashboardView'); if (!anchor) return;
+    var v = document.createElement('div'); v.className = 'view-content'; v.id = 'buildlogView'; v.innerHTML = '<div id="blHost"></div>'; anchor.insertAdjacentElement('afterend', v); wire(v);
+    try { PP_VIEW_TITLES.buildlog = ['Workspace', 'Build Log']; PP_PAGE_META.buildlog = ['Workspace', 'Build Log', 'Private to you. Every Front Office build, what is waiting on you, and where we left off.']; } catch (e) {}
+    var after = tabOf('help') || tabOf('resources'); if (after && !tabOf('buildlog')) { var b = document.createElement('button'); b.className = 'view-tab'; b.setAttribute('onclick', "switchView('buildlog')"); b.setAttribute('data-short', 'Log'); b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6l.8.8L6 5.2M3.5 12l.8.8L6 11.2M3.5 18l.8.8L6 17.2"/></svg> Build Log'; after.insertAdjacentElement('afterend', b); if (typeof ppNavFit === 'function') setTimeout(ppNavFit, 50); if (typeof navApply === 'function') setTimeout(navApply, 60); }
+    var _sv = switchView; switchView = function(view) { var r = _sv.apply(this, arguments); if (view === 'buildlog') { try { draw(); load(); } catch (e) {} } return r; };
+  }
+  async function load() { try { var r = await ppApi('buildLog', {}, 120000); if (r && r.success && r.owner) { S.data = r; mount(); if (document.getElementById('buildlogView').classList.contains('active')) draw(); return true; } } catch (e) {} return false; }
+  window.blReload = load;
+  window.blState = function() { return S.data; };
+  // only a super admin's browser ever asks, and only the owner is answered
+  var timer = setInterval(function() { try { if (S.asked || !currentUser || !currentUser.email) return; if (typeof ppIsSuperAdmin !== 'function' || !ppIsSuperAdmin()) { S.asked = true; clearInterval(timer); return; } if (!tabOf('help') && !tabOf('resources')) return; S.asked = true; clearInterval(timer); load(); } catch (e) {} }, 2500);
+})();
+</script>
+<style>
+/* v256: Build Log, Recommended next */
+.bl-rec{margin-bottom:16px}
+.bl-rec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.bl-rec-h:first-of-type{margin-top:6px}
+.bl-rec-h button{margin-left:auto;text-transform:none;letter-spacing:0}
+.bl-ri{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--border)}
+.bl-rec-h + .bl-ri{border-top:0}
+.bl-rn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(7,119,187,.12);color:var(--pp-blue,#0777bb)}
+.bl-rn.d{background:rgba(217,119,6,.14);color:#b45309}
+.bl-rn.n{background:rgba(20,168,78,.15);color:var(--pp-green,#14a84e)}
+.bl-rt{font-size:14px;font-weight:600;line-height:1.35;color:var(--text)}
+.bl-rw{margin-top:3px;font-size:13px;line-height:1.5;color:var(--text2)}
+.bl-rg{margin-top:5px;font-size:12.5px;color:var(--text3)}
+.bl-rg b{font-weight:600;color:var(--text2)}
+.bl-ra{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.bl-seg{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.bl-seg button{height:28px;padding:0 10px;border:0;border-left:1px solid var(--border);background:transparent;color:var(--text2);font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.bl-seg button:first-child{border-left:0}
+.bl-seg button:hover{background:var(--bg)}
+.bl-seg button.on{background:var(--pp-blue,#0777bb);color:#fff}
+.bl-link{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--pp-blue,#0777bb);cursor:pointer}
+@media(max-width:760px){.bl-ri{grid-template-columns:28px minmax(0,1fr)}.bl-ra{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+</style>
+<script>
+// ---- v256: Build Log, Recommended next. Claude's ranked list plus suggestions the tool works out from its own data. Needs Extras v215.
+(function() {
+  var showHidden = false;
+  function data() { try { return window.blState ? window.blState() : null; } catch (e) { return null; } }
+  function item(x, cls, n) {
+    var seg = [['next', 'Do next'], ['later', 'Later'], ['no', 'Not interested']].map(function(o) { return '<button type="button" data-rec="' + ppEsc(x.id) + '" data-st="' + o[0] + '" class="' + (x.status === o[0] ? 'on' : '') + '" aria-pressed="' + (x.status === o[0] ? 'true' : 'false') + '">' + o[1] + '</button>'; }).join('');
+    return '<div class="bl-ri"><div class="bl-rn ' + cls + '">' + n + '</div><div><div class="bl-rt">' + ppEsc(x.t) + '</div><div class="bl-rw">' + ppEsc(x.why) + '</div>' + (x.gain ? '<div class="bl-rg"><b>What it gets you:</b> ' + ppEsc(x.gain) + '</div>' : '') + '</div><div class="bl-ra"><div class="bl-tags"><span class="bl-tag">' + ppEsc(x.a) + '</span>' + (x.size ? '<span class="bl-tag" title="Size of the build">' + ({ S: 'Small', M: 'Medium', L: 'Large' })[x.size] + '</span>' : '') + (x.data ? '<span class="bl-tag fix">From your data</span>' : '') + '</div><div class="bl-seg" role="group" aria-label="Your answer">' + seg + '</div></div></div>';
+  }
+  function html(D) {
+    var recs = D.recs || [], sig = D.signals || [], all = sig.concat(recs);
+    if (!D.recs && !D.signals) return '';
+    var next = all.filter(function(x) { return x.status === 'next'; }), fresh = function(l) { return l.filter(function(x) { return !x.status; }); }, hidden = all.filter(function(x) { return x.status === 'later' || x.status === 'no'; });
+    var h = '<div class="bl-card bl-rec" id="blRec"><h3>Recommended next' + (fresh(all).length ? ' <em>' + fresh(all).length + ' new</em>' : '') + '</h3><div class="bl-sub">What I would build next and why, plus what your own numbers suggest. Your answers are saved.</div>';
+    if (next.length) h += '<div class="bl-rec-h">Do next · ' + next.length + '<button type="button" class="pp-btn" id="blCopy" title="Copies these as a request you can paste into a Claude chat">Copy for Claude</button></div>' + next.map(function(x, i) { return item(x, 'n', i + 1); }).join('');
+    if (fresh(sig).length) h += '<div class="bl-rec-h">From your data · ' + fresh(sig).length + '</div>' + fresh(sig).map(function(x) { return item(x, 'd', '!'); }).join('');
+    if (fresh(recs).length) h += '<div class="bl-rec-h">From Claude, in order · ' + fresh(recs).length + '</div>' + fresh(recs).map(function(x, i) { return item(x, '', i + 1); }).join('');
+    if (!next.length && !fresh(all).length) h += '<div class="bl-none">Nothing new to suggest. Your earlier answers are below.</div>';
+    if (hidden.length) h += '<div class="bl-rec-h"><button type="button" class="bl-link" id="blHid" style="margin-left:0">' + (showHidden ? 'Hide' : 'Show') + ' later and not interested (' + hidden.length + ')</button></div>' + (showHidden ? hidden.map(function(x) { return item(x, '', x.status === 'later' ? '~' : '&#x2715;'); }).join('') : '');
+    return h + '</div>';
+  }
+  function place() { var host = document.getElementById('blHost'), D = data(); if (!host || !D) return; var old = document.getElementById('blRec'); if (old) old.remove(); var top = host.querySelector('.bl-top'); if (!top) return; top.insertAdjacentHTML('afterend', html(D)); }
+  function copyText(D) { var all = (D.signals || []).concat(D.recs || []), next = all.filter(function(x) { return x.status === 'next'; }), no = all.filter(function(x) { return x.status === 'no'; });
+    return 'Front Office: please build these next, in this order.\n' + next.map(function(x, i) { return (i + 1) + '. ' + x.t + ' [' + x.id + ']\n   ' + x.why; }).join('\n') + (no.length ? '\n\nNot interested, please stop suggesting: ' + no.map(function(x) { return x.t + ' [' + x.id + ']'; }).join('; ') : ''); }
+  document.addEventListener('click', async function(ev) { var t = ev.target; if (!t.closest || !t.closest('#blRec')) return; var D = data(); if (!D) return;
+    if (t.id === 'blHid') { showHidden = !showHidden; place(); return; }
+    if (t.id === 'blCopy') { var text = copyText(D); try { await navigator.clipboard.writeText(text); } catch (e) { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} ta.remove(); } window._blCopied = text; showToast('Copied. Paste it into a Claude chat in this project.', 'success'); return; }
+    var b = t.closest('[data-rec]'); if (!b) return; var id = b.getAttribute('data-rec'), st = b.getAttribute('data-st'), x = (D.signals || []).concat(D.recs || []).filter(function(r) { return r.id === id; })[0]; if (!x) return;
+    var was = x.status; x.status = was === st ? '' : st; place();
+    try { var r = await ppApi('buildLogSave', { op: 'rec', id: id, status: x.status }, 60000); if (!r.success) throw new Error(r.error || 'Could not save'); } catch (e) { x.status = was; place(); showToast(e.message + (/Unknown change/.test(e.message) ? ' (needs Extras v215)' : ''), 'error'); } });
+  // the section is drawn again each time the page draws itself
+  var mo = null; setInterval(function() { var host = document.getElementById('blHost'); if (!host || mo) return; mo = new MutationObserver(function() { if (host.querySelector('.bl-top') && !document.getElementById('blRec')) place(); }); mo.observe(host, { childList: true }); place(); }, 1500);
+})();
+</script>
+<style>
+/* v257: the bar at the top is neutral, so it cannot be mistaken for a loading bar */
+.header,body.pp-quiet-header .header{background:rgba(255,255,255,.86)}
+.header::before,body.pp-quiet-header .header::before{height:1px;background:rgba(25,32,75,.12)}
+.header::after,body.pp-quiet-header .header::after{display:none}
+[data-theme="dark"] .header,[data-theme="dark"] body.pp-quiet-header .header{background:rgba(11,18,32,.82)}
+[data-theme="dark"] .header::before,[data-theme="dark"] body.pp-quiet-header .header::before{background:rgba(255,255,255,.09)}
+/* v257: the opening screen counts up while it waits for fresh data */
+.en-pct{margin-top:6px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:500;font-size:14px;letter-spacing:.18em;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums;min-height:18px}
+/* v257: evergreen pages listed on Landing Pages */
+.lp-src-row td{vertical-align:middle}
+.lp-src-row .lp-src-link{font-size:12px;font-weight:600;color:var(--pp-blue);cursor:pointer;white-space:nowrap}
+</style>
+<script>
+// ---- v257 (1): the opening screen stays until the dashboard has today's data.
+// Before, saved data from the last visit was drawn and the screen lifted at once, so old numbers showed and then changed.
+// Now the saved data is still drawn underneath, but the screen waits for the fresh answer and for the background refresh of
+// the other pages, with a ceiling so a slow connection never traps anyone.
+(function() {
+  if (typeof finishLoading !== 'function') return;
+  var WAIT_FRESH = 9000, WAIT_REST = 2500, MIN_SHOW = 1200;
+  var _fin = finishLoading, lifted = false, cap = null, fresh = false;
+  function lift(data, fromCache) { if (lifted) return; lifted = true; clearTimeout(cap); var shown = window._ppSplashShownAt || 0, hold = shown ? Math.max(0, MIN_SHOW - (Date.now() - shown)) : 0; setTimeout(function() { _fin(data, fromCache); }, hold); }
+  finishLoading = function(data, fromCache) {
+    if (lifted) return;
+    if (fromCache === true) { if (!cap) cap = setTimeout(function() { if (!fresh) lift(data, true); }, WAIT_FRESH); return; }
+    fresh = true; clearTimeout(cap);
+    try { if (window._ppSplashShownAt) ppSplashProgress(92, 'Almost there'); } catch (e) {}
+    setTimeout(function() { var p = window._ppBootP, done = function() { lift(data, false); }; if (p && typeof p.then === 'function') { var t = setTimeout(done, WAIT_REST); p.then(function() { clearTimeout(t); done(); }, function() { clearTimeout(t); done(); }); } else done(); }, window._ppSplashShownAt ? 140 : 0);
+  };
+  // The background refresh has to hand back a promise: the first load chains the activity and signed-document loads onto it.
+  // An older wrapper returned an idle-callback number instead, which threw there on every first load. When no promise comes
+  // back, this one settles when the refreshed bundle is saved, or after 6 seconds.
+  if (typeof ppBootstrapRefresh === 'function') { var _boot = ppBootstrapRefresh; ppBootstrapRefresh = function() {
+    var stamp = function() { try { return (ppSnap && ppSnap.savedAt) || 0; } catch (e) { return 0; } }, before = stamp(), out = _boot.apply(this, arguments);
+    var p = out && typeof out.then === 'function' ? out : new Promise(function(res) { var n = 0, t = setInterval(function() { if (stamp() !== before || ++n > 40) { clearInterval(t); res(stamp() !== before); } }, 150); });
+    window._ppBootP = p; return p; }; }
+  // a number beside the words
+  setInterval(function() { try { var st = document.getElementById('loginScreen'), es = document.getElementById('enStatus'); if (!st || !es || st.classList.contains('hidden') || !st.classList.contains('is-work')) return; var el = document.getElementById('enPct'); if (!el) { el = document.createElement('div'); el.id = 'enPct'; el.className = 'en-pct'; el.setAttribute('aria-hidden', 'true'); es.insertAdjacentElement('afterend', el); } var cur = Math.round((window._sp && window._sp.cur) || 0); el.textContent = window._ppSplashShownAt && cur > 0 ? cur + '%' : ''; } catch (e) {} }, 120);
+  window._ppLoadHold = { state: function() { return { lifted: lifted, fresh: fresh, waiting: !!cap && !lifted }; } };
+})();
+
+// ---- v257 (2): Landing Pages lists every page again. The flyer, booth and audience pages are kept on Sources (where their
+// routing is set), and are shown here too, first, as Evergreen pages.
+(function() {
+  if (typeof renderLandingPages !== 'function') return;
+  var asked = false, collapsed = false;
+  function pages() { return (window.srcList || []).filter(function(r) { return String(r.url || '').trim() && r.status !== 'retired'; }).sort(function(a, b) { return String(a.name || '').localeCompare(String(b.name || '')); }); }
+  function leadsFor(r) { try { if (typeof leadList === 'undefined' || !Array.isArray(leadList) || !r.code) return null; var c = String(r.code).toLowerCase(); return leadList.filter(function(l) { return String(l.source || '').split('|').some(function(s) { return s.trim().toLowerCase() === c; }); }).length; } catch (e) { return null; } }
+  function row(r) {
+    var url = /^https?:/.test(r.url) ? r.url : 'https://' + r.url, reps = String(r.reps || '').split(/[,;]/).map(function(x) { return x.trim(); }).filter(Boolean), n = leadsFor(r);
+    var link = '<a class="lp-src-link" onclick="switchView(\'sources\')" title="Who gets its leads and what follow-up they receive is set on Sources">Set up on Sources</a>';
+    var C = { page: '<div class="pp-org-cell"><div class="pp-org-avatar" style="background:' + getOrgColor(r.name || r.code) + '">' + ppEsc(getOrgInitials(r.name || r.code || '?')) + '</div><div><div class="pp-org-name">' + ppEsc(r.name || r.code) + '</div><div class="pp-org-sub">' + ppEsc([r.kind || 'page', r.audience].filter(Boolean).join(' · ')) + '</div></div></div>',
+      url: '<span class="lp-url"><a href="' + ppEsc(url) + '" target="_blank" rel="noopener">' + ppEsc(url.replace(/^https?:\/\//, '')) + '</a></span>' + (r.shortUrl ? '<div class="pp-org-sub">' + ppEsc(String(r.shortUrl).replace(/^https?:\/\//, '')) + '</div>' : ''),
+      show: '<span class="pp-chip aud-sbo" style="cursor:default" title="A permanent page, not tied to a show">Evergreen</span>',
+      'leads go to': reps.length ? '<div style="display:flex;align-items:center;gap:6px">' + ppRepAvatars(reps.join(','), 24) + '</div>' : '<span class="pp-chip need-to-book" style="cursor:default">Rotation</span>',
+      'source key': r.code ? '<code class="lp-key">' + ppEsc(r.code) + '</code>' : '', leads: n === null ? '' : '<b>' + n + '</b>', notes: link };
+    // one cell per column the table is showing right now, in its order; the link to Sources goes in Notes, or the last column when Notes is hidden
+    var heads = [].slice.call(document.querySelectorAll('#lpTableHead th')).map(function(th) { return (th.childNodes[0] && th.childNodes[0].nodeType === 3 ? th.childNodes[0].textContent : th.textContent).replace(/[^A-Za-z ]/g, '').trim().toLowerCase(); });
+    if (!heads.length) heads = ['page', 'url', 'show', 'leads go to', 'source key', 'leads', 'notes', ''];
+    var hasNotes = heads.indexOf('notes') >= 0;
+    return '<tr class="lp-src-row" data-src="' + ppEsc(r.id) + '">' + heads.map(function(k, i) { return '<td>' + (C[k] !== undefined ? C[k] : (!hasNotes && i === heads.length - 1 ? '<button type="button" class="pp-mini-btn" onclick="switchView(\'sources\')" title="Set up on Sources: who gets its leads and what follow-up they receive" aria-label="Set up on Sources"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button>' : '')) + '</td>'; }).join('') + '</tr>';
+  }
+  function add() {
+    var body = document.getElementById('lpTableBody'); if (!body || !body.querySelector('tr')) return; var list = pages();
+    body.querySelectorAll('.lp-src-row, .lp-src-sec').forEach(function(x) { x.remove(); });
+    // the older section of the same name holds show pages with no show chosen
+    body.querySelectorAll('tr.lp-sec.evergreen:not(.lp-src-sec)').forEach(function(tr) { var b = tr.querySelector('b'), s = tr.querySelector('.lp-sec-sub'); if (b) b.textContent = 'Show pages not linked to a show'; if (s) s.textContent = 'pick the show each belongs to, in its Show column'; });
+    if (!list.length) return;
+    var q = ''; try { q = String(lpSearch || '').trim().toLowerCase(); } catch (e) {}
+    if (q) list = list.filter(function(r) { return [r.name, r.code, r.url, r.audience, r.kind].join(' ').toLowerCase().indexOf(q) >= 0; }); if (!list.length) return;
+    var head = '<tr class="lp-sec evergreen lp-src-sec' + (collapsed ? ' collapsed' : '') + '"><td colspan="8"><span class="ts-caret">' + (collapsed ? '&#x25B6;' : '&#x25BC;') + '</span><b>Evergreen pages</b><span class="n">' + list.length + '</span><span class="lp-sec-sub">permanent pages not tied to a show: the flyer, the booth and the audience pages. Their routing is set on Sources</span></td></tr>';
+    body.insertAdjacentHTML('afterbegin', head + (collapsed ? '' : list.map(row).join('')));
+    body.querySelector('.lp-src-sec').onclick = function() { collapsed = !collapsed; add(); };
+    var empty = body.querySelector('.pp-empty'); if (empty && /No landing pages yet/.test(empty.textContent)) empty.closest('tr').remove();
+    var st = document.querySelector('#lpStats .pp-stat'); if (st && !q) { try { var linked = lpList.filter(function(p) { return lpShow(p); }).length, loose = lpList.length - linked, all = pages().length; st.querySelector('.v').textContent = lpList.length + all; st.querySelector('.s').textContent = all + ' evergreen, ' + linked + ' tied to a show' + (loose ? ', ' + loose + ' not linked' : ''); } catch (e) {} }
+  }
+  var _r = renderLandingPages; renderLandingPages = function() { var out = _r.apply(this, arguments); try { add(); } catch (e) {} return out; };
+  // Sources may not have been opened yet in this visit: fetch its list once, quietly
+  async function need() { if (asked || Array.isArray(window.srcList)) return; asked = true; try { var r = await ppApi('getSources', {}, 60000); if (r && r.success && !Array.isArray(window.srcList)) window.srcList = r.rows || []; } catch (e) {} try { if (document.getElementById('landingView') && document.getElementById('landingView').classList.contains('active')) renderLandingPages(); } catch (e) {} }
+  var _sv = switchView; switchView = function(view) { var out = _sv.apply(this, arguments); if (view === 'landing') { try { need(); } catch (e) {} } return out; };
+  window.lpEvergreenRefresh = function() { try { renderLandingPages(); } catch (e) {} };
+})();
+</script>
 </body>
 </html>
