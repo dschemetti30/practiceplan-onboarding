@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v258 · Dec 4">
+  <meta name="pp-build" content="v259 · Dec 7">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v258 · Dec 4';
+    var PP_BUILD = 'v259 · Dec 7';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17437,7 +17437,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Prospecting', q: 'A lead never replied to the emails. What now?', view: 'followup', s: ['Call them. When the sequence finishes with no reply, the lead owner gets a task in Close and the lead shows a gold "Call owed" mark in the Follow-up queue with the phone number.', 'If it says "no phone on file", find a number first (the district site or the staff directory), then call.', 'After the call, press Called on the lead, or log the call in Close. Either one clears it and closes the task.'], k: 'call phone no reply sequence finished task' },
     { a: 'Prospecting', q: 'How does a signal get onto the lead in Close?', view: 'signals', s: ['It happens on its own. When a signal names a district that is in Close, a note is added to that lead with the headline, why it matters and the link.', 'A green "On the lead in Close" mark on the card means it is there. A dashed "Add to the lead in Close" button means it is not yet; press it to add it now.', 'If the card names a district but shows "Find the lead in Close", the signal is not linked to a lead yet. Press it: the tool looks the district up, asks if it is unsure, or lets you paste the lead\'s address from Close.', 'To add the past year of signals in one go, press "Add past signals to Close" in the bar at the top of Signals. Each lead gets one note listing its signals.', 'Strong signals from the last 90 days also make a task for the lead owner in Close.'], k: 'signal close note task history lead' },
     { a: 'Prospecting', q: 'What does Opportunities show?', view: 'intel', s: ['Leads and opportunities from Close in one place, so you can see where your time is best spent. It used to be called Close CRM Insights.', 'The <b>Last contact</b> column shows the last time you and the district were in touch. Click the heading to sort by it: most recent first, then longest since contact, then back to score order.'], k: 'close crm insights opportunities last contact communication sort' },
-    { a: 'Events', q: 'How do I change a show\'s short link?', view: 'tradeshows', s: ['Open the show and go to its page section. Next to Copy short link, press <b>Change short link</b>.', 'Type the new ending and press Save. The show uses the new link from then on.', 'The old link keeps working and still lands on the show\'s page. Bitly does not let an ending be deleted or reused for another page, so pick one you are happy to keep.'], k: 'short link back-half backhalf bitly rename change url' },
+    { a: 'Events', q: 'How do I change a show\'s short link?', view: 'tradeshows', s: ['Open the show and go to its page section. Next to Copy short link, press <b>Change short link</b>.', 'Type the new ending and press Save. The show uses the new link from then on.', 'The old link keeps working and still lands on the show\'s page. An ending cannot be deleted or given to a different show, so pick one you are happy to keep.', 'When you lock in a different official page for the show, its short link moves to that page on its own.', 'If the link lands on the wrong page, type its current ending and press Save. It is pointed at the show\'s page.'], k: 'short link back-half backhalf bitly rename change url wrong page repoint move' },
 
     { a: 'Marketing', q: 'How do I ask marketing for something?', view: 'requests', s: ['Open <b>Marketing, Marketing Requests</b> and add what you need and when you need it.', 'Requests for an upcoming show are created for you ahead of the show.'], k: 'request creative design' },
     { a: 'Marketing', q: 'How do I track leads that do not come from a show?', view: 'sources', s: ['Every other way a lead reaches us (a flyer, a referral, a webinar, an audience page) is a row on <b>Marketing, Sources</b>.', 'Each source has a code, the reps who get its leads, and the follow-up those leads receive.', 'Use the tagged link on a source when you share a page, so its leads are credited to it.'], k: 'source flyer referral webinar tagged link' },
@@ -17450,6 +17450,9 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-12-07', when: 'Dec 7, 2026', items: [
+      { t: 'A show\'s short link follows its page', view: 'tradeshows', d: 'Lock in an official page and the show keeps its short link, now pointed at that page. If a link lands on the wrong page, open Change short link, type the same ending and press Save.' }
+    ] },
     { id: '2026-12-04', when: 'Dec 4, 2026', items: [
       { t: 'Close CRM Insights is now Opportunities', view: 'intel', d: 'Same page, new name. It also has a Last contact column: the date you and the district were last in touch. Click the heading to sort by it.' },
       { t: 'Change a show\'s short link', view: 'tradeshows', d: 'On a show with a short link, press Change short link and type the new ending. The old link keeps working, so nothing printed breaks.' }
@@ -19136,7 +19139,7 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     var btns = row.querySelector('div[style*="flex"]'); if (!btns) return html;
     var dom = String(s.shortUrl).replace(/^https?:\/\//, '').split('/')[0], id = ppEsc(s.id);
     btns.insertAdjacentHTML('beforeend', '<button type="button" class="pp-btn" onclick="tsBhOpen(\'' + id + '\')" title="Give this show a different address after the slash. The current link keeps working.">Change short link</button>');
-    row.insertAdjacentHTML('afterend', '<div class="ts-bh-edit" id="tsBhEdit_' + id + '" hidden><div class="row"><span class="pre">' + ppEsc(dom) + '/</span><input type="text" id="tsBhNew_' + id + '" maxlength="40" autocomplete="off" spellcheck="false" aria-label="New back-half" placeholder="' + ppEsc(s.shortBackHalf || '') + '"><button type="button" class="pp-btn primary" id="tsBhSave_' + id + '" onclick="tsBhSave(\'' + id + '\')">Save</button><button type="button" class="pp-btn" onclick="tsBhOpen(\'' + id + '\')">Cancel</button></div><p><b>' + ppEsc(String(s.shortUrl).replace(/^https?:\/\//, '')) + ' keeps working</b> and stays pointed at this show\'s page, so nothing already printed or sent breaks. Bitly does not let a back-half be deleted or used for a different page later, so choose with care.</p></div>');
+    row.insertAdjacentHTML('afterend', '<div class="ts-bh-edit" id="tsBhEdit_' + id + '" hidden><div class="row"><span class="pre">' + ppEsc(dom) + '/</span><input type="text" id="tsBhNew_' + id + '" maxlength="40" autocomplete="off" spellcheck="false" aria-label="New back-half" placeholder="' + ppEsc(s.shortBackHalf || '') + '"><button type="button" class="pp-btn primary" id="tsBhSave_' + id + '" onclick="tsBhSave(\'' + id + '\')">Save</button><button type="button" class="pp-btn" onclick="tsBhOpen(\'' + id + '\')">Cancel</button></div><p><b>' + ppEsc(String(s.shortUrl).replace(/^https?:\/\//, '')) + ' keeps working</b> and stays pointed at this show\'s page, so nothing already printed or sent breaks. An ending cannot be deleted or given to a different show later, so choose with care.</p></div>');
     return tmp.innerHTML;
   };
   window.tsBhOpen = function(id) { var el = document.getElementById('tsBhEdit_' + id); if (!el) return; el.hidden = !el.hidden; if (!el.hidden) { var i = document.getElementById('tsBhNew_' + id); if (i) { i.value = ''; i.focus(); i.onkeydown = function(ev) { if (ev.key === 'Enter') { ev.preventDefault(); tsBhSave(id); } }; } } };
@@ -19152,6 +19155,46 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
       try { if (typeof renderTradeShows === 'function') renderTradeShows(); } catch (e) {} try { if (typeof renderLandingPages === 'function') renderLandingPages(); } catch (e) {}
     } catch (e) { showToast(e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v217)' : ''), 'error'); if (btn) { btn.disabled = false; btn.textContent = 'Save'; } }
   };
+})();
+</script>
+<script>
+// ---- v259: the short link follows the show's page. Needs Extras v218.
+(function() {
+  var bare = function(u) { return String(u || '').replace(/^https?:\/\//, ''); };
+  // (1) Locking in an official page keeps the show's ending and points it at that page; the window shows the result straight away.
+  if (typeof tsSetOfficial === 'function') tsSetOfficial = async function(showId, url, btn) {
+    if (btn) btn.disabled = true;
+    try { var r = await ppApi('setOfficialPage', { showId: showId, url: url }, 90000); if (!r.success) throw new Error(r.error);
+      var i = tsList.findIndex(function(x) { return x.id === showId; });
+      if (i >= 0) { ['pageUrl', 'pageLockedAt', 'pageLockedBy', 'shortUrl', 'shortBackHalf', 'shortCreatedAt'].forEach(function(k) { if (r.show[k] !== undefined) tsList[i][k] = r.show[k]; }); if (r.show.slug) tsList[i].slug = r.show.slug; }
+      var note = String(r.shortNote || '');
+      if (!url) showToast('Official page cleared', 'success');
+      else if (/^short link:/.test(note)) showToast('Locked in as the official page, but the short link did not move: ' + note.replace(/^short link:\s*/, ''), 'error');
+      else showToast('Locked in as the official page.' + (note ? ' ' + bare(note) + ' now lands here.' : ''), 'success');
+      var sec = document.getElementById('tsPageSec'); if (sec && i >= 0) { var tmp = document.createElement('div'); tmp.innerHTML = tsCollateralSection(tsList[i]); var fresh = tmp.querySelector('#tsPageSec'); if (fresh) { sec.outerHTML = fresh.outerHTML; try { tsQrDraw(tsList[i]); } catch (e) {} } }
+      try { if (typeof renderTradeShows === 'function') renderTradeShows(); } catch (e) {} try { if (typeof renderLandingPages === 'function') renderLandingPages(); } catch (e) {}
+    } catch (e) { showToast(e.message, 'error'); }
+    if (btn) btn.disabled = false;
+  };
+  // (2) Change short link: say so when an ending was moved to this show's page, and explain how to fix a link that lands on the wrong page.
+  if (typeof window.tsBhSave === 'function') window.tsBhSave = async function(id) {
+    var i = document.getElementById('tsBhNew_' + id), btn = document.getElementById('tsBhSave_' + id); if (!i) return;
+    var bh = String(i.value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^[^\/]*\//, '');
+    if (!/^[a-z0-9][a-z0-9-]{1,39}$/.test(bh)) { showToast('Use 2 to 40 letters, numbers or hyphens.', 'error'); i.focus(); return; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+    try { var r = await ppApi('changeShortLink', { showId: id, backHalf: bh }, 90000); if (!r.success) throw new Error(r.error || 'Could not change it');
+      var k = tsList.findIndex(function(x) { return x.id === id; }); if (k >= 0) { tsList[k].shortUrl = r.show.shortUrl; tsList[k].shortBackHalf = r.show.shortBackHalf; tsList[k].shortCreatedAt = r.show.shortCreatedAt; }
+      showToast(r.repointed ? bare(r.shortUrl) + ' now lands on this show\'s page.' : 'Short link is now ' + bare(r.shortUrl) + '. ' + bare(r.oldUrl) + ' still works.', 'success');
+      var sec = document.getElementById('tsPageSec'); if (sec && k >= 0) { var tmp = document.createElement('div'); tmp.innerHTML = tsCollateralSection(tsList[k]); var fresh = tmp.querySelector('#tsPageSec'); if (fresh) { sec.outerHTML = fresh.outerHTML; try { tsQrDraw(tsList[k]); } catch (e) {} } }
+      try { if (typeof renderTradeShows === 'function') renderTradeShows(); } catch (e) {} try { if (typeof renderLandingPages === 'function') renderLandingPages(); } catch (e) {}
+    } catch (e) { showToast(e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v218)' : ''), 'error'); if (btn) { btn.disabled = false; btn.textContent = 'Save'; } }
+  };
+  if (typeof tsCollateralSection === 'function') { var _sec = tsCollateralSection; tsCollateralSection = function(s) {
+    var html = _sec(s); if (!s || !s.shortUrl || html.indexOf('ts-bh-edit') < 0) return html;
+    var tmp = document.createElement('div'); tmp.innerHTML = html; var p = tmp.querySelector('.ts-bh-edit p'); if (!p) return html;
+    p.insertAdjacentHTML('afterend', '<p>Does the link land on the wrong page? Type its current ending (<b>' + ppEsc(s.shortBackHalf || '') + '</b>) and press Save, and it is pointed at this show\'s page.</p>');
+    return tmp.innerHTML;
+  }; }
 })();
 </script>
 </body>
