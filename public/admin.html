@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v259 · Dec 7">
+  <meta name="pp-build" content="v260 · Dec 8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v259 · Dec 7';
+    var PP_BUILD = 'v260 · Dec 8';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17439,6 +17439,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Prospecting', q: 'What does Opportunities show?', view: 'intel', s: ['Leads and opportunities from Close in one place, so you can see where your time is best spent. It used to be called Close CRM Insights.', 'The <b>Last contact</b> column shows the last time you and the district were in touch. Click the heading to sort by it: most recent first, then longest since contact, then back to score order.'], k: 'close crm insights opportunities last contact communication sort' },
     { a: 'Events', q: 'How do I change a show\'s short link?', view: 'tradeshows', s: ['Open the show and go to its page section. Next to Copy short link, press <b>Change short link</b>.', 'Type the new ending and press Save. The show uses the new link from then on.', 'The old link keeps working and still lands on the show\'s page. An ending cannot be deleted or given to a different show, so pick one you are happy to keep.', 'When you lock in a different official page for the show, its short link moves to that page on its own.', 'If the link lands on the wrong page, type its current ending and press Save. It is pointed at the show\'s page.'], k: 'short link back-half backhalf bitly rename change url wrong page repoint move' },
 
+    { a: 'Marketing', q: 'How do I see the best time of day to post?', view: 'social', s: ['Open <b>Marketing, Social</b> and find <b>Best time of day</b>, under Best days to post.', 'Bar height is how often you post in that part of the day; the number is the engagement rate. The green bar is the best one with two or more posts.', 'A post only counts once it has a time. Press <b>Add times</b> on the card, or set <b>Time posted</b> when you edit a post. Facebook and Instagram posts from the sync fill in on their own.'], k: 'best time day post hour schedule when social engagement morning afternoon' },
     { a: 'Marketing', q: 'How do I ask marketing for something?', view: 'requests', s: ['Open <b>Marketing, Marketing Requests</b> and add what you need and when you need it.', 'Requests for an upcoming show are created for you ahead of the show.'], k: 'request creative design' },
     { a: 'Marketing', q: 'How do I track leads that do not come from a show?', view: 'sources', s: ['Every other way a lead reaches us (a flyer, a referral, a webinar, an audience page) is a row on <b>Marketing, Sources</b>.', 'Each source has a code, the reps who get its leads, and the follow-up those leads receive.', 'Use the tagged link on a source when you share a page, so its leads are credited to it.'], k: 'source flyer referral webinar tagged link' },
     { a: 'Marketing', q: 'Where can I see which shows and sources pay off?', view: 'attribution', s: ['<b>Marketing, Attribution</b> shows leads, meetings and customers by where they came from for the year, next to what was spent.'], k: 'attribution roi cost per lead' },
@@ -17450,6 +17451,9 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-12-08', when: 'Dec 8, 2026', items: [
+      { t: 'Best time of day to post', view: 'social', d: 'The Social page now shows which part of the day your posts do best, under Best days to post. Posts have a new Time posted field; press Add times on the card to fill in the ones that are missing.' }
+    ] },
     { id: '2026-12-07', when: 'Dec 7, 2026', items: [
       { t: 'A show\'s short link follows its page', view: 'tradeshows', d: 'Lock in an official page and the show keeps its short link, now pointed at that page. If a link lands on the wrong page, open Change short link, type the same ending and press Save.' }
     ] },
@@ -19194,6 +19198,87 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     var tmp = document.createElement('div'); tmp.innerHTML = html; var p = tmp.querySelector('.ts-bh-edit p'); if (!p) return html;
     p.insertAdjacentHTML('afterend', '<p>Does the link land on the wrong page? Type its current ending (<b>' + ppEsc(s.shortBackHalf || '') + '</b>) and press Save, and it is pointed at this show\'s page.</p>');
     return tmp.innerHTML;
+  }; }
+})();
+</script>
+<style>
+/* v260: best time of day on the social report */
+.soc-days.soc-times{grid-template-columns:repeat(6,1fr)}
+.soc-times .soc-day span{white-space:nowrap}
+.soc-time-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:18px}
+.soc-time-h h3{margin:0}
+.soc-time-h .n{font-size:11px;color:var(--text3);white-space:nowrap}
+.soc-time-best{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--bg);font-size:12.5px;line-height:1.45;color:var(--text2)}
+.soc-time-best b{color:var(--text)}
+.soc-time-list{margin-top:10px;max-height:260px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.soc-time-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--border);font-size:12.5px}
+.soc-time-row:last-child{border-bottom:0}
+.soc-time-row .t{flex:1;min-width:0}
+.soc-time-row .t b{display:block;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc-time-row .t span{color:var(--text3);font-size:11.5px}
+.soc-time-row input{flex:none;height:30px;padding:0 6px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:12.5px}
+</style>
+<script>
+// ---- v260: best time of day to post. A post's time comes from its own Time posted field, or from the Facebook / Instagram sync
+//      when its link matches a synced post. Needs Extras v219 for the time to be kept on the sheet.
+(function() {
+  var BLOCKS = [{ k: 'Early', from: 5, to: 8, say: '5 to 8am' }, { k: 'Morning', from: 8, to: 11, say: '8 to 11am' }, { k: 'Midday', from: 11, to: 14, say: '11am to 2pm' }, { k: 'Afternoon', from: 14, to: 17, say: '2 to 5pm' }, { k: 'Evening', from: 17, to: 20, say: '5 to 8pm' }, { k: 'Night', from: 20, to: 29, say: 'after 8pm' }];
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var listOpen = false;
+  function blockOf(h) { if (h < 5) h += 24; for (var i = 0; i < BLOCKS.length; i++) if (h >= BLOCKS[i].from && h < BLOCKS[i].to) return i; return -1; }
+  function synced() { var m = {}; try { ((typeof social !== 'undefined' && social && social.rows) || []).forEach(function(s) { if (s.permalink && s.postedAt) m[s.permalink] = s.postedAt; }); } catch (e) {} return m; }
+  // hour of the day (0 to 23) a post went out, or -1 when nothing says
+  window.socPostHour = function(p, map) {
+    var t = String(p.postTime || '').match(/^(\d{1,2}):(\d{2})/); if (t && +t[1] < 24) return +t[1];
+    var at = p.postUrl && (map || synced())[p.postUrl]; if (at) { var d = new Date(at); if (!isNaN(d)) return d.getHours(); }
+    return -1;
+  };
+  function tzName() { try { return new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' }).formatToParts(new Date()).filter(function(x) { return x.type === 'timeZoneName'; })[0].value; } catch (e) { return 'your time zone'; } }
+  function build() {
+    var el = document.getElementById('socialBody'); if (!el || typeof cpLoaded === 'undefined' || !cpLoaded) return;
+    var old = document.getElementById('socTime'); if (old) old.remove();
+    var h3 = [].slice.call(el.querySelectorAll('h3')).filter(function(h) { return /^Best days to post/.test(h.textContent.trim()); })[0]; if (!h3) return;
+    var card = h3.parentNode, after = card.querySelector('.soc-days + .pp-toolbar-note') || card.querySelector('.soc-days'); if (!after) return;
+    var today = ppTodayISO(), since = new Date(); since.setDate(since.getDate() - socPeriod); var sinceIso = since.toISOString().slice(0, 10);
+    var cur = cpList.filter(function(p) { return p.status === 'published' && p.date && p.date >= sinceIso && p.date <= today && (socChannel === 'all' || cpChannels(p).indexOf(socChannel) >= 0); });
+    var withData = cur.filter(function(p) { return socReach(p) || socEng(p); }), map = synced();
+    var by = BLOCKS.map(function() { return { n: 0, eng: 0, reach: 0 }; }), cells = {}, timed = 0, untimed = [];
+    withData.forEach(function(p) { var h = socPostHour(p, map), b = h < 0 ? -1 : blockOf(h); if (b < 0) { untimed.push(p); return; } timed++; by[b].n++; by[b].eng += socEng(p); by[b].reach += socReach(p);
+      var key = new Date(p.date + 'T12:00:00').getDay() + '|' + b, c = cells[key] = cells[key] || { n: 0, eng: 0, reach: 0 }; c.n++; c.eng += socEng(p); c.reach += socReach(p); });
+    cur.forEach(function(p) { if (withData.indexOf(p) < 0 && socPostHour(p, map) < 0) untimed.push(p); });
+    var rates = by.map(function(o) { return o.reach ? o.eng / o.reach : 0; }), maxN = Math.max(1, Math.max.apply(null, by.map(function(o) { return o.n; })));
+    var best = -1; rates.forEach(function(r, i) { if (by[i].n >= 2 && r > 0 && (best < 0 || r > rates[best])) best = i; });
+    var slot = null; Object.keys(cells).forEach(function(k) { var c = cells[k]; if (c.n < 2 || !c.reach) return; var r = c.eng / c.reach; if (!slot || r > slot.r) slot = { r: r, n: c.n, d: +k.split('|')[0], b: +k.split('|')[1] }; });
+    var html = '<div class="soc-time-h"><h3>Best time of day</h3><span class="n">' + ppEsc(tzName()) + '</span></div>';
+    if (!timed) html += '<div class="pp-up-empty" style="margin-top:8px">No published post in this period has a time yet. Add the time each post went out and this fills in.</div>';
+    else {
+      html += '<div class="soc-days soc-times">' + BLOCKS.map(function(b, i) { var o = by[i]; return '<div class="soc-day' + (i === best ? ' best' : '') + '" title="' + b.k + ', ' + b.say + ': ' + o.n + ' post' + (o.n === 1 ? '' : 's') + (o.n ? ', ' + (rates[i] * 100).toFixed(1) + '% engagement' : '') + '"><div class="bar"><i style="height:' + Math.round(o.n / maxN * 100) + '%"></i></div><span>' + b.k + '</span><b>' + (o.n ? (rates[i] * 100).toFixed(0) + '%' : '') + '</b></div>'; }).join('') + '</div>';
+      html += '<div class="pp-toolbar-note" style="margin-top:8px">Early 5 to 8am, Morning 8 to 11am, Midday 11am to 2pm, Afternoon 2 to 5pm, Evening 5 to 8pm, Night after 8pm. Based on ' + timed + ' of ' + withData.length + ' post' + (withData.length === 1 ? '' : 's') + ' with results.</div>';
+      if (slot) html += '<div class="soc-time-best"><b>Best slot so far: ' + DAYS[slot.d] + 's, ' + BLOCKS[slot.b].say + '.</b> ' + (slot.r * 100).toFixed(1) + '% engagement across ' + slot.n + ' posts.</div>';
+      else if (best >= 0) html += '<div class="soc-time-best"><b>' + BLOCKS[best].k + ' (' + BLOCKS[best].say + ') is ahead so far</b>, at ' + (rates[best] * 100).toFixed(1) + '% across ' + by[best].n + ' posts. Not enough posts yet to name a best day and time together.</div>';
+      else html += '<div class="soc-time-best">Not enough posts in any one block yet to call a best time. Two or more in a block are needed.</div>';
+    }
+    if (untimed.length) {
+      html += '<div style="margin-top:10px"><button type="button" class="pp-btn" id="socTimeToggle">' + (listOpen ? 'Hide' : 'Add times') + ' (' + untimed.length + ' post' + (untimed.length === 1 ? '' : 's') + ' without one)</button></div>';
+      if (listOpen) html += '<div class="soc-time-list">' + untimed.slice().sort(function(a, b) { return a.date < b.date ? 1 : -1; }).map(function(p) { return '<div class="soc-time-row"><div class="t"><b>' + ppEsc(p.title || '(untitled)') + '</b><span>' + ppEsc(ppFmtDate(p.date, { weekday: 'short', month: 'short', day: 'numeric' })) + (p.channel ? ' &middot; ' + ppEsc(p.channel) : '') + '</span></div><input type="time" data-soc-time="' + ppEsc(p.id) + '" aria-label="Time posted, ' + ppEsc(p.title || '') + '"></div>'; }).join('') + '</div>';
+    }
+    var host = document.createElement('div'); host.id = 'socTime'; host.innerHTML = html; after.insertAdjacentElement('afterend', host);
+  }
+  if (typeof renderSocial === 'function') { var _rs = renderSocial; renderSocial = function() { _rs(); try { build(); } catch (e) { console.warn('soc time', e); }
+    try { if (typeof socialLoaded !== 'undefined' && !socialLoaded && !window._socTimeAsked && typeof loadSocial === 'function') { window._socTimeAsked = true; loadSocial(false).then(function() { try { build(); } catch (e) {} }); } } catch (e) {} }; }
+  document.addEventListener('click', function(ev) { if (ev.target && ev.target.id === 'socTimeToggle') { listOpen = !listOpen; build(); } });
+  document.addEventListener('change', function(ev) { var t = ev.target; if (!t || !t.getAttribute || !t.getAttribute('data-soc-time')) return;
+    var p = cpList.find(function(x) { return x.id === t.getAttribute('data-soc-time'); }); if (!p || !t.value) return; var prev = p.postTime || ''; p.postTime = t.value; t.disabled = true;
+    ppApi('saveContentPost', { row: p }).then(function(r) { if (!r.success) throw new Error(r.error || 'Save failed'); showToast('Time saved', 'success'); build(); }).catch(function(e) { p.postTime = prev; t.disabled = false; showToast('Could not save: ' + e.message, 'error'); }); });
+  // the post editor: a Time posted field beside the date
+  if (typeof openContentModal === 'function') { var _ocm = openContentModal; openContentModal = function(id) { _ocm(id);
+    var p = id ? cpList.find(function(x) { return x.id === id; }) : null;
+    setTimeout(function() { var d = document.getElementById('cp_date'); if (!d || document.getElementById('cp_time')) return; var wrap = document.createElement('div'); wrap.innerHTML = '<label>Time posted</label><input id="cp_time" type="time" value="' + ppEsc((p && p.postTime) || '') + '">'; d.parentNode.parentNode.insertBefore(wrap, d.parentNode.nextSibling); }, 5); }; }
+  if (typeof saveContentModal === 'function') { var _scm = saveContentModal; saveContentModal = async function(id) {
+    var f = document.getElementById('cp_time'), was = id ? ((cpList.find(function(x) { return x.id === id; }) || {}).postTime || '') : '', tm = f ? f.value : was;
+    var _api = ppApi; ppApi = function(action, params, t) { if (action === 'saveContentPost' && params && params.row) params.row.postTime = tm; return _api(action, params, t); };
+    try { await _scm(id); } finally { ppApi = _api; }
+    var p = cpList.find(function(x) { return x.id === id || (!id && x.title === ((document.getElementById('cp_title') || {}).value || '').trim()); }); if (p) p.postTime = tm;
   }; }
 })();
 </script>
