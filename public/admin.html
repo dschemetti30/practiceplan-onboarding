@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v260 · Dec 8">
+  <meta name="pp-build" content="v261 · Dec 9">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v260 · Dec 8';
+    var PP_BUILD = 'v261 · Dec 9';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17451,6 +17451,9 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-12-09', when: 'Dec 9, 2026', items: [
+      { t: 'Post times stay put', view: 'social', d: 'Times added to posts were disappearing after a reload. That is fixed, and times entered since Dec 8 should be back.' }
+    ] },
     { id: '2026-12-08', when: 'Dec 8, 2026', items: [
       { t: 'Best time of day to post', view: 'social', d: 'The Social page now shows which part of the day your posts do best, under Best days to post. Posts have a new Time posted field; press Add times on the card to fill in the ones that are missing.' }
     ] },
@@ -19280,6 +19283,23 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     try { await _scm(id); } finally { ppApi = _api; }
     var p = cpList.find(function(x) { return x.id === id || (!id && x.title === ((document.getElementById('cp_title') || {}).value || '').trim()); }); if (p) p.postTime = tm;
   }; }
+})();
+</script>
+<script>
+// ---- v261: a post's time survives a reload. Needs Extras v220.
+(function() {
+  // read a time however it comes back: 09:30, 9:30, 9:30 AM, 9:30:00 PM. Anything else is no time.
+  window.socTimeText = function(v) {
+    var m = String(v == null ? '' : v).match(/^\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp])?\.?[Mm]?\.?\s*$/); if (!m) return '';
+    var h = +m[1], mi = +m[2]; if (m[3]) { var pm = /p/i.test(m[3]); if (pm && h < 12) h += 12; if (!pm && h === 12) h = 0; }
+    if (h > 23 || mi > 59) return ''; return (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi;
+  };
+  if (typeof window.socPostHour === 'function') { var _ph = window.socPostHour; window.socPostHour = function(p, map) { var t = socTimeText(p && p.postTime); if (t) return +t.slice(0, 2); return _ph(Object.assign({}, p, { postTime: '' }), map); }; }
+  // saving a time: say so plainly when the server is too old to keep it, and check what came back
+  document.addEventListener('change', function(ev) { var t = ev.target; if (!t || !t.getAttribute || !t.getAttribute('data-soc-time') || !t.value) return;
+    var v = +window._ppServerVersion || 0; if (v && v < 220) { ev.stopImmediatePropagation(); t.value = ''; showToast('Times cannot be saved yet: this page needs Extras v220 and the server is on v' + v + '. Install the current Extras file, deploy a new version, then reload.', 'error'); } }, true);
+  // the editor shows a stored time even if it came back in another shape
+  if (typeof openContentModal === 'function') { var _ocm = openContentModal; openContentModal = function(id) { _ocm(id); var p = id ? cpList.find(function(x) { return x.id === id; }) : null; setTimeout(function() { var f = document.getElementById('cp_time'); if (f && p && !f.value) f.value = socTimeText(p.postTime); }, 15); }; }
 })();
 </script>
 </body>
