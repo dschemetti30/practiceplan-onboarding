@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v261 · Dec 9">
+  <meta name="pp-build" content="v262 · Dec 14">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v261 · Dec 9';
+    var PP_BUILD = 'v262 · Dec 14';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17451,6 +17451,9 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-12-14', when: 'Dec 14, 2026', items: [
+      { t: 'Inbound Leads reads properly with a long list', view: 'leads', d: 'With more than about 120 leads in the queue, the Lead column was squeezed to a sliver. That is fixed.' }
+    ] },
     { id: '2026-12-09', when: 'Dec 9, 2026', items: [
       { t: 'Post times stay put', view: 'social', d: 'Times added to posts were disappearing after a reload. That is fixed, and times entered since Dec 8 should be back.' }
     ] },
@@ -19300,6 +19303,19 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     var v = +window._ppServerVersion || 0; if (v && v < 220) { ev.stopImmediatePropagation(); t.value = ''; showToast('Times cannot be saved yet: this page needs Extras v220 and the server is on v' + v + '. Install the current Extras file, deploy a new version, then reload.', 'error'); } }, true);
   // the editor shows a stored time even if it came back in another shape
   if (typeof openContentModal === 'function') { var _ocm = openContentModal; openContentModal = function(id) { _ocm(id); var p = id ? cpList.find(function(x) { return x.id === id; }) : null; setTimeout(function() { var f = document.getElementById('cp_time'); if (f && p && !f.value) f.value = socTimeText(p.postTime); }, 15); }; }
+})();
+</script>
+<script>
+// ---- v262: Inbound Leads with a long list. Past the first batch of rows the table ends in a "Show N more" row, and that row
+//      claimed 20 columns on a 9-column table. A fixed-width table lays out every column a row claims, so 11 empty columns
+//      took their share and the Lead column was squeezed to almost nothing. The row now spans exactly the columns there are.
+(function() {
+  function fix() { var t = document.getElementById('leadTable'); if (!t) return; var n = [].slice.call(t.querySelectorAll('thead tr:first-child th')).filter(function(th) { return getComputedStyle(th).display !== 'none'; }).length; if (!n) return;   // columns hidden on a narrow window do not count
+    t.querySelectorAll('tbody td[colspan]').forEach(function(td) { if (+td.getAttribute('colspan') !== n) td.setAttribute('colspan', n); }); }
+  if (typeof renderLeads === 'function') { var _rl = renderLeads; renderLeads = function() { var out = _rl.apply(this, arguments); try { fix(); } catch (e) {} return out; }; }
+  // anything else that redraws the rows (show more, a background refresh) is caught here
+  var rz; window.addEventListener('resize', function() { clearTimeout(rz); rz = setTimeout(function() { try { fix(); } catch (e) {} }, 120); });
+  var body = document.getElementById('leadTableBody'); if (body && window.MutationObserver) new MutationObserver(function() { try { fix(); } catch (e) {} }).observe(body, { childList: true });
 })();
 </script>
 </body>
