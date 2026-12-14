@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v262 · Dec 14">
+  <meta name="pp-build" content="v263 · Dec 14">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v262 · Dec 14';
+    var PP_BUILD = 'v263 · Dec 14';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17452,6 +17452,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
   ];
   var NEWS = [
     { id: '2026-12-14', when: 'Dec 14, 2026', items: [
+      { t: 'Save works on a phone', view: 'leads', d: 'On a phone, the Save button in a window could not be tapped. That is fixed for every window, so assigning a rep from your phone saves.' },
       { t: 'Inbound Leads reads properly with a long list', view: 'leads', d: 'With more than about 120 leads in the queue, the Lead column was squeezed to a sliver. That is fixed.' }
     ] },
     { id: '2026-12-09', when: 'Dec 9, 2026', items: [
@@ -19318,5 +19319,17 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
   var body = document.getElementById('leadTableBody'); if (body && window.MutationObserver) new MutationObserver(function() { try { fix(); } catch (e) {} }).observe(body, { childList: true });
 })();
 </script>
+<style>
+/* v263: phones. (1) The message banner is invisible when idle but was still catching taps, and on a phone it sits right over a
+   window's Save bar. It now lets taps through unless a message is showing. (2) Full-screen windows were 100vh tall, which on
+   iPhone is taller than the visible screen, so the Save bar sat under the browser's toolbar. They now use the visible height. */
+.toast{pointer-events:none}
+.toast.show{pointer-events:auto}
+@media (max-width:768px){
+  .modal{height:-webkit-fill-available;bottom:auto}
+  .modal-body{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@supports (height:100dvh){ @media (max-width:768px){ .modal{height:100dvh !important;max-height:100dvh !important} } }
+</style>
 </body>
 </html>
