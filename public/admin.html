@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v263 · Dec 14">
+  <meta name="pp-build" content="v267 · Dec 14">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v263 · Dec 14';
+    var PP_BUILD = 'v267 · Dec 14';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17395,6 +17395,9 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
 (function() {
   if (typeof switchView !== 'function' || document.getElementById('helpView')) return;
   var HOW = [
+    { a: 'Inbound Leads', q: 'A lead says Possible match. What do I do?', s: ['The tool found a lead in Close CRM with the same school name and state, or the same phone number and school name. It has not linked them.', 'Click <b>Possible match</b>. The inbound lead is at the top and the Close CRM lead is under it. <b>Open in Close CRM</b> shows the full record in a new tab.', 'Press <b>Link to this one</b> if it is the same school. The person is tied to the matching contact in Close CRM, or added as a new contact on that lead.', 'Press <b>Not this one</b> if it is not. It is remembered and will not be suggested again.', 'To go through all of them, press <b>Review possible Close CRM matches</b> at the top of Inbound Leads. Each answer opens the next one.', 'Until you answer, that lead is not created in Close CRM as a new lead, so no duplicate is made.'], k: 'possible match close crm duplicate link merge same school contact existing' },
+    { a: 'Follow-up', q: 'How do I change when a show\'s follow-up emails go out?', s: ['Open the show on Trade Shows and scroll to <b>Email timing for this show</b>. Press <b>Set when each email goes out</b>.', 'Email 1 starts by the Kickoff setting just above. For each later email choose the usual gap, a number of days after the previous email, or <b>Not before a date</b>.', 'The day each email would go out is shown beside it and updates as you change things. Press <b>Save timing</b>.', 'If a Close CRM sequence sends the emails, Close sets the gaps and the tool can only hold an email back until your day. If John writes them, the tool sets the gap exactly.', 'It applies to emails not yet sent. A reply or a booked meeting still stops them.'], k: 'timing cadence gap delay days date sequence show follow-up second email january' },
+    { a: 'Follow-up', q: 'How do I stop emails going out over a holiday?', s: ['Super admins: open <b>Settings</b> and find <b>Quiet dates</b> under Sequences.', 'Press <b>Add quiet dates</b>, set the first and last day, give it a name if you like, and press <b>Save quiet dates</b>.', 'On those days nothing starts and the tool sends none of its own emails. Leads in a Close CRM sequence are paused there the evening before and restart on the first weekday after.', '<b>Start now</b> on a lead still goes through, for the one you need to send anyway.'], k: 'quiet dates holiday break christmas pause blackout winter' },
     { a: 'Getting around', q: 'What is the bell at the top of the page?', s: ['It is your notifications: calls to make, leads to follow up, replies, new leads assigned to you, news about your districts and shows coming up.', 'The red number counts what is new since you last opened it. Opening the bell clears the number.', 'Press a row to go straight to that lead, call or show. A row leaves the list by itself once the thing is done.', '<b>Today</b> under HQ is still the full work list.'], k: 'notifications bell alerts feed new unseen' },
     { a: 'Getting around', q: 'How do I find a client, a person, a lead or a show?', s: ['Use the search box at the top of any page. It looks through clients, people, prospects, leads, shows and signals, and through this help.', 'Pick a result to go straight to it.'], k: 'search find look up' },
     { a: 'Getting around', q: 'How do I know I am on the latest version?', s: ['You do not have to do anything. Front Office checks every few minutes whether a newer version is live.', 'If one is, a pill at the bottom says <b>A newer Front Office is ready</b>. Press <b>Refresh</b>, or leave it: the page refreshes by itself once the tab has been in the background for a minute, or untouched for ten, and comes back on the page you were on.', 'It never refreshes while a window or form is open, while something is saving, or right after you have been typing.', 'The version you are on is at the bottom of the menu.'], k: 'version update refresh reload old stale latest build cache' },
@@ -17452,6 +17455,11 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
   ];
   var NEWS = [
     { id: '2026-12-14', when: 'Dec 14, 2026', items: [
+      { t: 'Leads already in Close CRM', view: 'leads', d: 'An inbound lead that looks like a school already in Close CRM now says Possible match. Click it to compare the two, then press Link to this one or Not this one. Nothing links until you click.' },
+      { t: 'Email timing per show', view: 'tradeshows', d: 'Open a show and find Email timing for this show. For each email after the first, choose a number of days after the previous one or a date it must not go before. You see the day each email would go out before you save.' },
+      { t: 'Quiet dates', view: 'settings', d: 'Settings, under Sequences, has a Quiet dates card. On those days the tool starts no follow-ups and sends none of its own emails. Anything due waits for the first weekday after.' },
+      { t: 'Dismiss an email fix suggestion', view: 'leads', d: 'When an address is flagged but you know it is right, open the suggestion and press This address is correct. It will not be flagged again unless the address changes.' },
+      { t: 'Saves no longer give up early', view: 'leads', d: 'When the server was busy, a save could be reported as failed with no reason even though it went through. Saves now wait longer, and a failure says what happened.' },
       { t: 'Save works on a phone', view: 'leads', d: 'On a phone, the Save button in a window could not be tapped. That is fixed for every window, so assigning a rep from your phone saves.' },
       { t: 'Inbound Leads reads properly with a long list', view: 'leads', d: 'With more than about 120 leads in the queue, the Lead column was squeezed to a sliver. That is fixed.' }
     ] },
@@ -19331,5 +19339,292 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
 }
 @supports (height:100dvh){ @media (max-width:768px){ .modal{height:100dvh !important;max-height:100dvh !important} } }
 </style>
+<style>
+.bl-errs{margin:0 0 16px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.bl-errs h3{margin:0 0 8px;font-size:13px}
+.bl-errs table{width:100%;border-collapse:collapse;font-size:12px}
+.bl-errs td{padding:5px 8px 5px 0;border-top:1px solid var(--border);vertical-align:top;color:var(--text2)}
+.bl-errs td:first-child{white-space:nowrap;color:var(--text3)}
+.bl-errs td:nth-child(2){white-space:nowrap;font-weight:600;color:var(--text)}
+</style>
+<script>
+// ---- v264: saves wait long enough, and a failure always says why.
+// The server waits up to 40 seconds for a background job to step aside before it gives up. The page was giving up after 30,
+// so while the server was busy (after a big import it is, for a while) a save "failed" with a timeout that explained nothing,
+// even though the server often went on to finish it. Saves now wait 90 seconds, a timeout is explained in plain words, a reply
+// with no reason says so and names the action, and the last failures on this device are kept so they can be read back.
+(function() {
+  var READ = /^(get|bootstrap|ppPing|search|list)/i, KEY = 'pp.errlog';
+  function log(action, msg) { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); a.unshift({ at: new Date().toISOString(), action: action, msg: String(msg).slice(0, 300), page: (typeof PP_BUILD !== 'undefined' ? PP_BUILD : ''), extras: window._ppServerVersion || '' }); localStorage.setItem(KEY, JSON.stringify(a.slice(0, 30))); } catch (e) {} }
+  function plain(action, msg) {
+    msg = String(msg || '');
+    if (/^Timeout after/i.test(msg)) return 'the server did not answer in time. It is busy with background work (after an import it can be for a while). Your change may still have gone through: wait a minute, reload and check before trying again.';
+    if (/Script load failed/i.test(msg)) return 'the server could not be reached. Check your connection and try again.';
+    return msg;
+  }
+  if (typeof ppApi === 'function') { var _api = ppApi; ppApi = function(action, params, timeoutMs) {
+    var write = action && !READ.test(action); if (write && (!timeoutMs || timeoutMs < 90000)) timeoutMs = 90000;
+    return _api.call(this, action, params, timeoutMs).then(function(r) {
+      if (write && r && r.success === false) { if (!r.error) r.error = 'the server refused this without giving a reason (action "' + action + '", Extras v' + (window._ppServerVersion || '?') + '). Send this line to Claude.'; log(action, r.error); }
+      if (write && (r === null || r === undefined)) { log(action, 'empty reply'); return { success: false, error: 'the server sent back an empty reply (action "' + action + '"). Send this line to Claude.' }; }
+      return r;
+    }, function(e) { var m = plain(action, e && e.message); if (write) log(action, (e && e.message) || 'unknown'); var err = new Error(m); throw err; });
+  }; }
+  window.ppErrLog = function() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  // Build Log (super admin): the last save failures on this device
+  function show() { var host = document.getElementById('blHost'); if (!host) return; var old = document.getElementById('blErrs'); if (old) old.remove(); var a = window.ppErrLog(); if (!a.length) return;
+    var el = document.createElement('div'); el.id = 'blErrs'; el.className = 'bl-errs';
+    el.innerHTML = '<h3>Save failures on this device (latest ' + a.length + ')</h3><table>' + a.map(function(x) { var d = new Date(x.at); return '<tr><td>' + ppEsc(d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</td><td>' + ppEsc(x.action) + '</td><td>' + ppEsc(x.msg) + '</td></tr>'; }).join('') + '</table><div style="margin-top:8px"><button type="button" class="pp-btn" id="blErrsCopy">Copy for Claude</button> <button type="button" class="pp-btn" id="blErrsClear">Clear</button></div>';
+    host.parentNode.insertBefore(el, host); }
+  document.addEventListener('click', function(ev) { var t = ev.target; if (!t) return;
+    if (t.id === 'blErrsCopy') { var txt = window.ppErrLog().map(function(x) { return x.at + ' | ' + x.action + ' | ' + x.msg + ' | page ' + x.page + ' | Extras v' + x.extras; }).join('\n'); try { navigator.clipboard.writeText(txt); showToast('Copied', 'success'); } catch (e) {} }
+    if (t.id === 'blErrsClear') { try { localStorage.removeItem(KEY); } catch (e) {} show(); } });
+  if (typeof switchView === 'function') { var _sv = switchView; switchView = function(v) { if (v === 'buildlog') [300, 1500, 4000].forEach(function(ms) { setTimeout(function() { try { show(); } catch (e) {} }, ms); }); return _sv.apply(this, arguments); }; }
+})();
+</script>
+<script>
+// ---- v265: "This address is correct" on an email fix suggestion. Needs Extras v222.
+(function() {
+  if (typeof window.leadFixEmail !== 'function' || typeof ppFormPopover !== 'function') return;
+  window.leadConfirmEmail = async function(id) {
+    var l = leadList.find(function(x) { return x.id === id; }); if (!l) return;
+    try { var r = await ppApi('confirmEmail', { id: id }); if (!r.success) throw new Error(r.error || 'Could not confirm');
+      var i = leadList.findIndex(function(x) { return x.id === id; }); if (i >= 0) leadList[i] = typeof leadNormalize === 'function' ? leadNormalize(r.lead) : r.lead;
+      renderLeads(); try { if (typeof renderFollowUp === 'function' && document.getElementById('fqHost') && document.getElementById('fqHost').offsetParent) renderFollowUp(); } catch (e) {}
+      showToast('Marked correct. The suggestion will not come back for this address.' + (r.requeued ? ' The lead is back in the follow-up queue.' : ''), 'success');
+    } catch (e) { showToast('Could not confirm: ' + e.message + (/Unhandled|Unknown/.test(e.message) ? ' (needs Extras v222)' : ''), 'error'); }
+  };
+  var _fix = window.leadFixEmail;
+  window.leadFixEmail = function(id) {
+    var l = leadList.find(function(x) { return x.id === id; }); if (!l) return;
+    if (!l.email || (l.emailCheck !== 'suspect' && l.emailCheck !== 'bad')) return _fix(id);
+    ppFormPopover(document.activeElement || document.body, [{ key: 'email', label: 'Email' + (l.emailSuggest ? ' (suggested: ' + l.emailSuggest + ')' : ''), value: l.emailSuggest || l.email || '' }], async function(v) {
+      try { var r = await ppApi('fixEmail', { id: id, value: v.email }); if (!r.success) throw new Error(r.error);
+        var i = leadList.findIndex(function(x) { return x.id === id; }); if (i >= 0) leadList[i] = r.lead; renderLeads();
+        showToast(r.check.check === 'ok' ? 'Email fixed and verified' : r.check.check === 'bad' ? 'Still looks wrong: ' + (r.check.suggest ? 'try ' + r.check.suggest : 'that domain cannot receive mail') : 'Saved; still looks unusual', r.check.check === 'bad' ? 'error' : 'success');
+      } catch (e) { showToast('Could not save: ' + e.message, 'error'); }
+    }, { title: 'Email', footer: '<button type="button" class="pp-btn" title="Keeps ' + ppEsc(l.email) + ' and stops suggesting a fix for it" onclick="ppPopoverClose();leadConfirmEmail(\'' + ppEsc(id) + '\')">This address is correct</button>' });
+  };
+})();
+</script>
+<style>
+/* v266: email timing on a show, and quiet dates in Settings */
+.tmg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-top:1px solid var(--border,#e4e7ee)}
+.tmg-row:first-child{border-top:0}
+.tmg-n{flex:0 0 64px;font-weight:700}
+.tmg-ctl{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.tmg-ctl select,.tmg-ctl input{height:36px;max-width:100%}
+.tmg-ctl input[type=number]{width:84px}
+.tmg-when{flex:1 1 220px;min-width:0}
+.tmg-when b{display:block}
+.tmg-when span{display:block;font-size:12px;opacity:.75;overflow-wrap:anywhere}
+.tmg-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.qd-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border,#e4e7ee)}
+.qd-row input{height:36px;max-width:100%}
+.qd-row .qd-label{flex:1 1 160px;min-width:0}
+@media (max-width:640px){.tmg-n{flex-basis:100%}.tmg-ctl,.tmg-when{flex-basis:100%}}
+</style>
+<script>
+/* v266: FOLLOW-UP TIMING PER SHOW, AND QUIET DATES. Both only ever make an email later; nothing here sends anything. */
+(function() {
+  var NEED = 223;
+  function tooOld() { var v = Number(window._ppServerVersion); return v > 0 && v < NEED; }
+  function nice(d) { if (!d) return ''; var x = new Date(String(d).slice(0, 10) + 'T12:00:00'); if (isNaN(x)) return d; var s = x.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); return x.getFullYear() !== new Date().getFullYear() ? s + ', ' + x.getFullYear() : s; }
+  function ruleText(n, r) { return r.mode === 'date' ? 'Email ' + n + ' not before ' + nice(r.date) : 'Email ' + n + ' ' + r.days + ' day' + (Number(r.days) === 1 ? '' : 's') + ' after the previous one'; }
+  function parse(s) { var t = {}; try { t = JSON.parse((s && s.fuTiming) || '{}') || {}; } catch (e) { t = {}; } return t; }
+  window.tsTimingSummary = function(s) { var t = parse(s), ks = Object.keys(t).sort(function(a, b) { return a - b; }); return ks.length ? ks.map(function(k) { return ruleText(k, t[k]); }).join('. ') + '.' : 'Usual gaps. No timing set for this show.'; };
+
+  // ---- the section on a show ----
+  var _sec = tsCollateralSection;
+  tsCollateralSection = function(s) {
+    var html = _sec(s); if (!s || !s.id || html.indexOf('id="tsSeqSec"') < 0 || html.indexOf('id="tsTimeSec"') >= 0) return html;
+    var block = '<div class="detail-section" id="tsTimeSec"><h3>Email timing for this show</h3>' +
+      '<div class="pp-toolbar-note" id="tsTimeSum" style="margin-bottom:10px">' + ppEsc(window.tsTimingSummary(s)) + '</div>' +
+      '<div id="tsTimeBody"></div>' +
+      '<button class="pp-btn" id="tsTimeOpen" onclick="tsTimingOpen(\'' + ppEsc(s.id) + '\')">Set when each email goes out</button></div>';
+    var at = html.indexOf('<div class="detail-section" id="psSec"'); return at >= 0 ? html.slice(0, at) + block + html.slice(at) : html + block;
+  };
+  var cur = null;   // { id, data, timing }
+  window.tsTimingOpen = async function(id) {
+    var body = document.getElementById('tsTimeBody'), btn = document.getElementById('tsTimeOpen'); if (!body) return;
+    if (tooOld()) { body.innerHTML = '<div class="pp-toolbar-note">Email timing needs Extras v' + NEED + '. Paste the new AppsScript_additions.gs and deploy a new version.</div>'; return; }
+    if (btn) btn.style.display = 'none'; body.innerHTML = '<div class="pp-empty">Working out the dates</div>';
+    try { var r = await ppApi('getShowTiming', { id: id }, 60000); if (!r.success) throw new Error(r.error || 'Could not load the timing'); cur = { id: id, data: r, timing: JSON.parse(JSON.stringify(r.timing || {})) }; draw(); }
+    catch (e) { body.innerHTML = '<div class="pp-toolbar-note">' + ppEsc(e.message) + '</div>'; if (btn) btn.style.display = ''; }
+  };
+  function draw() {
+    var body = document.getElementById('tsTimeBody'); if (!body || !cur) return; var d = cur.data, id = cur.id;
+    var rows = (d.emails || []).map(function(e) {
+      var when = '<div class="tmg-when"><b>' + ppEsc(nice(e.day)) + '</b>' + (e.why ? '<span>' + ppEsc(String(e.why).replace(/\d{4}-\d{2}-\d{2}/g, nice)) + '</span>' : '') + '</div>';
+      if (e.n === 1) return '<div class="tmg-row"><div class="tmg-n">Email 1</div><div class="tmg-ctl"><span class="pp-toolbar-note">Starts by the Kickoff setting above</span></div>' + when + '</div>';
+      var r = cur.timing[String(e.n)] || {}, mode = r.mode || '';
+      var usual = e.gap === null || e.gap === undefined ? 'Usual gap (set in Close CRM)' : 'Usual gap (' + e.gap + ' day' + (Number(e.gap) === 1 ? '' : 's') + (d.kind === 'close' ? ', set in Close CRM)' : ')');
+      var sel = '<select class="pp-inline-select" aria-label="Timing for email ' + e.n + '" onchange="tsTimingSet(' + e.n + ',\'mode\',this.value)">' +
+        '<option value=""' + (mode === '' ? ' selected' : '') + '>' + ppEsc(usual) + '</option>' +
+        '<option value="days"' + (mode === 'days' ? ' selected' : '') + '>' + (d.kind === 'close' ? 'At least this many days after the previous email' : 'Days after the previous email') + '</option>' +
+        '<option value="date"' + (mode === 'date' ? ' selected' : '') + '>Not before a date</option></select>';
+      var inp = mode === 'days' ? '<input type="number" min="1" max="120" class="pp-inline-select" aria-label="Days" value="' + ppEsc(String(r.days || '')) + '" onchange="tsTimingSet(' + e.n + ',\'days\',this.value)">' :
+        mode === 'date' ? '<input type="date" class="pp-inline-select" aria-label="Not before" min="' + ppEsc(d.today || '') + '" value="' + ppEsc(r.date || '') + '" onchange="tsTimingSet(' + e.n + ',\'date\',this.value)">' : '';
+      return '<div class="tmg-row"><div class="tmg-n">Email ' + e.n + '</div><div class="tmg-ctl">' + sel + inp + '</div>' + when + '</div>';
+    }).join('');
+    var quiet = (d.quiet || []).length ? 'Quiet dates: ' + d.quiet.map(function(q) { return nice(q.from) + ' to ' + nice(q.to) + (q.label ? ' (' + q.label + ')' : ''); }).join('; ') + '. Nothing goes out then; anything due waits for the first weekday after.' : 'No quiet dates are set.';
+    body.innerHTML = '<div class="pp-toolbar-note" style="margin-bottom:6px">' + ppEsc(d.note || '') + '</div>' + rows +
+      '<div class="pp-toolbar-note" style="margin-top:10px">' + ppEsc(quiet) + ' Quiet dates are set in Settings, under Sequences. The dates shown are for a lead whose first email goes out on ' + ppEsc(nice((d.emails[0] || {}).day)) + '; a lead that starts later moves by the same amount, except a "not before" date, which stays put. A reply or a booked meeting still stops the emails.</div>' +
+      '<div class="tmg-foot"><button class="pp-btn primary" id="tsTimeSave" onclick="tsTimingSave(this)"' + (cur.dirty ? '' : ' disabled') + '>Save timing</button><button class="pp-btn" onclick="tsTimingClear()">Back to the usual gaps</button><span class="pp-toolbar-note" id="tsTimeMsg">' + (cur.dirty ? 'Not saved yet' : '') + '</span></div>';
+  }
+  var seq = 0;
+  async function preview() {
+    var mine = ++seq, msg = document.getElementById('tsTimeMsg'); if (msg) msg.textContent = 'Working out the dates';
+    try { var r = await ppApi('getShowTiming', { id: cur.id, timing: JSON.stringify(cur.timing) }, 60000); if (mine !== seq || !r.success) return; cur.data = r; draw(); } catch (e) { if (msg) msg.textContent = e.message; }
+  }
+  window.tsTimingSet = function(n, field, value) {
+    if (!cur) return; var k = String(n), r = cur.timing[k] || {};
+    if (field === 'mode') { if (!value) delete cur.timing[k]; else cur.timing[k] = value === 'days' ? { mode: 'days', days: r.days || 7 } : { mode: 'date', date: r.date || '' }; }
+    else if (field === 'days') { var v = Math.max(1, Math.min(120, Math.round(Number(value) || 1))); cur.timing[k] = { mode: 'days', days: v }; }
+    else if (field === 'date') cur.timing[k] = { mode: 'date', date: value };
+    cur.dirty = true; draw(); preview();
+  };
+  window.tsTimingClear = function() { if (!cur) return; cur.timing = {}; cur.dirty = true; draw(); preview(); };
+  window.tsTimingSave = async function(btn) {
+    if (!cur) return; for (var k in cur.timing) if (cur.timing[k].mode === 'date' && !cur.timing[k].date) { showToast('Pick a date for email ' + k + ', or set it back to the usual gap.', 'error'); return; }
+    btn.disabled = true;
+    try { var r = await ppApi('setShowTiming', { id: cur.id, timing: JSON.stringify(cur.timing) }, 90000); if (!r.success) throw new Error(r.error || 'Could not save the timing');
+      var s = (typeof tsList !== 'undefined' && tsList || []).find(function(x) { return x.id === cur.id; }); if (s) s.fuTiming = r.fuTiming || '';
+      cur.data = r; cur.timing = JSON.parse(JSON.stringify(r.timing || {})); cur.dirty = false; draw();
+      var sum = document.getElementById('tsTimeSum'); if (sum && s) sum.textContent = window.tsTimingSummary(s);
+      showToast('Timing saved. Emails not yet sent for this show follow it.', 'success');
+    } catch (e) { showToast(e.message, 'error'); btn.disabled = false; }
+  };
+
+  // ---- quiet dates, Settings > Sequences ----
+  var qd = null;
+  var _rs = renderSettings;
+  renderSettings = function() {
+    _rs(); var host = document.getElementById('settingsHost'); if (!host || !ppIsSuperAdmin() || document.getElementById('quietCard')) return;
+    var card = '<div class="stat-card out-card" id="quietCard"><h3>Quiet dates</h3><div class="pp-toolbar-note" style="margin-bottom:8px">Days when the tool starts no follow-ups and sends none of its own emails, for the whole tool. Anything due on a quiet day waits for the first weekday after. Leads already in a Close CRM sequence are paused there the evening before and restarted when the quiet dates end. Start now on a lead still works if you need one to go.</div><div id="quietBody"><div class="pp-empty">Loading</div></div></div>';
+    var seqCard = document.getElementById('seqCard'); if (seqCard) seqCard.insertAdjacentHTML('afterend', card); else host.insertAdjacentHTML('beforeend', card);
+    quietLoad();
+  };
+  async function quietLoad() {
+    var el = document.getElementById('quietBody'); if (!el) return;
+    if (tooOld()) { el.innerHTML = '<div class="pp-toolbar-note">Quiet dates need Extras v' + NEED + '.</div>'; return; }
+    try { var r = await ppApi('getQuietDates', {}, 60000); if (!r.success) throw new Error(r.error || 'Could not load quiet dates'); qd = r; qd.rows = (r.ranges || []).map(function(x) { return { from: x.from, to: x.to, label: x.label || '' }; }); quietDraw(); }
+    catch (e) { el.innerHTML = '<div class="pp-toolbar-note">' + ppEsc(e.message) + '</div>'; }
+  }
+  function quietRead() { var out = []; document.querySelectorAll('#quietBody .qd-row').forEach(function(row) { out.push({ from: row.querySelector('.qd-from').value, to: row.querySelector('.qd-to').value, label: row.querySelector('.qd-label').value }); }); return out; }
+  function quietDraw() {
+    var el = document.getElementById('quietBody'); if (!el || !qd) return;
+    var status = qd.active ? '<div class="pp-toolbar-note" style="margin-bottom:6px"><b>Quiet now.</b> Nothing starts or sends until ' + ppEsc(nice(qd.opensOn)) + '.</div>' : '';
+    el.innerHTML = status + (qd.rows.length ? qd.rows.map(function(r, i) {
+      return '<div class="qd-row"><label>From <input type="date" class="pp-inline-select qd-from" value="' + ppEsc(r.from || '') + '"></label><label>Through <input type="date" class="pp-inline-select qd-to" value="' + ppEsc(r.to || '') + '"></label><input type="text" class="pp-inline-select qd-label" maxlength="40" placeholder="Name, for example Winter break" aria-label="Name" value="' + ppEsc(r.label || '') + '"><button class="pp-btn" onclick="quietDel(' + i + ')">Remove</button></div>';
+    }).join('') : '<div class="pp-toolbar-note">No quiet dates. Emails go out on any weekday.</div>') +
+      '<div class="tmg-foot"><button class="pp-btn" onclick="quietAdd()">Add quiet dates</button><button class="pp-btn primary" onclick="quietSave(this)">Save quiet dates</button></div>';
+  }
+  window.quietAdd = function() { qd.rows = quietRead().concat([{ from: '', to: '', label: '' }]); quietDraw(); };
+  window.quietDel = function(i) { var r = quietRead(); r.splice(i, 1); qd.rows = r; quietDraw(); };
+  window.quietSave = async function(btn) {
+    var rows = quietRead(); for (var i = 0; i < rows.length; i++) { if (!rows[i].from || !rows[i].to) { showToast('Each row needs a first and last day, or remove it.', 'error'); return; } if (rows[i].from > rows[i].to) { showToast('A quiet period ends before it starts.', 'error'); return; } }
+    btn.disabled = true;
+    try { var r = await ppApi('setQuietDates', { ranges: JSON.stringify(rows) }, 90000); if (!r.success) throw new Error(r.error || 'Could not save quiet dates'); qd = r; qd.rows = (r.ranges || []).map(function(x) { return { from: x.from, to: x.to, label: x.label || '' }; }); quietDraw(); showToast(rows.length ? 'Quiet dates saved.' : 'Quiet dates cleared.', 'success'); }
+    catch (e) { showToast(e.message, 'error'); btn.disabled = false; }
+  };
+})();
+</script>
+<style>
+/* v267: possible matches in Close CRM */
+.lead-close.sug{background:#fff4d6;color:#8a5a00;cursor:pointer}
+.la-crm.sug{background:#fff4d6;color:#8a5a00;border-color:#e0b84a}
+.la-crm.sug:hover{background:#ffe9ad}
+.la-btn.cm-go{background:#fff4d6;border-color:#e0b84a;color:#7a4f00;font-weight:700}
+.la-btn.cm-go:hover{background:#ffe9ad}
+.cm-who{padding:12px 14px;border-radius:12px;background:var(--surface2,#f4f6fa);margin-bottom:14px;overflow-wrap:anywhere}
+.cm-who b{display:block;font-size:15px}
+.cm-who span{display:block;font-size:13px;opacity:.8}
+.cm-card{border:1px solid var(--border,#e4e7ee);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.cm-card h4{margin:0 0 2px;font-size:15px;overflow-wrap:anywhere}
+.cm-meta{font-size:13px;opacity:.8;overflow-wrap:anywhere}
+.cm-why{display:inline-block;margin:8px 0;padding:3px 10px;border-radius:999px;background:#fff4d6;color:#8a5a00;font-size:12px;font-weight:600}
+.cm-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cm-acts a{font-size:13px;color:var(--pp-blue,#0a6ebd);font-weight:600;text-decoration:none}
+.cm-acts a:hover{text-decoration:underline}
+#cmReviewBtn{white-space:nowrap}
+#cmActs{padding:14px 0 0}
+@media (max-width:768px){#cmActs{padding:12px 0 calc(12px + env(safe-area-inset-bottom))}}
+</style>
+<script>
+/* v267: INBOUND LEADS THAT MAY ALREADY BE IN CLOSE CRM. A suggestion never links by itself; it waits for Link to this one or Not this one. */
+(function() {
+  var NEED = 224;
+  function tooOld() { var v = Number(window._ppServerVersion); return v > 0 && v < NEED; }
+  function sug(l) { if (!l || l.closeLeadId || l.mergedInto || !l.closeSuggest) return []; try { var a = JSON.parse(l.closeSuggest); return Array.isArray(a) ? a.filter(function(s) { return s && s.id; }) : []; } catch (e) { return []; } }
+  window.leadSuggestions = sug;
+  function waiting() { return (typeof leadList !== 'undefined' && leadList || []).filter(function(l) { return sug(l).length; }); }
+
+  var _cell = leadCloseCell;
+  leadCloseCell = function(l) {
+    var s = sug(l); if (!s.length) return _cell(l);
+    return '<span class="lead-close sug" role="button" tabindex="0" title="' + ppEsc(s[0].name + ' in Close CRM may be the same school. Click to review.') + '" onclick="event.stopPropagation();leadSuggestOpen(\'' + ppEsc(l.id) + '\')" onkeydown="if(event.key===\'Enter\'){event.stopPropagation();leadSuggestOpen(\'' + ppEsc(l.id) + '\')}"><b>Possible match</b><span>review</span></span>';
+  };
+
+  // filter and the review button
+  var _gf = leadFiltered;
+  leadFiltered = function() { if (leadStatusFilter === 'closematch') return waiting(); return _gf(); };
+  function chrome() {
+    var sel = document.getElementById('leadStatusFilter'), n = waiting().length;
+    if (sel && ![].some.call(sel.options, function(o) { return o.value === 'closematch'; })) sel.insertAdjacentHTML('beforeend', '<option value="closematch">Possible Close CRM match</option>');
+    if (sel && leadStatusFilter === 'closematch') sel.value = 'closematch';
+    var actions = document.querySelector('#leadsView .actions-group'), btn = document.getElementById('cmReviewBtn');
+    if (!n) { if (btn) btn.remove(); return; }
+    if (!btn && actions) { btn = document.createElement('button'); btn.id = 'cmReviewBtn'; btn.className = 'pp-btn'; btn.onclick = function() { leadSuggestReview(); }; actions.insertBefore(btn, actions.firstChild); }
+    if (btn) btn.textContent = 'Review ' + n + ' possible Close CRM match' + (n === 1 ? '' : 'es');
+  }
+  // the leads table shows Close CRM as a small round mark and an Add to CRM button; both change for a lead with a suggestion
+  function decorate() {
+    var body = document.getElementById('leadTableBody'); if (!body) return;
+    waiting().forEach(function(l) {
+      var tr = body.querySelector('tr[data-id="' + String(l.id).replace(/"/g, '') + '"]'); if (!tr || tr.getAttribute('data-cm') === '1') return; tr.setAttribute('data-cm', '1');
+      var s = sug(l), open = 'event.stopPropagation();leadSuggestOpen(\'' + ppEsc(l.id) + '\')', tip = ppEsc(s[0].name + ' in Close CRM may be the same school. Click to compare. Nothing links until you say so.');
+      var mark = tr.querySelector('.la-crm-td .la-crm'); if (mark) mark.outerHTML = '<button type="button" class="la-crm sug" aria-label="Possible match in Close CRM" title="' + tip + '" onclick="' + open + '">?</button>';
+      var add = [].filter.call(tr.querySelectorAll('.la-btn'), function(b) { return /leadPushClose/.test(b.getAttribute('onclick') || ''); })[0];
+      if (add) add.outerHTML = '<button type="button" class="la-btn cm-go" title="' + tip + '" onclick="' + open + '">Possible match</button>';
+    });
+  }
+  var _rl = renderLeads;
+  renderLeads = function() { var r = _rl.apply(this, arguments); try { chrome(); decorate(); } catch (e) {} return r; };
+  (function watch() { var body = document.getElementById('leadTableBody'); if (!body || !window.MutationObserver) return; new MutationObserver(function() { try { decorate(); } catch (e) {} }).observe(body, { childList: true }); })();
+  window.leadSuggestReview = function() { var w = waiting(); if (!w.length) return; leadStatusFilter = 'closematch'; renderLeads(); leadSuggestOpen(w[0].id); };
+
+  var busy = false;
+  window.leadSuggestOpen = function(id) {
+    var l = leadList.find(function(x) { return x.id === id; }); if (!l) return; var s = sug(l); if (!s.length) return;
+    var left = waiting().length, line = function(v) { return v ? '<span>' + ppEsc(v) + '</span>' : ''; };
+    var who = '<div class="cm-who"><b>' + ppEsc(l.name || '(no name)') + (l.title ? ', ' + ppEsc(l.title) : '') + '</b>' + line(l.org + (l.state && l.org.indexOf('(' + l.state + ')') < 0 ? ' (' + l.state + ')' : '')) + line(l.email) + line(l.phone) + line(l.source ? 'From: ' + l.source : '') + '</div>';
+    var cards = s.map(function(c) {
+      var place = [c.city, c.state].filter(Boolean).join(', ');
+      return '<div class="cm-card"><h4>' + ppEsc(c.name) + '</h4><div class="cm-meta">' + ppEsc([place, c.status ? 'Close CRM status: ' + c.status : ''].filter(Boolean).join(' · ') || 'In Close CRM') + '</div><div class="cm-why">' + ppEsc(c.why || 'Possible match') + '</div>' +
+        '<div class="cm-acts"><button class="pp-btn primary" data-cm="link" onclick="leadSuggestLink(\'' + ppEsc(l.id) + '\',\'' + ppEsc(c.id) + '\',this)">Link to this one</button><button class="pp-btn" data-cm="no" onclick="leadSuggestNo(\'' + ppEsc(l.id) + '\',\'' + ppEsc(c.id) + '\',this)">Not this one</button><a href="https://app.close.com/lead/' + encodeURIComponent(c.id) + '/" target="_blank" rel="noopener">Open in Close CRM</a></div></div>';
+    }).join('');
+    ppOpenModal('<div class="modal-header"><button class="modal-close" onclick="closeModal()">&#x2715;</button><div style="padding-right:36px"><h2>Already in Close CRM?</h2><div style="opacity:.85;font-size:13px">' + (left > 1 ? left + ' leads have a possible match' : 'One lead has a possible match') + '</div></div></div>' +
+      '<div class="modal-body" id="cmBody"><div class="pp-toolbar-note" style="margin-bottom:8px">This inbound lead</div>' + who + '<div class="pp-toolbar-note" style="margin-bottom:8px">' + (s.length === 1 ? 'This Close CRM lead looks like the same school' : 'These Close CRM leads look like the same school') + '</div>' + cards +
+      '<div class="pp-toolbar-note">Linking ties this person to that Close CRM lead. If they are not a contact there yet, they are added as one. Nothing in Close CRM is merged or deleted, and nothing is emailed. Until you answer, this lead is not created in Close CRM as a new lead.</div>' +
+      '<div class="pp-modal-actions" id="cmActs">' + (s.length > 1 ? '<button class="pp-btn" onclick="leadSuggestNo(\'' + ppEsc(l.id) + '\',\'all\',this)">None of these</button>' : '<span></span>') + '<div class="right"><button class="pp-btn" onclick="closeModal()">Decide later</button></div></div></div>');
+  };
+  function after(id, r) {
+    var i = leadList.findIndex(function(x) { return x.id === id; }); if (i >= 0 && r.lead) leadList[i] = r.lead;
+    var reviewing = leadStatusFilter === 'closematch', next = waiting()[0];
+    if (reviewing && !next) { leadStatusFilter = 'open'; var sel = document.getElementById('leadStatusFilter'); if (sel) sel.value = 'open'; }
+    closeModal(); renderLeads();
+    if (sug(leadList[i] || {}).length) leadSuggestOpen(id); else if (reviewing && next) leadSuggestOpen(next.id);
+  }
+  async function send(action, id, closeId, btn, done) {
+    if (busy) return; if (tooOld()) { showToast('This needs Extras v' + NEED + '. Paste the new AppsScript_additions.gs and deploy a new version.', 'error'); return; }
+    busy = true; var all = document.querySelectorAll('#cmBody button, #cmActs button'); all.forEach(function(b) { b.disabled = true; }); var label = btn.textContent; btn.textContent = action === 'closeSuggestLink' ? 'Linking' : 'Saving';
+    try { var r = await ppApi(action, { id: id, closeId: closeId }, 90000); if (!r.success) throw new Error(r.error || 'That did not save.'); busy = false; done(r); after(id, r); }
+    catch (e) { busy = false; all.forEach(function(b) { b.disabled = false; }); btn.textContent = label; showToast(e.message + (/Unhandled|Unknown action/.test(e.message) ? ' (needs Extras v' + NEED + ')' : ''), 'error'); }
+  }
+  window.leadSuggestLink = function(id, closeId, btn) { send('closeSuggestLink', id, closeId, btn, function(r) { showToast('Linked to ' + (r.closeName || 'the Close CRM lead') + (r.contact ? ': ' + r.contact : '') + (r.requeued ? '. Back in the follow-up queue.' : '.'), /could not be added/.test(r.contact || '') ? 'error' : 'success'); }); };
+  window.leadSuggestNo = function(id, closeId, btn) { send('closeSuggestDismiss', id, closeId, btn, function(r) { showToast(r.left ? 'Noted. ' + r.left + ' more to look at for this lead.' : 'Noted. It will not be suggested again' + (r.requeued ? ', and the lead is back in the follow-up queue.' : '.'), 'success'); }); };
+})();
+</script>
 </body>
 </html>
