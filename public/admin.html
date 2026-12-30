@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v268 · Dec 30">
+  <meta name="pp-build" content="v270 · Dec 30">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v268 · Dec 30';
+    var PP_BUILD = 'v270 · Dec 30';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17395,6 +17395,8 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
 (function() {
   if (typeof switchView !== 'function' || document.getElementById('helpView')) return;
   var HOW = [
+    { a: 'Trade Shows', q: 'Who updated a show last?', s: ['On Trade Shows, look at the <b>Updated</b> column at the far right of the list. It gives the time and the first name.', 'Hover over it to see what was changed. Click it to open the show at its <b>Change history</b>.', 'Changes the tool makes by itself overnight do not count; only changes made by a person do.', 'To hide the column, press the <b>Columns</b> button at the top right of the table and untick <b>Updated</b>.'], view: 'tradeshows' },
+    { a: 'Trade Shows', q: 'Who changed the status or the price on a show?', s: ['Open the show on Trade Shows and scroll to <b>Change history</b> at the bottom. Press <b>Show the history</b>.', 'Each line gives the time, the person, the field, what it was and what it became. The newest change is first.', 'It covers edits made in the show window, in the table, by an import or by a renewal. A change the tool made on its own is marked as the tool.', 'It only goes back to the day the feature was installed. The full record is on the <b>TradeShowLog</b> tab of the sheet.'], k: 'history log audit who changed status price cost registration accountability trade show' },
     { a: 'Inbound Leads', q: 'Why did a landing page lead not get an email?', s: ['Leads from the landing page and from business cards are not tied to a show, so the tool does not start a follow-up for them. They are assigned to a rep and worked by hand.', 'The row says <b>Landing page</b> or <b>Business card</b> under Source, with the industry they picked and how they heard about us.', 'To have the tool follow up by itself, a super admin opens <b>Settings</b>, finds <b>Landing page leads</b> and presses <b>Turn on</b>. New leads then follow the website follow-up under Sequences.', 'Leads from a show are different: they follow that show\'s own follow-up setting.'], k: 'landing page demo business card auto reply sequence no email switch industry heard' },
     { a: 'Inbound Leads', q: 'A lead says Possible match. What do I do?', s: ['The tool found a lead in Close CRM with the same school name and state, or the same phone number and school name. It has not linked them.', 'Click <b>Possible match</b>. The inbound lead is at the top and the Close CRM lead is under it. <b>Open in Close CRM</b> shows the full record in a new tab.', 'Press <b>Link to this one</b> if it is the same school. The person is tied to the matching contact in Close CRM, or added as a new contact on that lead.', 'Press <b>Not this one</b> if it is not. It is remembered and will not be suggested again.', 'To go through all of them, press <b>Review possible Close CRM matches</b> at the top of Inbound Leads. Each answer opens the next one.', 'Until you answer, that lead is not created in Close CRM as a new lead, so no duplicate is made.'], k: 'possible match close crm duplicate link merge same school contact existing' },
     { a: 'Follow-up', q: 'How do I change when a show\'s follow-up emails go out?', s: ['Open the show on Trade Shows and scroll to <b>Email timing for this show</b>. Press <b>Set when each email goes out</b>.', 'Email 1 starts by the Kickoff setting just above. For each later email choose the usual gap, a number of days after the previous email, or <b>Not before a date</b>.', 'The day each email would go out is shown beside it and updates as you change things. Press <b>Save timing</b>.', 'If a Close CRM sequence sends the emails, Close sets the gaps and the tool can only hold an email back until your day. If John writes them, the tool sets the gap exactly.', 'It applies to emails not yet sent. A reply or a booked meeting still stops them.'], k: 'timing cadence gap delay days date sequence show follow-up second email january' },
@@ -17456,6 +17458,8 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
   ];
   var NEWS = [
     { id: '2026-12-30', when: 'Dec 30, 2026', items: [
+      { t: 'Who updated each show last', view: 'tradeshows', d: 'The Trade Shows list has an Updated column at the right: when each show was last changed and by whom. Hover for what changed, click for the full history.' },
+      { t: 'Who changed what on a trade show', view: 'tradeshows', d: 'Each show now has a Change history section: who changed a status, a price, a date or the reps, and when. It starts recording from the day this build was installed.' },
       { t: 'Landing page leads start nothing by themselves', view: 'leads', d: 'A lead from the landing page or a business card is assigned and worked by hand. No auto reply and no sequence, unless you turn on Landing page leads in Settings.' },
       { t: 'Industry, how they heard and whose card', view: 'leads', d: 'What a visitor picked on the landing page now shows on the lead row, and a business card lead goes to the teammate whose card it was.' }
     ] },
@@ -19701,6 +19705,164 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
     try { var r = await ppApi('setPageAuto', { on: on ? 'true' : 'false' }, 90000); if (!r.success) throw new Error(r.error || 'Could not save'); pa = r; draw(); showToast(r.on ? 'On. New landing page leads will start a follow-up.' : 'Off. Nothing is sent automatically for landing page leads.', 'success'); }
     catch (e) { showToast(e.message, 'error'); btn.disabled = false; }
   };
+})();
+</script>
+<style>
+/* v269: who changed what on a show */
+.tl-list{margin-top:8px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.tl-row{display:flex;flex-wrap:wrap;gap:4px 14px;padding:9px 12px;border-top:1px solid var(--border);font-size:13px;align-items:baseline}
+.tl-row:first-child{border-top:0}
+.tl-when{flex:0 0 150px;color:var(--text3);font-size:12px}
+.tl-who{flex:0 0 120px;font-weight:700;overflow-wrap:anywhere}
+.tl-what{flex:1 1 280px;min-width:0;overflow-wrap:anywhere}
+.tl-what s{color:var(--text3)}
+.tl-what b{font-weight:700}
+@media (max-width:640px){.tl-when,.tl-who{flex-basis:auto}}
+</style>
+<script>
+/* v269: CHANGE HISTORY ON A SHOW. Lists who changed a status, a price, a date or anything else tracked, newest first. */
+(function() {
+  var NEED = 227;
+  function tooOld() { var v = Number(window._ppServerVersion); return v > 0 && v < NEED; }
+  var LABEL = { name: 'Name', registration: 'Registration', cost: 'Cost', boothSize: 'Booth size', hotel: 'Hotel', flight: 'Flight', podcast: 'Podcast', eventDate: 'Event date', exhibitStart: 'Exhibit start', exhibitEnd: 'Exhibit end', regDeadline: 'Registration deadline', location: 'Location', reps: 'Reps', audience: 'Audience', stage: 'Pipeline stage', decision: 'Decision', archived: 'Archived', plannedQuarter: 'Planned quarter', leads: 'Leads', demos: 'Demos', deals: 'Deals', link: 'Link', notes: 'Notes', created: 'Added the show' };
+  function person(e) { e = String(e || ''); if (!e) return 'Unknown'; if (/^tool/.test(e)) return 'The tool' + (e.indexOf(':') > 0 ? ' (' + e.split(':')[1].trim() + ')' : ''); var k = e.toLowerCase(), n = (typeof PP_FULL_NAMES !== 'undefined' && PP_FULL_NAMES && PP_FULL_NAMES[k]) || ''; if (!n && typeof TEAM_MEMBERS !== 'undefined') { var m = TEAM_MEMBERS.find(function(x) { return String(x.email || '').toLowerCase() === k; }); if (m) n = m.name; } return n || e.split('@')[0]; }
+  function date(v) { var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return null; var d = new Date(v + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function val(field, v) {
+    v = String(v === undefined || v === null ? '' : v); if (!v) return 'blank';
+    if (field === 'cost') { var n = Number(v.replace(/[^0-9.]/g, '')); return v.replace(/[^0-9.]/g, '') && !isNaN(n) ? '$' + n.toLocaleString('en-US') : v; }
+    if (field === 'reps') return v.split(/[,;]/).map(function(x) { return person(x.trim()); }).join(', ');
+    if (date(v)) return date(v);
+    if (/^[a-z]+(-[a-z]+)+$/.test(v) || /^[a-z]+$/.test(v)) { var w = v.replace(/-/g, ' '); return w.charAt(0).toUpperCase() + w.slice(1); }   // need-to-pay reads Need to pay
+    return v;
+  }
+  function when(iso) { var d = new Date(iso); if (isNaN(d)) return iso || ''; return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  window.tsLogLine = function(r) {
+    var who = r.name || person(r.by), f = LABEL[r.field] || r.field;
+    var what = r.field === 'created' ? '<b>Added the show</b>' + (r.to ? ' (' + ppEsc(r.to) + ')' : '') : r.field === 'notes' ? '<b>Notes</b> edited' : '<b>' + ppEsc(f) + '</b>: <s>' + ppEsc(val(r.field, r.from)) + '</s> \u2192 ' + ppEsc(val(r.field, r.to));
+    return '<div class="tl-row"><span class="tl-when">' + ppEsc(when(r.at)) + '</span><span class="tl-who">' + ppEsc(who) + '</span><span class="tl-what">' + what + '</span></div>';
+  };
+  var _sec = tsCollateralSection;
+  tsCollateralSection = function(s) {
+    var html = _sec(s); if (!s || !s.id || html.indexOf('id="tsLogSec"') >= 0) return html;
+    var last = s.updatedAt ? 'Last saved ' + ppEsc(date(String(s.updatedAt).slice(0, 10)) || String(s.updatedAt).slice(0, 10)) + (s.updatedBy ? ' by ' + ppEsc(person(s.updatedBy)) : '') + '.' : '';
+    return html + '<div class="detail-section" id="tsLogSec"><h3>Change history</h3><div class="pp-toolbar-note">Who changed a status, a price, a date or the reps on this show, and when. ' + last + '</div><div id="tsLogBody"></div><button class="pp-btn" id="tsLogOpen" style="margin-top:8px" onclick="tsLogOpen(\'' + ppEsc(s.id) + '\')">Show the history</button></div>';
+  };
+  window.tsLogOpen = async function(id) {
+    var body = document.getElementById('tsLogBody'), btn = document.getElementById('tsLogOpen'); if (!body) return;
+    if (tooOld()) { body.innerHTML = '<div class="pp-toolbar-note">Change history needs Extras v' + NEED + '.</div>'; return; }
+    if (btn) btn.style.display = 'none'; body.innerHTML = '<div class="pp-empty">Loading</div>';
+    try { var r = await ppApi('getShowLog', { id: id }, 60000); if (!r.success) throw new Error(r.error || 'Could not load the history');
+      if (!(r.rows || []).length) { body.innerHTML = '<div class="pp-toolbar-note" style="margin-top:8px">No changes recorded yet. Changes are recorded from the day Extras v' + NEED + ' was installed; anything edited before that is not here.</div>'; return; }
+      body.innerHTML = '<div class="tl-list">' + r.rows.map(window.tsLogLine).join('') + '</div>' + (r.total > r.rows.length ? '<div class="pp-toolbar-note" style="margin-top:6px">Showing the latest ' + r.rows.length + ' of ' + r.total + '. The full list is on the TradeShowLog tab of the sheet.</div>' : '');
+    } catch (e) { body.innerHTML = '<div class="pp-toolbar-note">' + ppEsc(e.message) + '</div>'; if (btn) btn.style.display = ''; }
+  };
+})();
+</script>
+<style>
+/* v270: who last changed each show, at the right of the Trade Shows list */
+table.pp-fit th.tu-th{white-space:nowrap}
+table.pp-fit td.tu-td{cursor:pointer;white-space:nowrap;overflow:hidden}
+.tu-when{font-size:12.5px;color:var(--text2);line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.tu-who{margin-top:2px;font-size:11px;color:var(--text3);line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.tu-td.fresh .tu-when{color:var(--text);font-weight:600}
+.tu-td:hover .tu-when{color:var(--accent,#0b7fc7)}
+.tu-inline{color:var(--text3);cursor:pointer}
+.tu-inline:hover{text-decoration:underline}
+</style>
+<script>
+/* v270: UPDATED COLUMN ON TRADE SHOWS. Each row says when the show was last changed and by whom; hovering says what changed and
+   a click opens the show at its Change history. The data is the v227 change log (action getShowLast, Extras v228). Before the log
+   has anything for a show, the row falls back to the show's own saved-on date and name. It can be switched off in Columns. */
+(function() {
+  var NEED = 228, W = 86, last = null, loadedAt = 0, busy = false, timer = null;
+  function tooOld() { var v = Number(window._ppServerVersion); return v > 0 && v < NEED; }
+  var LABEL = { name: 'the name', registration: 'the registration status', cost: 'the cost', boothSize: 'the booth size', hotel: 'the hotel', flight: 'the flight', podcast: 'the podcast', eventDate: 'the event date', exhibitStart: 'the exhibit start', exhibitEnd: 'the exhibit end', regDeadline: 'the registration deadline', location: 'the location', reps: 'the reps', audience: 'the audience', stage: 'the pipeline stage', decision: 'the decision', archived: 'the archive setting', plannedQuarter: 'the planned quarter', leads: 'the leads', demos: 'the demos', deals: 'the deals', link: 'the link', notes: 'the notes' };
+  function off() { try { var s = JSON.parse(localStorage.getItem('pp.cols') || '{}') || {}; return !!(s.ts && s.ts.noupdated); } catch (e) { return false; } }
+  function setOff(v) { try { var s = JSON.parse(localStorage.getItem('pp.cols') || '{}') || {}; s.ts = s.ts || {}; if (v) s.ts.noupdated = 1; else delete s.ts.noupdated; localStorage.setItem('pp.cols', JSON.stringify(s)); } catch (e) {} }
+  function full(e) { e = String(e || '').toLowerCase(); var n = (typeof PP_FULL_NAMES !== 'undefined' && PP_FULL_NAMES && PP_FULL_NAMES[e]) || ''; if (!n && typeof TEAM_MEMBERS !== 'undefined') { var m = TEAM_MEMBERS.find(function(x) { return String(x.email || '').toLowerCase() === e; }); if (m) n = m.name; } return n || e.split('@')[0]; }
+  function day(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function shortDate(d, now) { return d.toLocaleDateString('en-US', d.getFullYear() === now.getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }); }
+  // "12m ago", "3h ago", "Yesterday", "4d ago", "Dec 21". A date with no time only ever says Today, Yesterday, days or the date.
+  function ago(d, dateOnly, now) {
+    now = now || new Date(); var days = Math.round((new Date(day(now) + 'T12:00:00') - new Date(day(d) + 'T12:00:00')) / 86400000);
+    if (!dateOnly) { var mins = Math.floor((now - d) / 60000); if (mins < 1) return 'Just now'; if (mins < 60) return mins + 'm ago'; if (mins < 24 * 60 && days <= 1) return Math.floor(mins / 60) + 'h ago'; }
+    if (days <= 0) return 'Today'; if (days === 1) return 'Yesterday'; if (days < 7) return days + 'd ago'; return shortDate(d, now);
+  }
+  function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  // What a row shows: the newest logged change by a person, unless the show itself was saved by a person on a later day.
+  window.tsLastInfo = function(s, now) {
+    now = now || new Date(); var L = last && last[s.id], d = L ? new Date(L.at) : null; if (d && isNaN(d)) { L = null; d = null; }
+    var sd = /^\d{4}-\d{2}-\d{2}/.test(String(s.updatedAt || '')) ? String(s.updatedAt).slice(0, 10) : '', sb = String(s.updatedBy || '').indexOf('@') > 0 ? String(s.updatedBy) : '';
+    if (L && !(sd && sb && sd > day(d))) {
+      var f = (L.fields || []).filter(function(x) { return x; }), what = f.indexOf('created') >= 0 ? 'added the show' : f.length ? 'changed ' + list(f.slice(0, 3).map(function(x) { return LABEL[x] || x; }).concat(f.length > 3 ? [(f.length - 3) + ' more'] : [])) : 'saved the show';
+      var name = L.name || full(L.by);
+      return { when: ago(d, false, now), who: name.split(' ')[0], fresh: now - d < 86400000, tip: name + ' ' + what + '. ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '. Click for the full history.' };
+    }
+    if (sd && sb) { var d2 = new Date(sd + 'T12:00:00'), n2 = full(sb); return { when: ago(d2, true, now), who: n2.split(' ')[0], fresh: day(d2) === day(now), tip: 'Last saved ' + d2.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' by ' + n2 + '. Click for the history.' }; }
+    return null;
+  };
+  function decorate() {
+    var hide = off();
+    document.querySelectorAll('#tsGroups table.pp-fit').forEach(function(t) {
+      var wrap = t.parentElement, act = t.querySelector('thead th.tf-act'); if (!act) return;
+      var had = t.querySelector('th.tu-th'), min = parseFloat(t.style.getPropertyValue('min-width')) || 0;
+      if (had) {   // drawn once already: only the text may need refreshing
+        t.querySelectorAll('td.tu-td').forEach(function(td) { var s = tsList.find(function(x) { return x.id === td.getAttribute('data-show'); }); if (s) fill(td, s); });
+        return;
+      }
+      var fits = !hide && wrap && min + W <= wrap.clientWidth + 1;
+      t.querySelectorAll('tbody tr[data-id]').forEach(function(tr) {
+        var s = tsList.find(function(x) { return x.id === tr.getAttribute('data-id'); }), lastTd = tr.lastElementChild; if (!s || !lastTd) return;
+        var old = tr.querySelector('.tu-inline'); if (old) old.remove();
+        if (hide) return;
+        if (fits) { var td = document.createElement('td'); td.className = 'tu-td'; td.setAttribute('data-show', s.id); td.onclick = function(ev) { ev.stopPropagation(); window.tsLastOpen(s.id); }; fill(td, s); tr.insertBefore(td, lastTd); }
+        else { var i = window.tsLastInfo(s), sub = tr.querySelector('.pp-org-sub'); if (i && sub) { var sp = document.createElement('span'); sp.className = 'tu-inline'; sp.title = i.tip; sp.textContent = ' \u00b7 ' + i.when + ', ' + i.who; sp.onclick = function(ev) { ev.stopPropagation(); window.tsLastOpen(s.id); }; sub.appendChild(sp); } }
+      });
+      if (!fits) return;
+      var th = document.createElement('th'); th.className = 'tu-th'; th.textContent = 'Updated'; th.title = 'When the show was last changed, and by whom'; act.parentElement.insertBefore(th, act);
+      var cg = t.querySelector('colgroup'); if (cg && cg.lastElementChild) { var c = document.createElement('col'); c.style.width = W + 'px'; cg.insertBefore(c, cg.lastElementChild); }
+      if (min) t.style.setProperty('min-width', (min + W) + 'px', 'important');
+      var n = t.querySelectorAll('thead th').length; t.querySelectorAll('td[colspan]').forEach(function(td) { td.setAttribute('colspan', n); });
+    });
+  }
+  function fill(td, s) {
+    var i = window.tsLastInfo(s);
+    if (!i) { td.className = 'tu-td'; td.title = 'No change recorded yet. Click for the history.'; td.innerHTML = '<span class="tf-na">-</span>'; return; }
+    td.className = 'tu-td' + (i.fresh ? ' fresh' : ''); td.title = i.tip; td.innerHTML = '<div class="tu-when">' + ppEsc(i.when) + '</div><div class="tu-who">' + ppEsc(i.who) + '</div>';
+  }
+  async function load() {
+    if (busy || tooOld()) return; busy = true;
+    try { var r = await ppApi('getShowLast', {}, 60000); if (r && r.success && r.rows) { last = r.rows; loadedAt = Date.now(); decorate(); } else loadedAt = Date.now(); }
+    catch (e) { loadedAt = Date.now(); }
+    busy = false;
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(function() { loadedAt = 0; load(); }, 1500); }
+  window.tsLastOpen = function(id) {
+    if (typeof openTsModal !== 'function') return; openTsModal(id);
+    var tries = 0, t = setInterval(function() { var sec = document.getElementById('tsLogSec'); tries++; if (sec) { clearInterval(t); try { sec.scrollIntoView({ block: 'start' }); } catch (e) {} if (typeof tsLogOpen === 'function' && document.getElementById('tsLogOpen')) tsLogOpen(id); } else if (tries > 20) clearInterval(t); }, 120);
+  };
+  if (typeof renderTradeShows === 'function') {
+    var _r = renderTradeShows;
+    renderTradeShows = function() { var out = _r.apply(this, arguments); try { decorate(); if (Date.now() - loadedAt > 60000) load(); } catch (e) { console.warn('tsLast', e); } return out; };
+  }
+  // a show saved from this browser: read the log again shortly after, so the row shows it without a reload
+  if (typeof ppApi === 'function') {
+    var _api = ppApi;
+    ppApi = function(action) { var out = _api.apply(this, arguments); try { if (/^(patchTradeShow|saveTradeShow|bulkSaveTradeShows|saveShowRenewal)$/.test(String(action))) Promise.resolve(out).then(function(r) { if (r && r.success !== false) soon(); }, function() {}); } catch (e) {} return out; };
+  }
+  if (typeof window.ppColsMenu === 'function') {
+    var _menu = window.ppColsMenu;
+    window.ppColsMenu = function(table, anchor) {
+      var out = _menu.apply(this, arguments); if (table !== 'ts') return out;
+      document.querySelectorAll('.tf-colmenu').forEach(function(box) {   // an earlier menu can still be on its way out: add to each that lacks it
+        if (box.querySelector('[data-col="updated"]')) return;
+        var lab = document.createElement('label'); lab.innerHTML = '<input type="checkbox" data-col="updated"' + (off() ? '' : ' checked') + '>Updated<small>who changed it last</small>';
+        box.appendChild(lab); lab.querySelector('input').addEventListener('change', function() { setOff(!this.checked); try { renderTradeShows(); } catch (e) {} });
+      });
+      return out;
+    };
+  }
+  window._tsLastSet = function(rows) { last = rows; loadedAt = Date.now(); };   // for tests
 })();
 </script>
 </body>
