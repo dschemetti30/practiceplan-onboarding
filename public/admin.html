@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v267 · Dec 14">
+  <meta name="pp-build" content="v268 · Dec 30">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v267 · Dec 14';
+    var PP_BUILD = 'v268 · Dec 30';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17395,6 +17395,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
 (function() {
   if (typeof switchView !== 'function' || document.getElementById('helpView')) return;
   var HOW = [
+    { a: 'Inbound Leads', q: 'Why did a landing page lead not get an email?', s: ['Leads from the landing page and from business cards are not tied to a show, so the tool does not start a follow-up for them. They are assigned to a rep and worked by hand.', 'The row says <b>Landing page</b> or <b>Business card</b> under Source, with the industry they picked and how they heard about us.', 'To have the tool follow up by itself, a super admin opens <b>Settings</b>, finds <b>Landing page leads</b> and presses <b>Turn on</b>. New leads then follow the website follow-up under Sequences.', 'Leads from a show are different: they follow that show\'s own follow-up setting.'], k: 'landing page demo business card auto reply sequence no email switch industry heard' },
     { a: 'Inbound Leads', q: 'A lead says Possible match. What do I do?', s: ['The tool found a lead in Close CRM with the same school name and state, or the same phone number and school name. It has not linked them.', 'Click <b>Possible match</b>. The inbound lead is at the top and the Close CRM lead is under it. <b>Open in Close CRM</b> shows the full record in a new tab.', 'Press <b>Link to this one</b> if it is the same school. The person is tied to the matching contact in Close CRM, or added as a new contact on that lead.', 'Press <b>Not this one</b> if it is not. It is remembered and will not be suggested again.', 'To go through all of them, press <b>Review possible Close CRM matches</b> at the top of Inbound Leads. Each answer opens the next one.', 'Until you answer, that lead is not created in Close CRM as a new lead, so no duplicate is made.'], k: 'possible match close crm duplicate link merge same school contact existing' },
     { a: 'Follow-up', q: 'How do I change when a show\'s follow-up emails go out?', s: ['Open the show on Trade Shows and scroll to <b>Email timing for this show</b>. Press <b>Set when each email goes out</b>.', 'Email 1 starts by the Kickoff setting just above. For each later email choose the usual gap, a number of days after the previous email, or <b>Not before a date</b>.', 'The day each email would go out is shown beside it and updates as you change things. Press <b>Save timing</b>.', 'If a Close CRM sequence sends the emails, Close sets the gaps and the tool can only hold an email back until your day. If John writes them, the tool sets the gap exactly.', 'It applies to emails not yet sent. A reply or a booked meeting still stops them.'], k: 'timing cadence gap delay days date sequence show follow-up second email january' },
     { a: 'Follow-up', q: 'How do I stop emails going out over a holiday?', s: ['Super admins: open <b>Settings</b> and find <b>Quiet dates</b> under Sequences.', 'Press <b>Add quiet dates</b>, set the first and last day, give it a name if you like, and press <b>Save quiet dates</b>.', 'On those days nothing starts and the tool sends none of its own emails. Leads in a Close CRM sequence are paused there the evening before and restart on the first weekday after.', '<b>Start now</b> on a lead still goes through, for the one you need to send anyway.'], k: 'quiet dates holiday break christmas pause blackout winter' },
@@ -17454,6 +17455,10 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-12-30', when: 'Dec 30, 2026', items: [
+      { t: 'Landing page leads start nothing by themselves', view: 'leads', d: 'A lead from the landing page or a business card is assigned and worked by hand. No auto reply and no sequence, unless you turn on Landing page leads in Settings.' },
+      { t: 'Industry, how they heard and whose card', view: 'leads', d: 'What a visitor picked on the landing page now shows on the lead row, and a business card lead goes to the teammate whose card it was.' }
+    ] },
     { id: '2026-12-14', when: 'Dec 14, 2026', items: [
       { t: 'Leads already in Close CRM', view: 'leads', d: 'An inbound lead that looks like a school already in Close CRM now says Possible match. Click it to compare the two, then press Link to this one or Not this one. Nothing links until you click.' },
       { t: 'Email timing per show', view: 'tradeshows', d: 'Open a show and find Email timing for this show. For each email after the first, choose a number of days after the previous one or a date it must not go before. You see the day each email would go out before you save.' },
@@ -19624,6 +19629,78 @@ button.sgc-mark:disabled{opacity:.5;cursor:default}
   }
   window.leadSuggestLink = function(id, closeId, btn) { send('closeSuggestLink', id, closeId, btn, function(r) { showToast('Linked to ' + (r.closeName || 'the Close CRM lead') + (r.contact ? ': ' + r.contact : '') + (r.requeued ? '. Back in the follow-up queue.' : '.'), /could not be added/.test(r.contact || '') ? 'error' : 'success'); }); };
   window.leadSuggestNo = function(id, closeId, btn) { send('closeSuggestDismiss', id, closeId, btn, function(r) { showToast(r.left ? 'Noted. ' + r.left + ' more to look at for this lead.' : 'Noted. It will not be suggested again' + (r.requeued ? ', and the lead is back in the follow-up queue.' : '.'), 'success'); }); };
+})();
+</script>
+<style>
+/* v268: landing page leads: what the visitor told us, on the row; and the switch in Settings */
+#leadTable .la-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+#leadTable .la-tag{display:inline-block;max-width:100%;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--border);color:var(--text2);font-size:10.5px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#leadTable .la-tag.card{background:rgba(20,168,78,0.1);border-color:rgba(20,168,78,0.3);color:var(--kf-0f7a4a,#0f7a4a)}
+.pa-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+.pa-state{font-weight:700}
+</style>
+<script>
+/* v268: ONE PERMANENT LANDING PAGE. Its leads show their industry, how they heard and whose business card it was on the
+   row, and they start no auto reply or sequence unless the switch in Settings is on. */
+(function() {
+  var NEED = 226;
+  function tooOld() { var v = Number(window._ppServerVersion); return v > 0 && v < NEED; }
+  var ROLE = { athletics: 'Athletics', business: 'Business office', supt: 'Superintendent', facilities: 'Facilities', parks: 'Parks & rec', church: 'Church', college: 'College', 'private': 'Private school' };
+  var HEARD = { event: 'Conference or event', email: 'Email', webinar: 'Webinar', referral: 'Colleague or referral', social: 'Social media', online: 'Online search', other: 'Other' };
+  function segs(l) { return String((l && l.source) || '').split(/\s*\|\s*/).map(function(s) { return s.trim(); }).filter(Boolean); }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  // what a lead's source says about the permanent page: { kind: 'page' | 'card' | '', card: whose, role, heard, via }
+  window.leadPageInfo = function(l) {
+    var s = segs(l), out = { kind: '', card: '', role: String((l && l.role) || ''), heard: String((l && l.heard) || ''), via: '' };
+    s.forEach(function(x, i) { var m = x.match(/^(role|heard|via)\s*:\s*(.+)$/i); if (m) { var k = m[1].toLowerCase(); if (!out[k]) out[k] = m[2].trim(); } if (norm(x) === 'businesscard') { out.kind = 'card'; var nx = s[i + 1] || ''; if (nx && !/^(via|role|heard)\s*:/i.test(nx)) out.card = nx; } });
+    if (!out.kind && norm(s[0]) === 'demo') out.kind = 'page';
+    return out;
+  };
+  function label(map, v) { var k = String(v || '').toLowerCase(); return map[k] || (v ? String(v).charAt(0).toUpperCase() + String(v).slice(1) : ''); }
+  function decorate() {
+    var body = document.getElementById('leadTableBody'); if (!body || typeof leadList === 'undefined') return;
+    body.querySelectorAll('tr[data-id]').forEach(function(tr) {
+      if (tr.getAttribute('data-pg') === '1') return; var l = leadList.find(function(x) { return x.id === tr.getAttribute('data-id'); }); if (!l) return;
+      var info = window.leadPageInfo(l); if (!info.kind && !info.role && !info.heard) return; tr.setAttribute('data-pg', '1');
+      var src = tr.querySelector('.la-src'); if (!src) return;
+      if (info.kind) { src.textContent = info.kind === 'card' ? 'Business card' : 'Landing page'; src.classList.remove('none'); src.title = (info.kind === 'card' ? 'Scanned from a business card' + (info.card ? ': ' + info.card : '') : 'Came in through the landing page') + (info.via ? '\nOld link: ' + info.via : '') + '\nSource: ' + l.source; }
+      else if (String(l.source || '').indexOf('|') >= 0) { var first = segs(l).filter(function(x) { return !/^(role|heard|via)\s*:/i.test(x); }); if (first.length && first.length < segs(l).length) { src.title = 'Source: ' + l.source; src.textContent = first.map(function(x) { return norm(x) === 'flyer' ? 'Flyer' : x; }).join(' \u00b7 '); } }   // the answers move to the chips
+      var tags = []; if (info.kind === 'card' && info.card) tags.push('<span class="la-tag card" title="Whose business card was scanned">' + ppEsc(info.card) + '\u2019s card</span>');
+      if (info.role) tags.push('<span class="la-tag" title="They said they work in">' + ppEsc(label(ROLE, info.role)) + '</span>');
+      if (info.heard) tags.push('<span class="la-tag" title="How they heard about us">' + ppEsc(label(HEARD, info.heard)) + '</span>');
+      if (tags.length && !src.parentNode.querySelector('.la-tags')) src.insertAdjacentHTML('afterend', '<div class="la-tags">' + tags.join('') + '</div>');
+    });
+  }
+  var _rl = renderLeads;
+  renderLeads = function() { var r = _rl.apply(this, arguments); try { decorate(); } catch (e) {} return r; };
+  (function watch() { var body = document.getElementById('leadTableBody'); if (!body || !window.MutationObserver) return; new MutationObserver(function() { try { decorate(); } catch (e) {} }).observe(body, { childList: true }); })();
+
+  // ---- Settings: the switch ----
+  var pa = null;
+  var _rs = renderSettings;
+  renderSettings = function() {
+    _rs(); var host = document.getElementById('settingsHost'); if (!host || !ppIsSuperAdmin() || document.getElementById('pageAutoCard')) return;
+    var card = '<div class="stat-card out-card" id="pageAutoCard"><h3>Landing page leads</h3><div class="pp-toolbar-note">Leads from the landing page (conferences.practice-plan.com/demo) and from business cards are not tied to a show. This decides whether the tool starts a follow-up for them. Show leads are not affected: each show keeps its own follow-up setting.</div><div id="pageAutoBody"><div class="pp-empty">Loading</div></div></div>';
+    var after = document.getElementById('quietCard') || document.getElementById('seqCard'); if (after) after.insertAdjacentHTML('afterend', card); else host.insertAdjacentHTML('beforeend', card);
+    load();
+  };
+  async function load() {
+    var el = document.getElementById('pageAutoBody'); if (!el) return;
+    if (tooOld()) { el.innerHTML = '<div class="pp-toolbar-note">This needs Extras v' + NEED + '.</div>'; return; }
+    try { var r = await ppApi('getPageAuto', {}, 60000); if (!r.success) throw new Error(r.error || 'Could not load this setting'); pa = r; draw(); } catch (e) { el.innerHTML = '<div class="pp-toolbar-note">' + ppEsc(e.message) + '</div>'; }
+  }
+  function draw() {
+    var el = document.getElementById('pageAutoBody'); if (!el || !pa) return;
+    var n = (pa.leads30 || 0) + (pa.cards30 || 0), count = n + ' lead' + (n === 1 ? '' : 's') + ' in the last 30 days' + (pa.cards30 ? ' (' + pa.cards30 + ' from business cards)' : '');
+    el.innerHTML = '<div class="pa-row"><span class="pa-state">' + (pa.on ? 'On: follow-up starts by itself' : 'Off: nothing is sent automatically') + '</span><button class="pp-btn' + (pa.on ? '' : ' primary') + '" id="pageAutoBtn" onclick="pageAutoSet(' + (pa.on ? 'false' : 'true') + ',this)">' + (pa.on ? 'Turn off' : 'Turn on') + '</button></div>' +
+      '<div class="pp-toolbar-note" style="margin-top:10px">' + (pa.on ? 'New leads follow the website follow-up under Sequences' + (pa.review === 'on' ? ', and wait for your review before anything goes out.' : ', with no review step.') : 'Each lead is assigned to a rep and worked by hand. A business card lead goes to the teammate whose card it was.') + ' ' + ppEsc(count) + '. Changing this affects new leads only.</div>';
+  }
+  window.pageAutoSet = async function(on, btn) {
+    if (on && !window.confirm('Turn on automatic follow-up for landing page and business card leads? New ones will follow the website follow-up under Sequences.')) return;
+    btn.disabled = true;
+    try { var r = await ppApi('setPageAuto', { on: on ? 'true' : 'false' }, 90000); if (!r.success) throw new Error(r.error || 'Could not save'); pa = r; draw(); showToast(r.on ? 'On. New landing page leads will start a follow-up.' : 'Off. Nothing is sent automatically for landing page leads.', 'success'); }
+    catch (e) { showToast(e.message, 'error'); btn.disabled = false; }
+  };
 })();
 </script>
 </body>
