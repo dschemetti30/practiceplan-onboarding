@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="pp-build" content="v270 · Dec 30">
+  <meta name="pp-build" content="v271 · Dec 31">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front Office · PracticePlan</title>
   <link rel="icon" type="image/svg+xml" href="https://practiceplan-onboarding.vercel.app/favicon.svg">
@@ -11022,7 +11022,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     // =====================================================================
     // BUILD BADGE + SERVER VERSION CHECK: you can always see which page build and which Extras are live
     // =====================================================================
-    var PP_BUILD = 'v270 · Dec 30';
+    var PP_BUILD = 'v271 · Dec 31';
     (function() {
       var _fl = finishLoading; finishLoading = function(d, c) { _fl(d, c); setTimeout(function() {
         var old = document.getElementById('ppBuildTag'); if (old) old.remove(); var nav = document.querySelector('.nav-group.bottom') || document.querySelector('.view-tabs'); var tag = document.createElement('div'); tag.id = 'ppBuildTag'; tag.className = 'pp-build'; tag.textContent = PP_BUILD; tag.title = 'Page build and server version. Click to check again.'; tag.onclick = ppVersionCheck; if (nav) nav.insertAdjacentElement('afterend', tag); else document.body.appendChild(tag);
@@ -17395,6 +17395,7 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
 (function() {
   if (typeof switchView !== 'function' || document.getElementById('helpView')) return;
   var HOW = [
+    { a: 'Inbound Leads', q: 'A linked lead is still Potential in Close CRM with no opportunity', s: ['On Inbound Leads, press <b>Finish linked in Close CRM</b> at the top. The button only shows when a linked lead has no opportunity.', 'Look over the list. Leads already further along than Interested come unticked; tick one only if you want an opportunity opened anyway.', 'Press <b>Finish</b>. Each lead moves up to Interested and gets one opportunity for its rep. The result shows on each line.', 'No email is sent, nothing is merged and no new Close CRM lead is created. From now on this happens by itself when you confirm a match or paste a Close CRM link.'], view: 'leads' },
     { a: 'Trade Shows', q: 'Who updated a show last?', s: ['On Trade Shows, look at the <b>Updated</b> column at the far right of the list. It gives the time and the first name.', 'Hover over it to see what was changed. Click it to open the show at its <b>Change history</b>.', 'Changes the tool makes by itself overnight do not count; only changes made by a person do.', 'To hide the column, press the <b>Columns</b> button at the top right of the table and untick <b>Updated</b>.'], view: 'tradeshows' },
     { a: 'Trade Shows', q: 'Who changed the status or the price on a show?', s: ['Open the show on Trade Shows and scroll to <b>Change history</b> at the bottom. Press <b>Show the history</b>.', 'Each line gives the time, the person, the field, what it was and what it became. The newest change is first.', 'It covers edits made in the show window, in the table, by an import or by a renewal. A change the tool made on its own is marked as the tool.', 'It only goes back to the day the feature was installed. The full record is on the <b>TradeShowLog</b> tab of the sheet.'], k: 'history log audit who changed status price cost registration accountability trade show' },
     { a: 'Inbound Leads', q: 'Why did a landing page lead not get an email?', s: ['Leads from the landing page and from business cards are not tied to a show, so the tool does not start a follow-up for them. They are assigned to a rep and worked by hand.', 'The row says <b>Landing page</b> or <b>Business card</b> under Source, with the industry they picked and how they heard about us.', 'To have the tool follow up by itself, a super admin opens <b>Settings</b>, finds <b>Landing page leads</b> and presses <b>Turn on</b>. New leads then follow the website follow-up under Sequences.', 'Leads from a show are different: they follow that show\'s own follow-up setting.'], k: 'landing page demo business card auto reply sequence no email switch industry heard' },
@@ -17457,6 +17458,9 @@ function ppOrgGroupKey_(name) { return ppOrgCore_(name).join(' '); }
     { a: 'Workspace', q: 'What is the weekly team update?', view: 'settings', role: 'super', s: ['<b>Settings, What changed this week</b> drafts an email each Monday about the week in the business: leads, shows and clients. It waits for you to read and send it.', 'It is not about changes to Front Office itself. Those are under <b>What\'s new</b> on this page.'], k: 'weekly update what changed email' }
   ];
   var NEWS = [
+    { id: '2026-12-31', when: 'Dec 31, 2026', items: [
+      { t: 'Linked leads get their status and opportunity', view: 'leads', d: 'Linking a lead to one already in Close CRM now also moves it to Interested and opens the opportunity, like Add to CRM. A new button on Inbound Leads, Finish linked in Close CRM, catches up the ones linked earlier.' }
+    ] },
     { id: '2026-12-30', when: 'Dec 30, 2026', items: [
       { t: 'Who updated each show last', view: 'tradeshows', d: 'The Trade Shows list has an Updated column at the right: when each show was last changed and by whom. Hover for what changed, click for the full history.' },
       { t: 'Who changed what on a trade show', view: 'tradeshows', d: 'Each show now has a Change history section: who changed a status, a price, a date or the reps, and when. It starts recording from the day this build was installed.' },
@@ -19863,6 +19867,103 @@ table.pp-fit td.tu-td{cursor:pointer;white-space:nowrap;overflow:hidden}
     };
   }
   window._tsLastSet = function(rows) { last = rows; loadedAt = Date.now(); };   // for tests
+})();
+</script>
+<style>
+/* v271: finish linked leads in Close CRM */
+.fl-list{margin:10px 0 12px;border-top:1px solid var(--border)}
+.fl-row{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid var(--border)}
+.fl-row input{margin-top:3px;flex:none}
+.fl-main{flex:1;min-width:0}
+.fl-main b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-main span{display:block;font-size:12px;color:var(--text3);margin-top:1px}
+.fl-main a{font-size:12px}
+.fl-st{flex:none;max-width:44%;font-size:12px;color:var(--text3);text-align:right;line-height:1.35}
+.fl-st.ok{color:#15803d;font-weight:600}.fl-st.skip{color:#b45309}.fl-st.bad{color:#b91c1c}
+.fl-all{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text2);margin-top:10px;cursor:pointer}
+</style>
+<script>
+/* v271: A LINKED LEAD GETS ITS STATUS AND OPPORTUNITY. Linking an inbound lead to a lead already in Close CRM used to record the
+   link and nothing else. Now a confirmed match or a pasted link is followed by the same step as Add to CRM (action finishLinked,
+   Extras v229), and Inbound Leads has a button listing every linked lead that still has no opportunity, to review and finish. */
+(function() {
+  var NEED = 229, running = false;
+  function tooOld() { var v = Number(window._ppServerVersion); return v > 0 && v < NEED; }
+  function isOpen(l) { return !!(l && l.closeLeadId && !l.closeOppId && !l.notLead && !l.mergedInto && l.status !== 'lost'); }
+  function list() { return (typeof leadList !== 'undefined' && leadList ? leadList : []).filter(isOpen); }
+  function repName(e) { e = String(e || '').toLowerCase(); if (!e) return ''; return ((typeof PP_FULL_NAMES !== 'undefined' && PP_FULL_NAMES && PP_FULL_NAMES[e]) || e.split('@')[0]).split(' ')[0]; }
+  function merge(lead) { if (!lead || !lead.id || typeof leadList === 'undefined') return; var l = leadList.find(function(x) { return x.id === lead.id; }); if (l) Object.assign(l, lead); }
+  function button() {
+    var actions = document.querySelector('#leadsView .actions-group'), btn = document.getElementById('flBtn'), n = tooOld() ? 0 : list().length;
+    if (!n) { if (btn) btn.remove(); return; }
+    if (!btn && actions) { btn = document.createElement('button'); btn.id = 'flBtn'; btn.className = 'pp-btn'; btn.title = 'Linked to a lead in Close CRM, but the status was never moved and no opportunity was opened'; btn.onclick = function() { window.leadFinishOpen(); }; actions.insertBefore(btn, actions.firstChild); }
+    if (btn) btn.textContent = 'Finish ' + n + ' linked in Close CRM';
+  }
+  if (typeof renderLeads === 'function') { var _r = renderLeads; renderLeads = function() { var out = _r.apply(this, arguments); try { button(); } catch (e) {} return out; }; }
+  function word(x, want) {   // one result, in words
+    if (x.error) return { cls: 'bad', text: 'Failed: ' + x.error };
+    if (x.skipped) return { cls: 'skip', text: 'Skipped: ' + x.skipped };
+    if (x.ok) return { cls: x.opp === 'failed' ? 'bad' : 'ok', text: (x.status || want || 'Updated') + (x.opp === 'created' ? ', opportunity opened' : x.opp === 'open' ? ', opportunity was already open' : x.opp === 'failed' ? ', but the opportunity failed' : '') };
+    return { cls: 'bad', text: 'Nothing happened' };
+  }
+  window.leadFinishOpen = async function() {
+    var btn = document.getElementById('flBtn'), label = btn ? btn.textContent : ''; if (btn) { btn.disabled = true; btn.textContent = 'Loading'; }
+    var r; try { r = await ppApi('linkedOpenList', {}, 60000); if (!r || !r.success) throw new Error((r && r.error) || 'The list did not load.'); }
+    catch (e) { if (btn) { btn.disabled = false; btn.textContent = label; } showToast(e.message + (/Unhandled|Unknown action/.test(e.message) ? ' (needs Extras v' + NEED + ')' : ''), 'error'); return; }
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+    var rows = r.rows || [], want = r.want || 'Interested', cold = rows.filter(function(x) { return !x.warm; }).length;
+    if (!rows.length) { showToast('Every linked lead already has an opportunity.', 'success'); return; }
+    var html = rows.map(function(x) {
+      var bits = [x.source ? 'From ' + x.source : '', x.assignedTo ? repName(x.assignedTo) : 'No rep assigned', 'Close CRM: ' + (x.closeStatus || 'status not read yet')].filter(Boolean).join(' \u00b7 ');
+      return '<label class="fl-row" data-id="' + ppEsc(x.id) + '"><input type="checkbox" data-warm="' + (x.warm ? '1' : '') + '"' + (x.warm ? '' : ' checked') + ' onchange="leadFinishCount()"><div class="fl-main"><b>' + ppEsc(x.org || x.name || '(no name)') + '</b><span>' + ppEsc((x.name && x.org ? x.name + ' \u00b7 ' : '') + bits) + '</span>' +
+        (x.warm ? '<span>Already further along than ' + ppEsc(want) + '. Tick it only if you want an opportunity opened anyway.</span>' : '') + '<a href="' + ppEsc(x.closeUrl) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open in Close CRM</a></div><div class="fl-st" data-st></div></label>';
+    }).join('');
+    ppOpenModal('<div class="modal-header"><button class="modal-close" onclick="closeModal()">&#x2715;</button><div style="padding-right:36px"><h2>Finish linked leads in Close CRM</h2><div style="opacity:.85;font-size:13px">' + rows.length + (rows.length === 1 ? ' linked lead has' : ' linked leads have') + ' no opportunity</div></div></div>' +
+      '<div class="modal-body" id="flBody"><div class="pp-toolbar-note">These leads are linked to a lead that was already in Close CRM, but linking never moved the status or opened an opportunity. For each one you tick, the Close CRM lead moves up to <b>' + ppEsc(want) + '</b> if it is colder than that, one opportunity is opened for the assigned rep, and a note is added. No email is sent, nothing is merged, and no new Close CRM lead is created.</div>' +
+      (r.on === false ? '<div class="pp-toolbar-note" style="color:#b91c1c">Adding leads to Close CRM is switched off in Settings, so this cannot run until it is switched back on.</div>' : '') +
+      (rows.length > 1 ? '<label class="fl-all"><input type="checkbox" id="flAll"' + (cold === rows.length ? ' checked' : '') + ' onchange="leadFinishAll(this.checked)">Tick all</label>' : '') +
+      '<div class="fl-list">' + html + '</div><div class="pp-modal-actions" id="flActs"><span class="pp-toolbar-note" id="flSum"></span><div class="right"><button class="pp-btn" onclick="closeModal()">Close</button><button class="pp-btn primary" id="flGo" data-want="' + ppEsc(want) + '"' + (r.on === false ? ' disabled' : '') + ' onclick="leadFinishRun(this)"></button></div></div></div>');
+    window.leadFinishCount();
+  };
+  window.leadFinishCount = function() { var go = document.getElementById('flGo'); if (!go || running) return; var n = document.querySelectorAll('#flBody .fl-row input:checked:not([disabled])').length; go.textContent = n ? 'Finish ' + n + ' in Close CRM' : 'Nothing ticked'; if (!go.hasAttribute('data-off')) go.disabled = !n || /switched off/.test((document.getElementById('flBody') || {}).textContent || ''); };
+  window.leadFinishAll = function(on) { document.querySelectorAll('#flBody .fl-row input:not([disabled])').forEach(function(i) { i.checked = on; }); window.leadFinishCount(); };
+  window.leadFinishRun = async function(go) {
+    if (running) return; var rows = Array.prototype.slice.call(document.querySelectorAll('#flBody .fl-row')).filter(function(row) { var i = row.querySelector('input'); return i.checked && !i.disabled; }); if (!rows.length) return;
+    running = true; go.disabled = true; var want = go.getAttribute('data-want') || 'Interested', done = 0, skipped = 0, failed = 0, inRow = 0, sum = document.getElementById('flSum');
+    document.querySelectorAll('#flBody input').forEach(function(i) { i.disabled = true; });
+    for (var k = 0; k < rows.length; k++) {
+      var row = rows[k], id = row.getAttribute('data-id'), st = row.querySelector('[data-st]'), warm = row.querySelector('input').getAttribute('data-warm') === '1';
+      if (!document.body.contains(row)) break;   // the window was closed: stop after the one in flight
+      st.className = 'fl-st'; st.textContent = 'Working'; go.textContent = 'Finishing ' + (k + 1) + ' of ' + rows.length;
+      var x; try { var r = await ppApi('finishLinked', { ids: id, force: warm ? 'true' : '' }, 120000); if (!r || !r.success) throw new Error((r && r.error) || 'That did not save.'); x = (r.results || [])[0] || {}; }
+      catch (e) { x = { error: String(e.message || e) + (/Unhandled|Unknown action/.test(String(e.message)) ? ' (needs Extras v' + NEED + ')' : '') }; }
+      if (x.lead) merge(x.lead);
+      var w = word(x, want); st.className = 'fl-st ' + w.cls; st.textContent = w.text;
+      if (x.ok && x.opp !== 'failed') { done++; inRow = 0; } else if (x.skipped) { skipped++; inRow = 0; } else { failed++; inRow++; }
+      if (inRow >= 2) { for (var j = k + 1; j < rows.length; j++) { var s2 = rows[j].querySelector('[data-st]'); s2.className = 'fl-st skip'; s2.textContent = 'Not tried'; } break; }
+    }
+    running = false; go.textContent = 'Done'; go.disabled = false; go.setAttribute('data-off', '1'); go.onclick = function() { closeModal(); };
+    if (sum) sum.textContent = done + ' finished' + (skipped ? ', ' + skipped + ' skipped' : '') + (failed ? ', ' + failed + ' failed' + (inRow >= 2 ? '. Stopped after two failures in a row' : '') : '') + '.';
+    try { renderLeads(); } catch (e) {}
+    showToast(done + (done === 1 ? ' lead' : ' leads') + ' finished in Close CRM' + (failed ? ', ' + failed + ' failed' : ''), failed ? 'error' : 'success');
+  };
+  // a match confirmed or a link pasted: finish it straight away, the same as Add to CRM would have
+  async function after(api, id) {
+    var x; try { var r = await api('finishLinked', { ids: id }, 120000); if (!r || !r.success) throw new Error((r && r.error) || 'no answer'); x = (r.results || [])[0] || {}; } catch (e) { x = { error: String(e.message || e) }; }
+    if (x.lead) merge(x.lead); try { renderLeads(); } catch (e) {}
+    var l = (typeof leadList !== 'undefined' && leadList.find(function(q) { return q.id === id; })) || {}, who = l.crmName || l.org || l.name || 'The lead';
+    if (x.ok && x.opp !== 'failed') showToast(who + ': ' + (x.status ? 'now ' + x.status : 'updated') + ' in Close CRM' + (x.opp === 'created' ? ', and an opportunity was opened.' : x.opp === 'open' ? '. An opportunity was already open.' : '.'), 'success');
+    else if (x.warm) showToast(who + ' is ' + x.skipped + ', so no opportunity was opened. Use Finish linked if you want one.', 'success');
+    else if (x.error || x.opp === 'failed') showToast('Linked, but the status and opportunity were not set' + (x.error ? ': ' + x.error : '') + '. Use the Finish linked button on Inbound Leads.', 'error');
+  }
+  if (typeof ppApi === 'function') {
+    var _api = ppApi;
+    ppApi = function(action, params) {
+      var out = _api.apply(this, arguments);
+      try { if (!tooOld() && params && params.id && (action === 'closeSuggestLink' || (action === 'setLeadCloseLink' && String(params.url || '').trim()))) Promise.resolve(out).then(function(r) { if (r && r.success) after(_api, params.id); }, function() {}); } catch (e) {}
+      return out;
+    };
+  }
 })();
 </script>
 </body>
